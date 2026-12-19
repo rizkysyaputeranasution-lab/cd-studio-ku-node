@@ -1,0 +1,1175 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Setting — <%= appName %></title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png" />
+  <link rel="shortcut icon" href="favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
+  <meta name="theme-color" content="#09090b" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; background-color: #09090b; color: #f4f4f5; background-image: radial-gradient(circle at 55% -12%, rgba(139, 92, 246, 0.13), transparent 48%), radial-gradient(circle at 15% 110%, rgba(217, 70, 239, 0.06), transparent 40%); }
+    .font-mono-code { font-family: 'JetBrains Mono', monospace; }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #18181b; }
+    ::-webkit-scrollbar-thumb { background: #3f3f46; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #52525b; }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    .ui-fade { animation: fadeUp 200ms ease-out both; }
+    .studio-card { transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease; }
+    .studio-card:hover { border-color: rgba(139, 92, 246, 0.38); box-shadow: 0 8px 28px -12px rgba(139, 92, 246, 0.18); }
+    button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px solid rgba(139, 92, 246, 0.55); outline-offset: 1px; }
+    @media (min-width: 1024px) {
+      aside.sidebar-mini { width: 72px !important; }
+      aside.sidebar-mini .sb-label { display: none !important; }
+      aside.sidebar-mini .sb-pad { padding: 0.875rem 0.5rem !important; align-items: center !important; gap: 0.75rem !important; }
+      aside.sidebar-mini .sb-brand-row { flex-direction: column !important; gap: 0.5rem !important; justify-content: center !important; align-items: center !important; }
+      aside.sidebar-mini .sb-brand-inner { gap: 0 !important; justify-content: center !important; }
+      aside.sidebar-mini nav { width: 100% !important; align-items: center !important; }
+      aside.sidebar-mini .sb-nav-item { width: 42px !important; height: 42px !important; padding: 0 !important; gap: 0 !important; justify-content: center !important; align-items: center !important; margin: 0 auto !important; }
+      aside.sidebar-mini .sb-card-flat { background: transparent !important; border-color: transparent !important; padding: 0 !important; justify-content: center !important; }
+      aside.sidebar-mini .sb-quick-btn { width: 42px !important; height: 42px !important; padding: 0 !important; display: inline-flex !important; align-items: center !important; justify-content: center !important; border-radius: 0.75rem !important; margin: 0 auto !important; }
+      aside.sidebar-mini .sb-status-pill { width: 42px !important; height: 34px !important; padding: 0 !important; justify-content: center !important; cursor: pointer !important; margin: 0 auto !important; }
+      aside.sidebar-mini .sb-lang-wrap { justify-content: center !important; padding: 0 !important; width: 100% !important; }
+      aside.sidebar-mini .sb-lang-pill { flex-direction: column !important; width: 42px !important; padding: 2px !important; gap: 2px !important; }
+      aside.sidebar-mini .sb-lang-pill button { width: 100% !important; padding: 2px 0 !important; text-align: center !important; }
+      aside.sidebar-mini .sb-user-row { justify-content: center !important; padding-top: 0 !important; }
+      aside.sidebar-mini .sb-logout-btn { width: 42px !important; height: 42px !important; padding: 0 !important; display: inline-flex !important; align-items: center !important; justify-content: center !important; border-radius: 0.75rem !important; }
+    }
+      html { scroll-behavior: smooth; }
+    * { -webkit-tap-highlight-color: transparent; }
+    button:active:not(:disabled) { transform: scale(0.985); }
+    @keyframes modalPop { from { opacity: 0; transform: scale(0.97) translateY(6px); } to { opacity: 1; transform: scale(1) translateY(0); } }
+    .modal-pop { animation: modalPop 180ms ease-out both; }
+      input, select, textarea { transition: border-color 150ms ease, box-shadow 150ms ease, background-color 150ms ease; }
+    input:focus, select:focus, textarea:focus { box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.16); }
+  
+    /* Desktop & Mobile Responsive Polish */
+    html, body { min-height: 100dvh; -webkit-text-size-adjust: 100%; }
+    .safe-pb { padding-bottom: max(1rem, env(safe-area-inset-bottom)); }
+    @media (max-width: 767px) {
+      input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]),
+      select, textarea { font-size: 16px !important; }
+      button, a.pm-btn, .sb-nav-item { min-height: 40px; }
+      .overflow-x-auto, .overflow-y-auto { -webkit-overflow-scrolling: touch; }
+    }
+  </style>
+</head>
+<body class="min-h-[100dvh] bg-zinc-950 text-zinc-100 antialiased selection:bg-violet-500/30 selection:text-violet-200">
+  <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+  <a id="floating-render-pill" href="index.php" class="hidden fixed bottom-4 left-4 lg:left-auto lg:right-4 z-40 inline-flex items-center gap-2.5 px-3.5 py-2 rounded-full bg-violet-950/95 border border-violet-500/60 text-xs text-violet-100 shadow-xl backdrop-blur-md hover:bg-violet-900/90 transition">
+    <span class="w-2 h-2 rounded-full bg-violet-400 animate-pulse"></span>
+    <span>Sedang Render...</span>
+  </a>
+
+  <div id="sidebar-backdrop" class="hidden fixed inset-0 z-40 bg-black/70 backdrop-blur-sm lg:hidden"></div>
+
+  <div class="min-h-[100dvh] flex">
+    <aside id="app-sidebar" class="fixed inset-y-0 left-0 z-50 w-60 bg-zinc-950/95 backdrop-blur-xl border-r border-zinc-800/80 flex flex-col justify-between transform -translate-x-full lg:translate-x-0 lg:sticky lg:top-0 lg:h-screen transition-all duration-200 ease-out shrink-0 overflow-x-hidden overflow-y-auto">
+      <div class="sb-pad p-4 flex flex-col gap-5">
+        <div class="sb-brand-row flex items-center justify-between gap-2 w-full">
+          <a href="index.php" class="sb-brand-inner flex items-center gap-2.5 min-w-0">
+            <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-violet-600 to-fuchsia-600 flex items-center justify-center shadow-lg shadow-violet-600/20 shrink-0">
+              <i data-lucide="sparkles" class="w-4 h-4 text-white"></i>
+            </div>
+            <div class="sb-label min-w-0">
+              <h1 class="text-sm font-bold tracking-tight text-white truncate"><%= appName %></h1>
+              <p class="text-[11px] text-zinc-500 truncate">Uncensored Video Generate</p>
+            </div>
+          </a>
+          <button id="btn-toggle-mini" type="button" class="hidden lg:inline-flex p-1.5 rounded-lg text-zinc-500 hover:text-white hover:bg-zinc-900 transition shrink-0" title="Mode Minimalis Sidebar">
+            <i data-lucide="panel-left-close" class="w-4 h-4"></i>
+          </button>
+          <button id="btn-close-sidebar" type="button" class="lg:hidden p-1.5 rounded-lg text-zinc-400 hover:text-white hover:bg-zinc-900 shrink-0">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+        <nav class="flex flex-col gap-1.5">
+          <a href="index.php" title="Studio Generate" class="sb-nav-item w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-medium text-zinc-400 hover:text-white hover:bg-zinc-900/70 transition">
+            <i data-lucide="wand-2" class="w-4 h-4 text-violet-400 shrink-0"></i>
+            <span class="sb-label flex-1 truncate" data-i18n="nav_studio">Studio Generate</span>
+          </a>
+          <a href="gallery.php" title="Galeri Saya" class="sb-nav-item w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-medium text-zinc-400 hover:text-white hover:bg-zinc-900/70 transition">
+            <i data-lucide="layout-grid" class="w-4 h-4 text-zinc-400 shrink-0"></i>
+            <span class="sb-label flex-1 truncate" data-i18n="nav_gallery">Galeri Saya</span>
+          </a>
+          <a href="index.php?view=template" title="Template" class="sb-nav-item w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-medium text-zinc-400 hover:text-fuchsia-200 hover:bg-zinc-900/70 transition">
+            <i data-lucide="sparkles" class="w-4 h-4 text-fuchsia-400 shrink-0"></i>
+            <span class="sb-label flex-1 truncate" data-i18n="nav_public_gallery">Template</span>
+          </a>
+          <a href="index.php?open=refs" title="Library Referensi" class="sb-nav-item w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-medium text-zinc-400 hover:text-white hover:bg-zinc-900/70 transition">
+            <i data-lucide="images" class="w-4 h-4 text-zinc-400 shrink-0"></i>
+            <span class="sb-label flex-1 truncate" data-i18n="nav_ref_lib">Library Referensi</span>
+          </a>
+          <a href="index.php?open=chat" title="Chat Member" class="sb-nav-item w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-medium text-zinc-400 hover:text-sky-200 hover:bg-zinc-900/70 transition">
+            <i data-lucide="messages-square" class="w-4 h-4 text-sky-400 shrink-0"></i>
+            <span class="sb-label flex-1 truncate" data-i18n="nav_member_chat">Chat Member</span>
+          </a>
+          <% if (!isAdmin) { %>
+            <a href="index.php?open=contact_admin" title="Hubungi Kami" class="sb-nav-item w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-medium text-zinc-400 hover:text-violet-200 hover:bg-zinc-900/70 transition">
+              <i data-lucide="headset" class="w-4 h-4 text-violet-400 shrink-0"></i>
+              <span class="sb-label flex-1 truncate" data-i18n="nav_contact_admin">Hubungi Kami</span>
+            </a>
+          <% } %>
+          <a href="index.php?view=missions" title="Misi Gratis" class="sb-nav-item w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-medium text-zinc-400 hover:text-emerald-200 hover:bg-zinc-900/70 transition">
+            <i data-lucide="trophy" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+            <span class="sb-label flex-1 truncate" data-i18n="nav_missions">Misi Gratis</span>
+            <span class="sb-label text-[10px] font-mono-code font-bold px-1.5 py-0.5 rounded-md bg-emerald-500/15 text-emerald-300 border border-emerald-500/35">+Cr</span>
+          </a>
+          <a href="wallet.php" title="Wallet" class="sb-nav-item w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-medium text-zinc-400 hover:text-emerald-200 hover:bg-zinc-900/70 transition">
+            <i data-lucide="wallet" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+            <span class="sb-label flex-1 truncate" data-i18n="nav_wallet">Wallet</span>
+          </a>
+          <a href="account.php" title="Setting" class="sb-nav-item w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-medium bg-zinc-900 text-white border border-zinc-800/90 transition">
+            <i data-lucide="settings" class="w-4 h-4 text-violet-400 shrink-0"></i>
+            <span class="sb-label flex-1 truncate" data-i18n="account_title">Setting</span>
+            <span id="sidebar-plan-badge" class="sb-label text-[9px] font-bold uppercase px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/40"><%= String(effectiveTier).toUpperCase() %></span>
+          </a>
+          <% if (isAdmin) { %>
+            <a href="admin.php" title="Admin Panel" class="sb-nav-item flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-medium text-zinc-400 hover:text-violet-300 hover:bg-zinc-900/70 transition">
+              <i data-lucide="shield-check" class="w-4 h-4 text-violet-400 shrink-0"></i>
+              <span class="sb-label flex-1 truncate" data-i18n="nav_admin">Admin Panel</span>
+            </a>
+          <% } %>
+        </nav>
+      </div>
+
+      <div class="sb-pad sb-footer-col p-4 border-t border-zinc-800/80 flex flex-col gap-3">
+        <div class="sb-card-flat rounded-xl bg-zinc-900/80 border border-zinc-800 p-2.5 flex items-center justify-between gap-2 w-full">
+          <div class="sb-label min-w-0">
+            <p class="text-[10px] uppercase tracking-wider text-zinc-500" data-i18n="credit_balance">Kredit Utama</p>
+            <p id="user-credits-badge" class="text-sm font-mono-code font-bold text-amber-300 mt-0.5 truncate"><%= Number(user?.credits || 0) %> Credit</p>
+            <p id="user-bonus-badge" class="<%= (Number(user?.bonus_credits || 0) > 0) ? '' : 'hidden ' %>text-[10px] font-mono-code text-emerald-400 truncate mt-0.5">+<%= Number(user?.bonus_credits || 0) %> Bonus (72j)</p>
+          </div>
+          <a href="wallet.php?tab=topup" title="Top Up Credit" class="sb-quick-btn px-2.5 py-1.5 rounded-lg text-[11px] font-semibold bg-emerald-600 hover:bg-emerald-500 text-white transition shrink-0 inline-flex items-center">
+            <i data-lucide="plus" class="w-4 h-4"></i><span class="sb-label ml-0.5" data-i18n="topup_short">Isi</span>
+          </a>
+        </div>
+
+        <div class="sb-lang-wrap flex items-center justify-between gap-2 px-1 w-full">
+          <span class="sb-label text-[11px] text-zinc-500" data-i18n="language">Bahasa</span>
+          <div class="sb-lang-pill inline-flex rounded-lg bg-zinc-900 border border-zinc-800 p-0.5 text-[10px] font-semibold">
+            <button type="button" data-set-lang="id" class="lang-btn px-2 py-0.5 rounded-md bg-violet-600 text-white transition">ID</button>
+            <button type="button" data-set-lang="en" class="lang-btn px-2 py-0.5 rounded-md text-zinc-400 hover:text-white transition">EN</button>
+          </div>
+        </div>
+
+        <div class="sb-user-row flex items-center justify-between gap-2 pt-1 w-full">
+          <div class="sb-label flex items-center gap-2 min-w-0 flex-1 px-1.5 py-1">
+            <div id="sidebar-user-avatar" class="w-7 h-7 rounded-full bg-zinc-800 border border-zinc-700 overflow-hidden flex items-center justify-center text-[11px] font-semibold text-zinc-200 shrink-0">
+              <% if (avatarUrl !== '') { %>
+                <img src="<%= avatarUrl %>" alt="Avatar" class="w-full h-full object-cover" />
+              <% } else { %>
+                <%= avatarInitial %>
+              <% } %>
+            </div>
+            <div class="min-w-0 flex-1">
+              <p class="text-xs font-medium text-zinc-200 truncate"><%= displayHandle %></p>
+              <p class="text-[10px] text-zinc-500 truncate"><%= String(effectiveTier).toUpperCase() %></p>
+            </div>
+          </div>
+          <a href="auth.php?logout=1" class="sb-logout-btn p-1.5 rounded-lg text-zinc-500 hover:text-rose-400 hover:bg-rose-950/40 transition shrink-0" title="Keluar">
+            <i data-lucide="log-out" class="w-4 h-4"></i>
+          </a>
+        </div>
+      </div>
+    </aside>
+
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="lg:hidden sticky top-0 z-30 border-b border-zinc-800/80 bg-zinc-950/90 backdrop-blur-md px-4 py-2.5 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5">
+          <button id="btn-open-sidebar" type="button" class="p-1.5 rounded-lg bg-zinc-900 border border-zinc-800 text-zinc-300">
+            <i data-lucide="menu" class="w-4 h-4"></i>
+          </button>
+          <span class="text-sm font-bold text-white" data-i18n="account_title">Setting</span>
+        </div>
+        <a href="wallet.php" id="mobile-credits-badge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-zinc-900 border border-zinc-800 text-xs font-mono-code font-semibold text-amber-300"><%= Number(user?.total_credits ?? user?.credits ?? 0) %> Cr</a>
+      </header>
+
+      <main class="flex-1 w-full max-w-[1920px] mx-auto px-4 sm:px-6 py-5 flex flex-col gap-5">
+        <!-- Header & Tabs -->
+        <div class="rounded-2xl bg-zinc-900/70 border border-zinc-800/90 p-4 sm:p-5 flex flex-col xl:flex-row xl:items-center justify-between gap-4">
+          <div class="flex items-center gap-3.5">
+            <div id="header-user-avatar" class="w-12 h-12 rounded-2xl bg-violet-600/20 border border-violet-500/35 overflow-hidden flex items-center justify-center text-sm font-bold text-violet-200 shrink-0">
+              <% if (avatarUrl !== '') { %>
+                <img src="<%= avatarUrl %>" alt="Avatar" class="w-full h-full object-cover" />
+              <% } else { %>
+                <%= avatarInitial %>
+              <% } %>
+            </div>
+            <div>
+              <h2 class="text-base font-bold text-white flex items-center gap-2">
+                <span data-i18n="account_title">Setting</span>
+                <span class="text-xs font-mono-code font-normal text-zinc-400"><%= displayHandle %></span>
+                <span id="setting-tier-badge" class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/40"><%= String(effectiveTier).toUpperCase() %></span>
+              </h2>
+              <p class="text-xs text-zinc-400 mt-0.5" data-i18n="account_sub">Atur foto profil, keamanan akun, Member PRO, Referral, dan Library Prompt.</p>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" data-acc-tab="profile" class="acc-tab-btn inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold bg-violet-600/20 text-violet-200 border border-violet-500/45 transition">
+              <i data-lucide="user-circle-2" class="w-4 h-4"></i>
+              <span data-i18n="acc_tab_profile">Profil &amp; Keamanan</span>
+            </button>
+            <button type="button" data-acc-tab="pro" class="acc-tab-btn inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-medium bg-zinc-900/80 text-zinc-400 hover:text-white border border-zinc-800 transition">
+              <i data-lucide="crown" class="w-4 h-4 text-amber-400"></i>
+              <span data-i18n="nav_pro">Member PRO</span>
+            </button>
+            <button type="button" data-acc-tab="referral" class="acc-tab-btn inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-medium bg-zinc-900/80 text-zinc-400 hover:text-white border border-zinc-800 transition">
+              <i data-lucide="gift" class="w-4 h-4 text-amber-400"></i>
+              <span data-i18n="nav_referral">Referral 10%</span>
+            </button>
+            <button type="button" data-acc-tab="prompt_lib" class="acc-tab-btn inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-medium bg-zinc-900/80 text-zinc-400 hover:text-white border border-zinc-800 transition">
+              <i data-lucide="book-open-text" class="w-4 h-4 text-violet-400"></i>
+              <span data-i18n="nav_prompt_lib">Library Prompt</span>
+              <span id="tab-prompts-count" class="text-[10px] font-mono-code px-1.5 py-0.5 rounded-md bg-zinc-950 text-zinc-400 border border-zinc-800">0</span>
+            </button>
+
+          </div>
+        </div>
+
+        <!-- TAB 1: PROFIL, FOTO PROFIL & KEAMANAN -->
+        <section id="acc-panel-profile" class="acc-panel ui-fade grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <div class="lg:col-span-6 flex flex-col gap-5">
+            <!-- Foto Profil Card -->
+            <div class="rounded-2xl bg-zinc-900/70 border border-zinc-800/90 p-5 flex flex-col gap-4">
+              <div>
+                <p class="text-sm font-semibold text-white" data-i18n="profile_photo">Foto Profil</p>
+                <p class="text-xs text-zinc-400 mt-0.5" data-i18n="profile_photo_sub">Unggah foto profil Anda (JPG, PNG, WEBP, GIF — maks. 3 MB).</p>
+              </div>
+              <div class="flex flex-wrap items-center gap-4">
+                <div id="profile-avatar-preview" class="w-20 h-20 rounded-2xl bg-zinc-950 border border-zinc-800 overflow-hidden flex items-center justify-center text-xl font-bold text-violet-300 shrink-0">
+                  <% if (avatarUrl !== '') { %>
+                    <img src="<%= avatarUrl %>" alt="Foto Profil" class="w-full h-full object-cover" />
+                  <% } else { %>
+                    <%= avatarInitial %>
+                  <% } %>
+                </div>
+                <div class="flex flex-col gap-2">
+                  <input id="avatar-file-input" type="file" accept="image/jpeg,image/png,image/webp,image/gif" class="hidden" />
+                  <div class="flex flex-wrap items-center gap-2">
+                    <button id="btn-upload-avatar" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-violet-600 hover:bg-violet-500 text-white transition">
+                      <i data-lucide="camera" class="w-3.5 h-3.5"></i>
+                      <span data-i18n="change_photo">Ubah Foto Profil</span>
+                    </button>
+                    <button id="btn-remove-avatar" type="button" class="<%= avatarUrl === '' ? 'hidden ' : '' %>inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-medium bg-rose-950/60 hover:bg-rose-900/70 text-rose-300 border border-rose-800/60 transition">
+                      <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                      <span data-i18n="remove_photo">Hapus Foto</span>
+                    </button>
+                  </div>
+                  <p id="avatar-status-hint" class="text-[11px] text-zinc-500">Foto akan tampil di sidebar &amp; Chat Antar Member.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Informasi Akun -->
+            <div class="rounded-2xl bg-zinc-900/70 border border-zinc-800/90 p-5 flex flex-col gap-3.5">
+              <p class="text-sm font-semibold text-white" data-i18n="account_info">Informasi Akun</p>
+              <% if (!isAdmin) { %>
+              <div>
+                <label for="acc-username" class="block text-[11px] text-zinc-400 mb-1">Username</label>
+                <input id="acc-username" type="text" value="<%= userName %>" readonly disabled class="w-full rounded-lg bg-zinc-950/60 border border-zinc-800/80 px-3 py-2 text-xs text-zinc-400 cursor-not-allowed" />
+              </div>
+              <% } else { %>
+              <div>
+                <label class="block text-[11px] text-zinc-400 mb-1">Peran Akun</label>
+                <input type="text" value="Administrator (Username disembunyikan)" readonly disabled class="w-full rounded-lg bg-zinc-950/60 border border-zinc-800/80 px-3 py-2 text-xs text-violet-300 cursor-not-allowed" />
+              </div>
+              <% } %>
+              <div>
+                <label for="acc-email" class="block text-[11px] text-zinc-400 mb-1">Email</label>
+                <input id="acc-email" type="email" value="<%= userEmail %>" readonly disabled class="w-full rounded-lg bg-zinc-950/60 border border-zinc-800/80 px-3 py-2 text-xs text-zinc-400 cursor-not-allowed" />
+              </div>
+              <p class="text-[11px] text-zinc-500" data-i18n="account_locked_note">Username dan email bersifat permanen dan tidak dapat diubah. Anda hanya dapat mengganti foto profil atau password.</p>
+            </div>
+          </div>
+
+          <form id="account-password-form" class="lg:col-span-6 rounded-2xl bg-zinc-900/70 border border-zinc-800/90 p-5 flex flex-col gap-3.5 h-fit">
+            <p class="text-sm font-semibold text-white" data-i18n="change_password">Ganti Password</p>
+            <div>
+              <label for="acc-cur-pw" class="block text-[11px] text-zinc-400 mb-1" data-i18n="current_password">Password Saat Ini</label>
+              <input id="acc-cur-pw" type="password" required class="w-full rounded-lg bg-zinc-950 border border-zinc-800 px-3 py-2 text-xs text-zinc-100 focus:outline-none focus:border-violet-500" />
+            </div>
+            <div>
+              <label for="acc-new-pw" class="block text-[11px] text-zinc-400 mb-1" data-i18n="new_password">Password Baru (min. 6 karakter)</label>
+              <input id="acc-new-pw" type="password" required minlength="6" class="w-full rounded-lg bg-zinc-950 border border-zinc-800 px-3 py-2 text-xs text-zinc-100 focus:outline-none focus:border-violet-500" />
+            </div>
+            <button type="submit" class="w-full sm:w-fit px-5 py-2.5 rounded-xl bg-violet-600 hover:bg-violet-500 text-white text-xs font-semibold transition" data-i18n="update_password">Perbarui Password</button>
+          </form>
+        </section>
+
+        <!-- TAB 2: MEMBER PRO -->
+        <section id="acc-panel-pro" class="acc-panel ui-fade hidden grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <div class="lg:col-span-5 rounded-2xl bg-zinc-900/70 border border-amber-500/30 p-5 flex flex-col gap-4 h-fit">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-amber-500/20 border border-amber-500/40 flex items-center justify-center shrink-0">
+                <i data-lucide="crown" class="w-5 h-5 text-amber-400"></i>
+              </div>
+              <div>
+                <h3 class="text-sm font-bold text-white" data-i18n="pro_modal_title">Upgrade Member PRO</h3>
+                <p id="pro-status-subtitle" class="text-xs text-zinc-400">Buka akses penuh fitur profesional</p>
+              </div>
+            </div>
+
+            <div id="pro-offer-box" class="flex flex-col gap-4">
+              <div class="rounded-xl bg-zinc-950 border border-amber-500/30 p-4 flex items-baseline justify-between">
+                <div>
+                  <p class="text-xs text-zinc-400" data-i18n="sub_fee">Biaya Langganan</p>
+                  <p id="pro-price-display" class="text-2xl font-bold font-mono-code text-amber-300 mt-0.5">Rp 100.000</p>
+                </div>
+                <span class="text-xs font-medium px-2.5 py-1 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30" data-i18n="per_30_days">/ 30 Hari</span>
+              </div>
+              <div class="grid grid-cols-2 gap-2 text-[11px]">
+                <button id="btn-pro-pm-shopeepay" type="button" class="rounded-xl bg-orange-500/15 border border-orange-500 px-3 py-2 flex items-center justify-center gap-1.5 font-semibold text-orange-200 transition">
+                  <i data-lucide="scan-line" class="w-3.5 h-3.5 text-orange-400"></i><span>QRIS Instan</span>
+                </button>
+                <button id="btn-pro-pm-midtrans" type="button" class="rounded-xl bg-zinc-950 border border-zinc-800 hover:border-indigo-500/50 px-3 py-2 flex items-center justify-center gap-1.5 font-semibold text-zinc-300 transition">
+                  <i data-lucide="wallet" class="w-3.5 h-3.5 text-indigo-400"></i><span>GoPay &amp; OVO</span>
+                </button>
+              </div>
+              <button id="btn-pay-pro" type="button" class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-zinc-950 font-bold text-xs shadow-lg shadow-amber-500/20 transition flex items-center justify-center gap-2">
+                <i data-lucide="crown" class="w-4 h-4"></i>
+                <span id="btn-pay-pro-label">Upgrade ke PRO (Rp 100.000)</span>
+              </button>
+            </div>
+
+            <!-- Inline QRIS Checkout untuk Member PRO -->
+            <div id="pro-qris-box" class="hidden flex flex-col items-center text-center gap-3 py-2">
+              <span id="pro-qris-badge" class="text-xs font-semibold px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/40">Menunggu Pembayaran PRO...</span>
+              <div id="pro-midtrans-container" class="w-full max-w-xs flex flex-col items-center gap-2">
+                <button id="btn-pro-open-midtrans" type="button" class="w-full py-2.5 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold shadow-lg shadow-indigo-600/25 transition">Buka Jendela Pembayaran</button>
+              </div>
+              <div id="pro-inline-qr-container" class="hidden w-full max-w-xs rounded-2xl bg-orange-500/10 border border-orange-500/35 px-4 py-3 flex flex-col items-center gap-2">
+                <p id="pro-qr-title" class="text-xs font-bold text-orange-200">Pembayaran QRIS</p>
+                <div id="pro-qr-img-box" class="hidden bg-white p-2 rounded-xl shadow">
+                  <img id="pro-qr-img" src="" alt="QR Pembayaran" class="w-44 h-44 object-contain" />
+                </div>
+              </div>
+              <div>
+                <p id="pro-qris-exact-label" class="text-xs text-zinc-400">Total Pembayaran:</p>
+                <p id="pro-qris-amount" class="text-xl font-bold font-mono-code text-emerald-400 mt-0.5">Rp 0</p>
+                <p id="pro-qris-expiry" class="text-[11px] text-zinc-500 mt-1"></p>
+              </div>
+              <div class="flex flex-wrap justify-center gap-2 pt-1">
+                <a id="pro-qris-link" href="#" target="_blank" rel="noopener" class="px-3 py-2 rounded-lg text-xs font-semibold bg-violet-600 hover:bg-violet-500 text-white transition">Buka Checkout</a>
+                <button id="btn-pro-check-now" type="button" class="px-3 py-2 rounded-lg text-xs font-semibold bg-zinc-800 hover:bg-zinc-700 text-zinc-200 border border-zinc-700 transition">Cek Status</button>
+                <button id="btn-pro-qris-back" type="button" class="px-3 py-2 rounded-lg text-xs text-zinc-400 hover:text-zinc-200">Kembali</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 rounded-2xl bg-zinc-900/70 border border-zinc-800/90 p-5 flex flex-col gap-4">
+            <h3 class="text-sm font-semibold text-white" data-i18n="pro_benefits_title">Keuntungan Member PRO</h3>
+            <ul class="flex flex-col gap-3 text-xs text-zinc-200">
+              <li class="flex items-start gap-2.5"><i data-lucide="gift" class="w-4 h-4 text-amber-400 shrink-0 mt-0.5"></i><span><strong>Bonus <span id="pro-bonus-badge">+15 Credit</span> Kredit Utama Permanen</strong> — Langsung masuk ke saldo Kredit Utama (tanpa kedaluwarsa) setiap kali upgrade atau perpanjang Member PRO.</span></li>
+              <li class="flex items-start gap-2.5"><i data-lucide="sparkles" class="w-4 h-4 text-fuchsia-400 shrink-0 mt-0.5"></i><span><strong>Generate Resolusi 1080p Full HD</strong> — Kualitas video tertinggi dengan detail tajam.</span></li>
+              <li class="flex items-start gap-2.5"><i data-lucide="clock" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i><span><strong>Durasi Video hingga 30 Detik</strong> — Member FREE maks 5 detik, BASIC maks 20 detik, dan PRO hingga 30 detik per generate.</span></li>
+              <li class="flex items-start gap-2.5"><i data-lucide="sliders-horizontal" class="w-4 h-4 text-violet-400 shrink-0 mt-0.5"></i><span><strong>Akses Fitur Lanjutan Gratis</strong> — Atur Steps, Sampler, dan 3 kontrol LoRA (MysticXXX V5, LightX2V Turbo, HMNSFW AIO V2.5) tanpa biaya credit tambahan.</span></li>
+              <li class="flex items-start gap-2.5"><i data-lucide="zap" class="w-4 h-4 text-amber-400 shrink-0 mt-0.5"></i><span><strong>Prioritas Antrean Render #1</strong> — Antrean Member PRO diproses paling awal dibanding Member BASIC (#2) dan FREE (#3).</span></li>
+              <li class="flex items-start gap-2.5"><i data-lucide="shield-check" class="w-4 h-4 text-sky-400 shrink-0 mt-0.5"></i><span><strong>100% Bebas Iklan di Seluruh Halaman</strong> — Nikmati Studio, Galeri, dan Template sepenuhnya tanpa popup, banner, maupun iklan pengalihan.</span></li>
+              <li class="flex items-start gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i><span><strong>Aktivasi Instan via QRIS</strong> — Masa aktif 30 hari otomatis berjalan segera setelah pembayaran lunas.</span></li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- TAB 3: REFERRAL -->
+        <section id="acc-panel-referral" class="acc-panel ui-fade hidden grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <div class="lg:col-span-5 rounded-2xl bg-zinc-900/70 border border-zinc-800/90 p-5 flex flex-col gap-4 h-fit">
+            <div>
+              <h3 class="text-sm font-semibold text-white flex items-center gap-2">
+                <i data-lucide="gift" class="w-4 h-4 text-amber-400"></i>
+                <span data-i18n="ref_modal_title">Program Referral</span>
+              </h3>
+              <p id="ref-modal-sub" class="text-xs text-zinc-400 mt-1">Dapatkan bonus 10% Kredit Utama dari setiap top-up teman yang Anda undang.</p>
+            </div>
+            <div class="rounded-xl bg-zinc-950 border border-zinc-800 p-3.5 flex flex-col gap-3">
+              <div>
+                <span class="text-[11px] text-zinc-400 block mb-1.5" data-i18n="ref_code_mine">Kode Referral Anda</span>
+                <div class="flex items-center gap-2">
+                  <input id="ref-code-input" type="text" readonly value="..." class="flex-1 min-w-0 rounded-lg bg-zinc-900 border border-zinc-800 px-3 py-1.5 text-xs font-mono-code font-semibold text-amber-300 focus:outline-none" />
+                  <button id="btn-copy-ref-code" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-zinc-800 hover:bg-zinc-700 text-zinc-200 border border-zinc-700 transition shrink-0" data-i18n="prompt_ex_copy">Salin</button>
+                </div>
+                <div id="ref-edit-wrap" class="mt-2.5 pt-2.5 border-t border-zinc-800/80">
+                  <span class="text-[11px] text-zinc-400 block mb-1.5">Ubah Kode Referral <span class="text-amber-300 font-semibold">(Hanya 1x)</span></span>
+                  <div class="flex gap-2">
+                    <input id="ref-custom-input" type="text" maxlength="24" placeholder="Contoh: NAMAANDA88" class="flex-1 min-w-0 rounded-lg bg-zinc-900 border border-zinc-700 px-3 py-1.5 text-xs font-mono-code text-white focus:outline-none focus:border-violet-500" />
+                    <button id="btn-save-ref-code" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-amber-500/20 hover:bg-amber-500/35 text-amber-200 border border-amber-500/40 transition shrink-0">Ubah (1x)</button>
+                  </div>
+                  <p class="text-[10px] text-zinc-500 mt-1">4–24 karakter (huruf, angka, - atau _). Setelah diubah tidak dapat diganti lagi.</p>
+                </div>
+                <p id="ref-changed-badge" class="hidden mt-2 text-[11px] text-emerald-400 flex items-center gap-1.5"><i data-lucide="lock" class="w-3.5 h-3.5 shrink-0"></i><span>Kode referral sudah pernah diubah (batas maksimal 1x).</span></p>
+              </div>
+              <div>
+                <span class="text-[11px] text-zinc-400 block mb-1.5" data-i18n="ref_link_label">Link Undangan Anda</span>
+                <div class="flex items-center gap-2">
+                  <input id="ref-link-input" type="text" readonly value="Memuat..." class="flex-1 min-w-0 rounded-lg bg-zinc-900 border border-zinc-800 px-3 py-1.5 text-xs font-mono-code text-violet-300 focus:outline-none" />
+                  <button id="btn-copy-ref-link" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-violet-600 hover:bg-violet-500 text-white transition shrink-0" data-i18n="prompt_ex_copy">Salin</button>
+                  <button id="btn-share-ref-link" type="button" title="Bagikan Link" class="p-1.5 rounded-lg bg-emerald-600/20 hover:bg-emerald-600/35 text-emerald-300 border border-emerald-500/35 transition shrink-0">
+                    <i data-lucide="share-2" class="w-4 h-4"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div class="grid grid-cols-3 gap-2.5 text-center">
+              <div class="rounded-xl bg-zinc-950 border border-zinc-800 p-3">
+                <p class="text-[10px] text-zinc-500 uppercase">Bonus</p>
+                <p id="ref-stat-pct" class="text-base font-bold font-mono-code text-amber-300 mt-0.5">10%</p>
+              </div>
+              <div class="rounded-xl bg-zinc-950 border border-zinc-800 p-3">
+                <p class="text-[10px] text-zinc-500 uppercase" data-i18n="ref_stat_invited_lbl">Diundang</p>
+                <p id="ref-stat-invited" class="text-base font-bold font-mono-code text-white mt-0.5">0</p>
+              </div>
+              <div class="rounded-xl bg-zinc-950 border border-zinc-800 p-3">
+                <p class="text-[10px] text-zinc-500 uppercase" data-i18n="ref_stat_bonus_lbl">Total Bonus</p>
+                <p id="ref-stat-bonus" class="text-base font-bold font-mono-code text-emerald-400 mt-0.5">0 Cr</p>
+              </div>
+            </div>
+            <div class="rounded-xl bg-zinc-950/70 border border-zinc-800/80 p-3 text-[11px] text-zinc-400 flex flex-col gap-1.5">
+              <p class="font-semibold text-zinc-200" data-i18n="ref_how_title">Cara Kerja</p>
+              <p>1. <span data-i18n="ref_how_1">Bagikan link atau kode referral ke teman Anda.</span></p>
+              <p>2. <span data-i18n="ref_how_2">Teman mendaftar lewat link atau memasukkan kode Anda.</span></p>
+              <p>3. <span data-i18n="ref_how_3">Bonus Kredit Utama (permanen) otomatis masuk tiap teman top-up.</span></p>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 grid grid-cols-1 md:grid-cols-2 gap-5">
+            <div class="rounded-2xl bg-zinc-900/70 border border-zinc-800/90 p-5 flex flex-col gap-3">
+              <p class="text-xs font-semibold text-zinc-200" data-i18n="ref_bonus_hist">Riwayat Bonus Referral</p>
+              <div id="ref-bonuses-list" class="flex flex-col gap-1.5 text-xs"></div>
+            </div>
+            <div class="rounded-2xl bg-zinc-900/70 border border-zinc-800/90 p-5 flex flex-col gap-3">
+              <p class="text-xs font-semibold text-zinc-200" data-i18n="ref_invited_title">Pengguna Terdaftar via Link Anda</p>
+              <div id="ref-invited-list" class="flex flex-col gap-1.5 text-xs"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 4: LIBRARY PROMPT -->
+        <section id="acc-panel-prompt_lib" class="acc-panel ui-fade hidden rounded-2xl bg-zinc-900/70 border border-zinc-800/90 p-5 flex flex-col gap-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h3 class="text-sm font-semibold text-white flex items-center gap-2">
+                <i data-lucide="book-open-text" class="w-4 h-4 text-violet-400"></i>
+                <span data-i18n="nav_prompt_lib">Library Prompt</span>
+                <span id="prompt-library-count" class="text-xs font-normal text-zinc-400">(0)</span>
+              </h3>
+              <p class="text-xs text-zinc-400 mt-0.5">Simpan dan gunakan ulang prompt favorit Anda kapan saja di Studio.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <input id="prompt-lib-search" type="search" data-i18n-ph="search_lib_ph" placeholder="Cari judul atau isi prompt..." class="w-56 rounded-lg bg-zinc-950 border border-zinc-800 px-3 py-1.5 text-xs text-zinc-100 focus:outline-none focus:border-violet-500" />
+              <button id="btn-toggle-new-prompt" type="button" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-violet-600 hover:bg-violet-500 text-white transition shrink-0" data-i18n="add_prompt_btn">+ Tambah Prompt</button>
+            </div>
+          </div>
+
+          <form id="new-prompt-form" class="hidden rounded-xl bg-zinc-950 border border-zinc-800 p-4 flex flex-col gap-2.5">
+            <input id="new-prompt-title" type="text" required data-i18n-ph="new_prompt_title_ph" placeholder="Judul prompt (mis. Sinematik Potret)" class="w-full rounded-lg bg-zinc-900 border border-zinc-800 px-3 py-2 text-xs text-zinc-100 focus:outline-none focus:border-violet-500" />
+            <textarea id="new-prompt-text" rows="3" required data-i18n-ph="new_prompt_text_ph" placeholder="Tulis isi prompt lengkap..." class="w-full rounded-lg bg-zinc-900 border border-zinc-800 px-3 py-2 text-xs text-zinc-100 focus:outline-none focus:border-violet-500"></textarea>
+            <div class="flex justify-end gap-2">
+              <button id="btn-cancel-new-prompt" type="button" class="px-3 py-1.5 rounded-lg text-xs bg-zinc-800 text-zinc-300">Batal</button>
+              <button type="submit" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-emerald-600 hover:bg-emerald-500 text-white">Simpan ke Library</button>
+            </div>
+          </form>
+
+          <div id="prompt-library-list" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+        </section>
+
+
+      </main>
+    </div>
+  </div>
+
+  <script>
+    const I18N = {
+      id: {
+        language: 'Bahasa', nav_studio: 'Studio Generate', nav_gallery: 'Galeri Saya', nav_public_gallery: 'Template',
+        nav_ref_lib: 'Pustaka Referensi', nav_member_chat: 'Obrolan Member', nav_contact_admin: 'Hubungi Kami',
+        nav_missions: 'Misi Gratis', nav_wallet: 'Dompet', account_title: 'Pengaturan', nav_admin: 'Panel Admin',
+        credit_balance: 'Kredit Utama', topup_short: 'Isi',
+        account_sub: 'Atur foto profil, keamanan akun, Member PRO, Referral, dan Pustaka Prompt.',
+        acc_tab_profile: 'Profil & Keamanan', nav_pro: 'Member PRO', nav_referral: 'Referral 10%',
+        nav_prompt_lib: 'Pustaka Prompt', 
+        profile_photo: 'Foto Profil', profile_photo_sub: 'Unggah foto profil Anda (JPG, PNG, WEBP, GIF — maks. 3 MB).',
+        change_photo: 'Ubah Foto Profil', remove_photo: 'Hapus Foto',
+        account_info: 'Informasi Akun',
+        account_locked_note: 'Username dan email bersifat permanen dan tidak dapat diubah. Anda hanya dapat mengganti foto profil atau kata sandi.',
+        change_password: 'Ubah Kata Sandi', current_password: 'Kata Sandi Saat Ini',
+        new_password: 'Kata Sandi Baru (min. 6 karakter)', update_password: 'Perbarui Kata Sandi',
+        pro_modal_title: 'Upgrade Member PRO', sub_fee: 'Biaya Langganan', per_30_days: '/ 30 Hari',
+        ref_modal_title: 'Program Referral', ref_code_mine: 'Kode Referral Anda', ref_stat_invited_lbl: 'Diundang', ref_stat_bonus_lbl: 'Total Bonus', ref_how_title: 'Cara Kerja', ref_how_1: 'Bagikan link atau kode referral ke teman Anda.', ref_how_2: 'Teman mendaftar lewat link atau memasukkan kode Anda.', ref_how_3: 'Bonus Kredit Utama (permanen) otomatis masuk tiap teman top-up.',
+        
+        prompt_ex_all: 'Semua', prompt_ex_use: 'Pakai di Studio', prompt_ex_copy: 'Salin',
+        
+        
+        pro_benefits_title: 'Keuntungan Member PRO',
+        ref_link_label: 'Link Undangan Anda',
+        ref_bonus_hist: 'Riwayat Bonus Referral',
+        ref_invited_title: 'Pengguna Terdaftar via Link Anda',
+        search_lib_ph: 'Cari judul atau isi prompt...',
+        add_prompt_btn: '+ Tambah Prompt',
+        new_prompt_title_ph: 'Judul prompt (mis. Sinematik Potret)',
+        new_prompt_text_ph: 'Tulis isi prompt lengkap...',
+        search_ex_ph: 'Cari judul, kategori, atau isi contoh prompt...'
+      },
+      en: {
+        language: 'Language', nav_studio: 'Generate Studio', nav_gallery: 'My Gallery', nav_public_gallery: 'Templates',
+        nav_ref_lib: 'Reference Library', nav_member_chat: 'Member Chat', nav_contact_admin: 'Contact Us',
+        nav_missions: 'Free Missions', nav_wallet: 'Wallet', account_title: 'Settings', nav_admin: 'Admin Panel',
+        credit_balance: 'Main Credits', topup_short: 'Add',
+        account_sub: 'Manage profile photo, account security, PRO membership, Referral, and Prompt Library.',
+        acc_tab_profile: 'Profile & Security', nav_pro: 'PRO Member', nav_referral: '10% Referral',
+        nav_prompt_lib: 'Prompt Library', nav_prompt_ex: 'Prompt Examples',
+        profile_photo: 'Profile Photo', profile_photo_sub: 'Upload your profile photo (JPG, PNG, WEBP, GIF — max 3 MB).',
+        change_photo: 'Change Photo', remove_photo: 'Remove Photo',
+        account_info: 'Account Information',
+        account_locked_note: 'Username and email are permanent and cannot be changed. You can only update your profile photo or password.',
+        change_password: 'Change Password', current_password: 'Current Password',
+        new_password: 'New Password (min. 6 characters)', update_password: 'Update Password',
+        pro_modal_title: 'Upgrade to PRO Member', sub_fee: 'Subscription Fee', per_30_days: '/ 30 Days',
+        ref_modal_title: 'Referral Program', ref_code_mine: 'Your Referral Code', ref_stat_invited_lbl: 'Invited', ref_stat_bonus_lbl: 'Total Bonus', ref_how_title: 'How It Works', ref_how_1: 'Share your referral link or code with friends.', ref_how_2: 'Friends sign up using your link or enter your code.', ref_how_3: 'Permanent Main Credits are automatically credited on every top-up.',
+        prompt_ex_title: 'Prompt Examples', prompt_ex_sub: 'Pick a ready-to-use prompt example curated by Admin.',
+        prompt_ex_all: 'All', prompt_ex_use: 'Use in Studio', prompt_ex_copy: 'Copy',
+        prompt_ex_empty: 'No prompt examples available from Admin yet.',
+        prompt_ex_copied: 'Prompt example copied.',
+        pro_benefits_title: 'PRO Member Benefits',
+        ref_link_label: 'Your Referral Link',
+        ref_bonus_hist: 'Referral Bonus History',
+        ref_invited_title: 'Users Joined via Your Link',
+        search_lib_ph: 'Search title or prompt text...',
+        add_prompt_btn: '+ Add Prompt',
+        new_prompt_title_ph: 'Prompt title (e.g. Cinematic Portrait)',
+        new_prompt_text_ph: 'Write full prompt text...',
+        search_ex_ph: 'Search title, category, or example text...'
+      }
+    };
+    let currentLang = 'id';
+    try { currentLang = localStorage.getItem('studioku_lang') === 'en' ? 'en' : 'id'; } catch (e) {}
+    function t(k) { return (I18N[currentLang] && I18N[currentLang][k]) || I18N.id[k] || k; }
+    function applyLanguage(lang) {
+      currentLang = lang === 'en' ? 'en' : 'id';
+      document.documentElement.lang = currentLang;
+      try { localStorage.setItem('studioku_lang', currentLang); } catch (e) {}
+      document.querySelectorAll('[data-i18n]').forEach(n => { if (I18N[currentLang][n.dataset.i18n]) n.textContent = I18N[currentLang][n.dataset.i18n]; });
+      document.querySelectorAll('[data-i18n-ph]').forEach(n => { if (I18N[currentLang][n.dataset.i18nPh]) n.placeholder = I18N[currentLang][n.dataset.i18nPh]; });
+      document.querySelectorAll('.lang-btn').forEach(b => {
+        b.className = b.dataset.setLang === currentLang ? 'lang-btn px-2 py-0.5 rounded-md bg-violet-600 text-white transition' : 'lang-btn px-2 py-0.5 rounded-md text-zinc-400 hover:text-white transition';
+      });
+      if (typeof state !== 'undefined' && typeof updateProUI === 'function') updateProUI();
+    }
+
+    const state = {
+      isPro: <%= isPro ? 'true' : 'false' %>,
+      isBasic: <%= isBasicUp ? 'true' : 'false' %>,
+      proExpiresAt: <%- JSON.stringify(user?.pro_expires_at ?? null) %>,
+      pricing: { pro_monthly_price: 100000, pro_bonus_credits: 15 },
+      avatarInitial: <%- JSON.stringify(avatarInitial) %>,
+      savedPrompts: [],
+
+      proPayMethod: 'shopeepay_qris',
+      proPaymentId: null,
+      proPollTimer: null
+    };
+
+    function escapeHtml(s) {
+      return String(s ?? '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+    }
+    function fmtRp(n) { return 'Rp ' + Number(n || 0).toLocaleString('id-ID'); }
+    function toFormData(obj) {
+      const fd = new FormData();
+      Object.entries(obj).forEach(([k, v]) => fd.append(k, String(v ?? '')));
+      return fd;
+    }
+    function showToast(msg, type = 'info') {
+      const colors = { info: 'bg-zinc-900 border-zinc-700 text-zinc-100', success: 'bg-emerald-950/90 border-emerald-700 text-emerald-200', warning: 'bg-amber-950/90 border-amber-700 text-amber-200', error: 'bg-rose-950/90 border-rose-700 text-rose-200' };
+      const div = document.createElement('div');
+      div.className = `pointer-events-auto rounded-xl border px-3.5 py-2.5 text-xs shadow-xl ${colors[type] || colors.info}`;
+      div.textContent = msg;
+      document.getElementById('toast-container').appendChild(div);
+      setTimeout(() => div.remove(), 4000);
+    }
+    async function safeFetchJson(url, options = {}) {
+      const res = await fetch(url, options);
+      const raw = await res.text();
+      let data = null;
+      try { data = JSON.parse(raw); } catch (e) { throw new Error(`Respons server tidak valid (HTTP ${res.status})`); }
+      if (data && data.auth_required) { window.location.href = 'auth.php'; throw new Error('Sesi habis.'); }
+      if (!res.ok || (data && data.ok === false)) throw new Error((data && data.error) || `HTTP ${res.status}`);
+      return data;
+    }
+
+    function applyAvatarDom(url) {
+      const html = url
+        ? `<img src="${escapeHtml(url)}" alt="Avatar" class="w-full h-full object-cover" />`
+        : escapeHtml(state.avatarInitial);
+      ['sidebar-user-avatar', 'header-user-avatar', 'profile-avatar-preview'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.innerHTML = html;
+      });
+      document.getElementById('btn-remove-avatar').classList.toggle('hidden', !url);
+    }
+
+    function updateProUI() {
+      const lbl = state.isPro ? 'PRO' : (state.isBasic ? 'BASIC' : 'FREE');
+      const sb = document.getElementById('sidebar-plan-badge');
+      const tb = document.getElementById('setting-tier-badge');
+      if (sb) {
+        sb.textContent = lbl;
+        sb.className = state.isPro ? 'sb-label text-[9px] font-bold uppercase px-1.5 py-0.5 rounded bg-amber-500/25 text-amber-300 border border-amber-500/50'
+          : (state.isBasic ? 'sb-label text-[9px] font-bold uppercase px-1.5 py-0.5 rounded bg-sky-500/25 text-sky-300 border border-sky-500/50' : 'sb-label text-[9px] font-bold uppercase px-1.5 py-0.5 rounded bg-zinc-800 text-zinc-400 border border-zinc-700');
+      }
+      if (tb) {
+        tb.textContent = lbl;
+        tb.className = state.isPro ? 'text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-amber-500/25 text-amber-300 border border-amber-500/50'
+          : (state.isBasic ? 'text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-sky-500/25 text-sky-300 border border-sky-500/50' : 'text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-zinc-800 text-zinc-400 border border-zinc-700');
+      }
+      const proPrice = Number((state.pricing && state.pricing.pro_monthly_price) || 100000);
+      const proBonus = Math.max(0, Number((state.pricing && state.pricing.pro_bonus_credits) ?? 15));
+      document.getElementById('pro-price-display').textContent = fmtRp(proPrice);
+      const bEl = document.getElementById('pro-bonus-badge');
+      if (bEl) bEl.textContent = `+${proBonus} Credit`;
+      const sub = document.getElementById('pro-status-subtitle');
+      const btnLbl = document.getElementById('btn-pay-pro-label');
+      if (state.isPro) {
+        sub.textContent = state.proExpiresAt ? `Status PRO Aktif hingga ${state.proExpiresAt}` : 'Status PRO Aktif (Admin / Unlimited)';
+        btnLbl.textContent = `Perpanjang PRO +30 Hari (${fmtRp(proPrice)})`;
+      } else {
+        sub.textContent = currentLang === 'en'
+          ? (state.isBasic ? 'Current tier: BASIC — Upgrade to PRO for 1080p, 30s, #1 Priority & Advanced Controls' : 'Current tier: FREE — Unlock 1080p, 30s, Ad-Free & Advanced Controls')
+          : (state.isBasic ? 'Tier saat ini: BASIC — Upgrade ke PRO untuk 1080p, 30s, Prioritas #1 & Fitur Lanjutan' : 'Tier saat ini: FREE — Buka 1080p, 30s, Bebas Iklan & Fitur Lanjutan');
+        btnLbl.textContent = `Upgrade ke PRO (${fmtRp(proPrice)})`;
+      }
+      const mtOn = Boolean(state.pricing && state.pricing.midtrans_enabled);
+      const spOn = Boolean(state.pricing && state.pricing.shopeepay_enabled);
+      const anyOn = mtOn || spOn;
+      const bMt = document.getElementById('btn-pro-pm-midtrans');
+      const bSp = document.getElementById('btn-pro-pm-shopeepay');
+      if (bMt) bMt.classList.toggle('hidden', anyOn && !mtOn);
+      if (bSp) bSp.classList.toggle('hidden', anyOn && !spOn);
+      const enabledList = [];
+      if (spOn) enabledList.push('shopeepay_qris');
+      if (mtOn) enabledList.push('midtrans');
+      if (enabledList.length && !enabledList.includes(state.proPayMethod)) {
+        state.proPayMethod = enabledList[0];
+      }
+      applyProPayMethodUI();
+    }
+
+    function applyProPayMethodUI() {
+      const pm = state.proPayMethod || 'shopeepay_qris';
+      const bMt = document.getElementById('btn-pro-pm-midtrans');
+      const bSp = document.getElementById('btn-pro-pm-shopeepay');
+      if (bMt) bMt.className = (pm === 'midtrans'
+        ? 'rounded-xl bg-indigo-500/15 border border-indigo-500 px-3 py-2 flex items-center justify-center gap-1.5 font-semibold text-indigo-200 transition'
+        : 'rounded-xl bg-zinc-950 border border-zinc-800 hover:border-indigo-500/50 px-3 py-2 flex items-center justify-center gap-1.5 font-semibold text-zinc-400 transition')
+        + (bMt.classList.contains('hidden') ? ' hidden' : '');
+      if (bSp) bSp.className = (pm === 'shopeepay_qris'
+        ? 'rounded-xl bg-orange-500/15 border border-orange-500 px-3 py-2 flex items-center justify-center gap-1.5 font-semibold text-orange-200 transition'
+        : 'rounded-xl bg-zinc-950 border border-zinc-800 hover:border-orange-500/50 px-3 py-2 flex items-center justify-center gap-1.5 font-semibold text-zinc-400 transition')
+        + (bSp.classList.contains('hidden') ? ' hidden' : '');
+    }
+
+    function setProPayMethod(m) {
+      if (m === 'shopeepay_qris' && state.pricing && !state.pricing.shopeepay_enabled) {
+        showToast('Metode pembayaran QRIS belum diaktifkan oleh admin.', 'warning');
+        return;
+      }
+      if (m === 'midtrans' && state.pricing && !state.pricing.midtrans_enabled) {
+        showToast('Pembayaran GoPay & OVO belum diaktifkan oleh admin.', 'warning');
+        return;
+      }
+      state.proPayMethod = (m === 'shopeepay_qris') ? 'shopeepay_qris' : 'midtrans';
+      applyProPayMethodUI();
+    }
+
+    function loadProMidtransSnapScript(cfg) {
+      return new Promise((resolve) => {
+        if (window.snap && typeof window.snap.pay === 'function') { resolve(true); return; }
+        const url = (cfg && cfg.snap_js_url) || '';
+        const ck  = (cfg && cfg.client_key) || '';
+        if (!url || !ck) { resolve(false); return; }
+        let sc = document.getElementById('midtrans-snap-js');
+        if (sc) {
+          sc.addEventListener('load', () => resolve(Boolean(window.snap && window.snap.pay)), { once: true });
+          sc.addEventListener('error', () => resolve(false), { once: true });
+          return;
+        }
+        sc = document.createElement('script');
+        sc.id = 'midtrans-snap-js';
+        sc.src = url;
+        sc.setAttribute('data-client-key', ck);
+        sc.onload = () => resolve(Boolean(window.snap && window.snap.pay));
+        sc.onerror = () => resolve(false);
+        document.head.appendChild(sc);
+      });
+    }
+
+    async function launchProMidtransSnap(orderData) {
+      const mtCfg = orderData.midtrans || (state.pricing && state.pricing.midtrans_config) || {};
+      const token = (orderData.midtrans && orderData.midtrans.snap_token) || orderData.payment_id || '';
+      const redir = (orderData.midtrans && orderData.midtrans.redirect_url) || orderData.checkout_url || '';
+      if (!token) {
+        if (redir && /^https?:\/\//i.test(redir)) window.open(redir, '_blank', 'noopener');
+        return;
+      }
+      const ready = await loadProMidtransSnapScript(mtCfg);
+      if (ready && window.snap && typeof window.snap.pay === 'function') {
+        window.snap.pay(token, {
+          uiMode: 'deeplink',
+          onSuccess: () => { showToast('Pembayaran diterima! Memverifikasi PRO...', 'info'); pollProStatus(true); },
+          onPending: () => { showToast('Menunggu penyelesaian pembayaran...', 'info'); pollProStatus(true); },
+          onError: () => { showToast('Pembayaran gagal atau dibatalkan.', 'error'); },
+          onClose: () => { pollProStatus(false); }
+        });
+      } else if (redir && /^https?:\/\//i.test(redir)) {
+        window.open(redir, '_blank', 'noopener');
+      } else {
+        showToast('Jendela pembayaran belum siap. Gunakan tombol Buka Halaman Pembayaran.', 'warning');
+      }
+    }
+
+    async function loadMe() {
+      try {
+        const data = await safeFetchJson('api.php?action=me');
+        if (data.user) {
+          state.isPro = !!data.user.is_pro;
+          state.isBasic = !!data.user.is_basic;
+          state.proExpiresAt = data.user.pro_expires_at || null;
+          const mainCr = Number(data.user.credits || 0);
+          const bonusCr = Number(data.user.bonus_credits || 0);
+          const expTs = Number(data.user.bonus_expires_ts || 0);
+          const remLabel = (() => {
+            if (!expTs) return '72j';
+            const rem = Math.max(0, expTs - Math.floor(Date.now() / 1000));
+            const h = Math.floor(rem / 3600), m = Math.floor((rem % 3600) / 60);
+            return h > 0 ? `${h}j ${m}m` : `${m}m`;
+          })();
+          document.getElementById('user-credits-badge').textContent = `${mainCr} Credit`;
+          const bonusBadge = document.getElementById('user-bonus-badge');
+          if (bonusBadge) {
+            if (bonusCr > 0) {
+              bonusBadge.textContent = `+${bonusCr} Bonus (${remLabel})`;
+              bonusBadge.classList.remove('hidden');
+            } else {
+              bonusBadge.classList.add('hidden');
+            }
+          }
+          document.getElementById('mobile-credits-badge').textContent = `${mainCr + bonusCr} Cr`;
+          applyAvatarDom(data.user.avatar_url || '');
+        }
+        if (data.pricing) state.pricing = data.pricing;
+        updateProUI();
+      } catch (e) {}
+    }
+
+    async function startProUpgrade() {
+      if (state.creatingPro) return;
+      state.creatingPro = true;
+      const payBtn = document.getElementById('btn-pay-pro');
+      if (payBtn) payBtn.disabled = true;
+      try {
+        const pm = state.proPayMethod || 'shopeepay_qris';
+        showToast('Menyiapkan pembayaran Upgrade PRO...', 'info');
+        const data = await safeFetchJson('api.php?action=create_pro_upgrade', { method: 'POST', body: toFormData({ payment_method: pm }) });
+        const pmLower = String(data.payment_method || pm).toLowerCase();
+        const isSP = pmLower === 'shopeepay_qris' || pmLower === 'shopeepay';
+        const isInlineQr = isSP;
+        state.proPaymentId = data.payment_id;
+        state.proOrderData = data;
+        const mtBox = document.getElementById('pro-midtrans-container');
+        const qrBoxWrap = document.getElementById('pro-inline-qr-container');
+        const qrBox = document.getElementById('pro-qr-img-box');
+        const qrImg = document.getElementById('pro-qr-img');
+        const qrTitle = document.getElementById('pro-qr-title');
+        const exactLbl = document.getElementById('pro-qris-exact-label');
+        const proChkBtn = document.getElementById('btn-pro-check-now');
+        if (proChkBtn) proChkBtn.classList.remove('hidden');
+        if (mtBox) mtBox.classList.toggle('hidden', isInlineQr);
+        if (qrBoxWrap) qrBoxWrap.classList.toggle('hidden', !isInlineQr);
+        if (isInlineQr) {
+          const qrMeta = data.shopeepay || {};
+          if (qrTitle) qrTitle.textContent = 'Pembayaran QRIS';
+          const qUrl = data.qr_url || qrMeta.qris_url || '';
+          if (qrImg && qrBox) {
+            if (qUrl && /^(https?:\/\/|data:image\/(png|jpeg|jpg|webp|svg\+xml);base64,)/i.test(qUrl)) { qrImg.src = qUrl; qrBox.classList.remove('hidden'); }
+            else { qrImg.removeAttribute('src'); qrBox.classList.add('hidden'); }
+          }
+          if (exactLbl) exactLbl.textContent = 'Bayar persis hingga 2 digit terakhir:';
+          const expText = data.expiry_time || qrMeta.expires_at || '';
+          document.getElementById('pro-qris-expiry').textContent = expText
+            ? `Berlaku hingga: ${expText} • Dicek otomatis tiap 10 detik`
+            : 'Scan QRIS via e-wallet / m-banking mana saja • Berlaku 15 menit';
+        } else {
+          if (exactLbl) exactLbl.textContent = 'Total Pembayaran:';
+          document.getElementById('pro-qris-expiry').textContent = 'Selesaikan pembayaran melalui GoPay atau OVO pada jendela pembayaran.';
+        }
+        document.getElementById('pro-qris-amount').textContent = fmtRp(data.pay_amount);
+        const link = document.getElementById('pro-qris-link');
+        if (data.checkout_url && /^https?:\/\//i.test(data.checkout_url)) {
+          link.href = data.checkout_url;
+          link.textContent = 'Buka Halaman Pembayaran';
+          link.className = 'px-3 py-2 rounded-lg text-xs font-semibold bg-violet-600 hover:bg-violet-500 text-white transition';
+          link.classList.remove('hidden');
+        } else { link.classList.add('hidden'); }
+        document.getElementById('pro-qris-badge').textContent = 'Menunggu Pembayaran...';
+        document.getElementById('pro-qris-badge').className = 'text-xs font-semibold px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/40';
+        document.getElementById('pro-offer-box').classList.add('hidden');
+        document.getElementById('pro-qris-box').classList.remove('hidden');
+        if (!isInlineQr) launchProMidtransSnap(data);
+        if (isInlineQr) {
+          if (state.proPollTimer) clearTimeout(state.proPollTimer);
+          state.proPollTimer = setTimeout(() => pollProStatus(false), 6000);
+        } else {
+          pollProStatus();
+        }
+      } catch (e) {
+        showToast(e.message, 'error');
+      } finally {
+        state.creatingPro = false;
+        if (payBtn) payBtn.disabled = false;
+      }
+    }
+
+    async function pollProStatus(manual = false) {
+      if (!state.proPaymentId) return;
+      if (state.proPollTimer) clearTimeout(state.proPollTimer);
+      try {
+        const res = await safeFetchJson(`api.php?action=check_topup&payment_id=${encodeURIComponent(state.proPaymentId)}`);
+        const badge = document.getElementById('pro-qris-badge');
+        if (res.status === 'paid') {
+          const added = Number(res.credits_added || (state.pricing && state.pricing.pro_bonus_credits) || 15);
+          badge.textContent = added > 0 ? `Member PRO Aktif (+${added} Credit)!` : 'Member PRO Aktif!';
+          badge.className = 'text-xs font-semibold px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40';
+          showToast(added > 0 ? `Upgrade Member PRO aktif! Bonus +${added} Credit ditambahkan.` : 'Upgrade Member PRO berhasil diaktifkan!', 'success');
+          state.proPaymentId = null;
+          await loadMe();
+          return;
+        }
+        if (res.status === 'expired' || res.status === 'cancelled' || res.status === 'failed') {
+          badge.textContent = res.status === 'cancelled' ? 'Pembayaran Dibatalkan' : 'Pembayaran Kedaluwarsa / Gagal';
+          badge.className = 'text-xs font-semibold px-3 py-1 rounded-full bg-rose-500/20 text-rose-300 border border-rose-500/40';
+          state.proPaymentId = null;
+          return;
+        }
+        if (manual) showToast(res.gateway_error ? ('Cek gateway: ' + res.gateway_error) : 'Pembayaran PRO masih menunggu konfirmasi...', res.gateway_error ? 'warning' : 'info');
+        const pollMs = (state.proOrderData && state.proOrderData.payment_method === 'shopeepay_qris') ? 10000 : 4500;
+        state.proPollTimer = setTimeout(() => pollProStatus(false), pollMs);
+      } catch (e) {
+        state.proPollTimer = setTimeout(() => pollProStatus(false), 6000);
+      }
+    }
+
+    async function loadReferralData() {
+      try {
+        const d = await safeFetchJson('api.php?action=my_referral');
+        const pct = d.bonus_percent ?? 10;
+        const codeEl = document.getElementById('ref-code-input');
+        if (codeEl) codeEl.value = d.referral_code || '';
+        document.getElementById('ref-link-input').value = d.referral_url || '';
+        const editWrap = document.getElementById('ref-edit-wrap');
+        const chgBadge = document.getElementById('ref-changed-badge');
+        if (editWrap && chgBadge) {
+          const locked = !!d.referral_code_changed;
+          editWrap.classList.toggle('hidden', locked);
+          chgBadge.classList.toggle('hidden', !locked);
+        }
+        document.getElementById('ref-stat-pct').textContent = `${pct}%`;
+        document.getElementById('ref-stat-invited').textContent = String(d.invited_count || 0);
+        document.getElementById('ref-stat-bonus').textContent = `${d.total_bonus || 0} Cr`;
+        document.getElementById('ref-modal-sub').textContent = currentLang === 'en'
+          ? `Earn ${pct}% permanent Main Credits from every top-up made by friends who sign up via your link or code.`
+          : `Dapatkan bonus ${pct}% Kredit Utama permanen dari setiap top-up teman yang mendaftar lewat link atau kode Anda.`;
+        document.getElementById('ref-bonuses-list').innerHTML = (d.bonuses && d.bonuses.length)
+          ? d.bonuses.map(b => `<div class="flex items-center justify-between gap-2 rounded-lg bg-zinc-950 border border-zinc-800 px-3 py-2"><div class="min-w-0"><p class="text-zinc-300 truncate">${escapeHtml(b.note)}</p><p class="text-[10px] font-mono-code text-zinc-500">${escapeHtml(b.created_at || '')}</p></div><span class="font-mono-code font-semibold text-emerald-400 shrink-0">+${b.change_amount} Cr</span></div>`).join('')
+          : `<p class="text-zinc-500">${currentLang === 'en' ? 'No referral bonuses yet.' : 'Belum ada bonus referral yang masuk.'}</p>`;
+        document.getElementById('ref-invited-list').innerHTML = (d.invited && d.invited.length)
+          ? d.invited.map(u => `<div class="flex items-center justify-between gap-2 rounded-lg bg-zinc-950 border border-zinc-800 px-3 py-2"><div class="flex items-center gap-2 min-w-0"><span class="text-zinc-200 font-medium truncate">@${escapeHtml(u.name)}</span><span class="text-[9px] uppercase font-bold px-1.5 py-0.5 rounded ${u.status === 'active' ? 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/30' : 'bg-zinc-800 text-zinc-500 border border-zinc-700'}">${u.status === 'active' ? (currentLang === 'en' ? 'Active' : 'Aktif') : escapeHtml(u.status || '')}</span></div><span class="font-mono-code text-zinc-500 shrink-0">${escapeHtml(u.joined_at)}</span></div>`).join('')
+          : `<p class="text-zinc-500">${currentLang === 'en' ? 'No users have signed up via your link yet.' : 'Belum ada pengguna yang mendaftar lewat link Anda.'}</p>`;
+      } catch (e) { showToast(e.message, 'error'); }
+    }
+
+    function usePromptInStudio(text) {
+      try { localStorage.setItem('studioku_apply_prompt', String(text || '')); } catch (e) {}
+      window.location.href = 'index.php';
+    }
+
+    async function loadSavedPrompts() {
+      try {
+        const data = await safeFetchJson('api.php?action=list_prompts');
+        state.savedPrompts = data.items || [];
+        renderPromptLibrary();
+      } catch (e) {}
+    }
+
+    function renderPromptLibrary() {
+      document.getElementById('tab-prompts-count').textContent = String(state.savedPrompts.length);
+      document.getElementById('prompt-library-count').textContent = `(${state.savedPrompts.length})`;
+      const box = document.getElementById('prompt-library-list');
+      const q = (document.getElementById('prompt-lib-search').value || '').toLowerCase();
+      const items = state.savedPrompts.filter(p =>
+        String(p.title || '').toLowerCase().includes(q) || String(p.prompt_text || '').toLowerCase().includes(q)
+      );
+      if (!items.length) {
+        box.innerHTML = '<div class="col-span-full rounded-xl border border-dashed border-zinc-800 bg-zinc-950/50 p-8 text-center text-xs text-zinc-500">Belum ada prompt tersimpan. Klik <strong>+ Tambah Prompt</strong> untuk menambahkan.</div>';
+        return;
+      }
+      box.innerHTML = items.map(p => `
+        <div class="rounded-xl bg-zinc-950 border border-zinc-800 p-3.5 flex flex-col gap-2">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <p class="text-xs font-semibold text-white">${escapeHtml(p.title)}</p>
+              <p class="text-[10px] font-mono-code text-zinc-500">${escapeHtml(p.created_at || '')}</p>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button type="button" data-use-prompt="${p.id}" class="use-saved-prompt px-2.5 py-1 rounded-md text-[11px] font-semibold bg-violet-600/25 hover:bg-violet-600/40 text-violet-200 border border-violet-500/30 transition">${escapeHtml(t('prompt_ex_use'))}</button>
+              <button type="button" data-del-prompt="${p.id}" class="del-saved-prompt p-1 rounded-md bg-rose-950/60 hover:bg-rose-900/70 text-rose-300 border border-rose-800/60 transition" title="Hapus prompt"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+            </div>
+          </div>
+          <p class="text-xs text-zinc-400 line-clamp-4 whitespace-pre-line">${escapeHtml(p.prompt_text)}</p>
+        </div>`).join('');
+
+      box.querySelectorAll('.use-saved-prompt').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const found = state.savedPrompts.find(x => String(x.id) === String(btn.dataset.usePrompt));
+          if (found) usePromptInStudio(found.prompt_text);
+        });
+      });
+      box.querySelectorAll('.del-saved-prompt').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          try {
+            await safeFetchJson('api.php?action=delete_prompt', { method: 'POST', body: toFormData({ id: btn.dataset.delPrompt }) });
+            state.savedPrompts = state.savedPrompts.filter(x => String(x.id) !== String(btn.dataset.delPrompt));
+            renderPromptLibrary();
+            showToast('Prompt dihapus dari Library.', 'info');
+          } catch (err) { showToast(err.message, 'error'); }
+        });
+      });
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function switchAccountTab(tabName) {
+      document.querySelectorAll('.acc-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById('acc-panel-' + tabName)?.classList.remove('hidden');
+      document.querySelectorAll('.acc-tab-btn').forEach(b => {
+        const act = b.dataset.accTab === tabName;
+        b.className = act
+          ? 'acc-tab-btn inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold bg-violet-600/20 text-violet-200 border border-violet-500/45 transition'
+          : 'acc-tab-btn inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-medium bg-zinc-900/80 text-zinc-400 hover:text-white border border-zinc-800 transition';
+      });
+      if (tabName === 'pro') updateProUI();
+      if (tabName === 'referral') loadReferralData();
+      if (tabName === 'prompt_lib') renderPromptLibrary();
+      try { history.replaceState(null, '', `account.php?tab=${encodeURIComponent(tabName)}`); } catch (e) {}
+      if (window.lucide) lucide.createIcons();
+    }
+
+    // Sidebar controls
+    const sidebar = document.getElementById('app-sidebar');
+    const backdrop = document.getElementById('sidebar-backdrop');
+    document.getElementById('btn-open-sidebar')?.addEventListener('click', () => { sidebar.classList.remove('-translate-x-full'); backdrop.classList.remove('hidden'); });
+    document.getElementById('btn-close-sidebar')?.addEventListener('click', () => { sidebar.classList.add('-translate-x-full'); backdrop.classList.add('hidden'); });
+    backdrop?.addEventListener('click', () => { sidebar.classList.add('-translate-x-full'); backdrop.classList.add('hidden'); });
+    function applyMini(isMini) {
+      sidebar.classList.toggle('sidebar-mini', isMini);
+      const btn = document.getElementById('btn-toggle-mini');
+      if (btn) {
+        btn.title = isMini ? 'Perluas Sidebar' : 'Mode Minimalis Sidebar';
+        btn.innerHTML = `<i data-lucide="${isMini ? 'panel-left-open' : 'panel-left-close'}" class="w-4 h-4"></i>`;
+        if (window.lucide) lucide.createIcons();
+      }
+      try { localStorage.setItem('studioku_sidebar_mini', isMini ? '1' : '0'); } catch (e) {}
+    }
+
+    document.getElementById('btn-toggle-mini')?.addEventListener('click', () => applyMini(!sidebar.classList.contains('sidebar-mini')));
+    try { if (localStorage.getItem('studioku_sidebar_mini') === '1') applyMini(true); } catch (e) {}
+
+    // Avatar upload & remove
+    document.getElementById('btn-upload-avatar')?.addEventListener('click', () => document.getElementById('avatar-file-input').click());
+    document.getElementById('avatar-file-input')?.addEventListener('change', async (e) => {
+      const file = e.target.files && e.target.files[0];
+      e.target.value = '';
+      if (!file) return;
+      if (file.size > 3 * 1024 * 1024) { showToast('Ukuran foto maksimal 3 MB.', 'warning'); return; }
+      const fd = new FormData();
+      fd.append('avatar', file);
+      try {
+        showToast('Mengunggah foto profil...', 'info');
+        const res = await safeFetchJson('api.php?action=upload_avatar', { method: 'POST', body: fd });
+        applyAvatarDom(res.avatar_url || '');
+        showToast(res.message || 'Foto profil berhasil diperbarui.', 'success');
+      } catch (err) { showToast(err.message, 'error'); }
+    });
+    document.getElementById('btn-remove-avatar')?.addEventListener('click', async () => {
+      try {
+        const res = await safeFetchJson('api.php?action=remove_avatar', { method: 'POST' });
+        applyAvatarDom('');
+        showToast(res.message || 'Foto profil dihapus.', 'info');
+      } catch (err) { showToast(err.message, 'error'); }
+    });
+
+    // PRO & Referral events
+    document.getElementById('btn-pay-pro')?.addEventListener('click', startProUpgrade);
+    document.getElementById('btn-pro-check-now')?.addEventListener('click', () => pollProStatus(true));
+    document.getElementById('btn-pro-qris-back')?.addEventListener('click', () => {
+      state.proPaymentId = null;
+      if (state.proPollTimer) clearTimeout(state.proPollTimer);
+      document.getElementById('pro-qris-box').classList.add('hidden');
+      document.getElementById('pro-offer-box').classList.remove('hidden');
+    });
+    document.getElementById('btn-copy-ref-link')?.addEventListener('click', async () => {
+      const val = document.getElementById('ref-link-input').value;
+      if (!val || val === 'Memuat...') return;
+      try { await navigator.clipboard.writeText(val); } catch (e) {
+        const ta = document.createElement('textarea'); ta.value = val; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove();
+      }
+      showToast(currentLang === 'en' ? 'Referral link copied!' : 'Link referral disalin ke clipboard!', 'success');
+    });
+    document.getElementById('btn-save-ref-code')?.addEventListener('click', async () => {
+      const inp = document.getElementById('ref-custom-input');
+      const btn = document.getElementById('btn-save-ref-code');
+      const newCode = (inp?.value || '').trim();
+      if (!/^[A-Za-z0-9_-]{4,24}$/.test(newCode)) {
+        showToast('Kode referral harus 4–24 karakter (huruf, angka, - atau _).', 'warning');
+        return;
+      }
+      if (!confirm(`Ubah kode referral menjadi "${newCode}"? Perubahan ini hanya dapat dilakukan 1 kali saja dan tidak bisa diubah lagi.`)) return;
+      if (btn) btn.disabled = true;
+      try {
+        const res = await safeFetchJson('api.php?action=update_referral_code', {
+          method: 'POST',
+          body: toFormData({ referral_code: newCode })
+        });
+        showToast(res.message || 'Kode referral berhasil diubah!', 'success');
+        if (inp) inp.value = '';
+        await loadReferralData();
+      } catch (e) {
+        showToast(e.message || 'Gagal mengubah kode referral.', 'error');
+      } finally {
+        if (btn) btn.disabled = false;
+      }
+    });
+
+        document.getElementById('btn-copy-ref-code')?.addEventListener('click', async () => {
+      const val = document.getElementById('ref-code-input')?.value || '';
+      if (!val || val === '...') return;
+      try { await navigator.clipboard.writeText(val); } catch (e) {}
+      showToast(currentLang === 'en' ? 'Referral code copied!' : 'Kode referral disalin ke clipboard!', 'success');
+    });
+    document.getElementById('btn-share-ref-link')?.addEventListener('click', async () => {
+      const url = document.getElementById('ref-link-input')?.value || '';
+      if (!url || url === 'Memuat...') return;
+      if (navigator.share) {
+        try {
+          await navigator.share({ title: 'STUDIO-KU', text: currentLang === 'en' ? 'Join STUDIO-KU via my referral link:' : 'Gabung STUDIO-KU pakai link referral saya:', url });
+          return;
+        } catch (e) {}
+      }
+      try { await navigator.clipboard.writeText(url); } catch (e) {}
+      showToast(currentLang === 'en' ? 'Referral link copied!' : 'Link referral disalin ke clipboard!', 'success');
+    });
+
+    // Tabs, Prompt & Password events
+    document.querySelectorAll('.acc-tab-btn').forEach(b => b.addEventListener('click', () => switchAccountTab(b.dataset.accTab)));
+    document.querySelectorAll('.lang-btn').forEach(b => b.addEventListener('click', () => applyLanguage(b.dataset.setLang)));
+    document.getElementById('prompt-lib-search')?.addEventListener('input', renderPromptLibrary);
+    document.getElementById('btn-toggle-new-prompt')?.addEventListener('click', () => document.getElementById('new-prompt-form').classList.toggle('hidden'));
+    document.getElementById('btn-cancel-new-prompt')?.addEventListener('click', () => {
+      document.getElementById('new-prompt-form').reset();
+      document.getElementById('new-prompt-form').classList.add('hidden');
+    });
+    document.getElementById('new-prompt-form')?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      try {
+        await safeFetchJson('api.php?action=save_prompt', {
+          method: 'POST',
+          body: toFormData({
+            title: document.getElementById('new-prompt-title').value.trim(),
+            prompt_text: document.getElementById('new-prompt-text').value.trim()
+          })
+        });
+        document.getElementById('new-prompt-form').reset();
+        document.getElementById('new-prompt-form').classList.add('hidden');
+        showToast('Prompt berhasil disimpan ke Library.', 'success');
+        loadSavedPrompts();
+      } catch (err) { showToast(err.message, 'error'); }
+    });
+    document.getElementById('account-password-form')?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      try {
+        const res = await safeFetchJson('api.php?action=change_password', {
+          method: 'POST',
+          body: toFormData({
+            current_password: document.getElementById('acc-cur-pw').value,
+            new_password: document.getElementById('acc-new-pw').value
+          })
+        });
+        document.getElementById('account-password-form').reset();
+        showToast(res.message || 'Password berhasil diubah.', 'success');
+      } catch (err) { showToast(err.message, 'error'); }
+    });
+
+    // Background active render monitor (auto-stop & notify on completion)
+    (async function monitorActiveJob() {
+      try {
+        const res = await safeFetchJson('api.php?action=active_job');
+        if (!res.job || !res.job.prompt_id) return;
+        const pid = res.job.prompt_id;
+        const pill = document.getElementById('floating-render-pill');
+        pill.classList.remove('hidden');
+        const pollBg = async () => {
+          try {
+            const h = await safeFetchJson(`api.php?action=history&prompt_id=${encodeURIComponent(pid)}`);
+            if (h.status === 'completed' || h.status === 'failed' || h.status === 'cancelled') {
+              pill.classList.add('hidden');
+              if (h.status === 'completed') showToast('Render video Anda selesai & tersimpan di Galeri!', 'success');
+              return;
+            }
+          } catch (e) {}
+          setTimeout(pollBg, 4000);
+        };
+        setTimeout(pollBg, 3000);
+      } catch (e) {}
+    })();
+
+
+    document.getElementById('btn-pro-pm-midtrans')?.addEventListener('click', () => setProPayMethod('midtrans'));
+    document.getElementById('btn-pro-pm-shopeepay')?.addEventListener('click', () => setProPayMethod('shopeepay_qris'));
+    document.getElementById('btn-copy-pro-wp-code')?.addEventListener('click', async () => {
+      const code = document.getElementById('pro-wp-code')?.textContent?.trim();
+      if (!code) return;
+      try { await navigator.clipboard.writeText(code); showToast('Kode pembayaran disalin!', 'success'); } catch (e) {}
+    });
+    document.getElementById('btn-pro-open-midtrans')?.addEventListener('click', () => { if (state.proOrderData) launchProMidtransSnap(state.proOrderData); });
+    const proReturnRef = new URLSearchParams(window.location.search).get('topup_ref');
+    if (proReturnRef) {
+      (async () => {
+        try {
+          const chk = await safeFetchJson(`api.php?action=check_topup&ref_code=${encodeURIComponent(proReturnRef)}`);
+          if (chk.status === 'paid') {
+            showToast('Upgrade Member PRO berhasil terkonfirmasi!', 'success');
+            await loadMe();
+          } else if (chk.status === 'cancelled') {
+            showToast('Pembayaran Upgrade PRO dibatalkan.', 'info');
+          }
+        } catch (e) {}
+      })();
+    }
+
+    // Init
+    applyLanguage(currentLang);
+    loadMe();
+    loadSavedPrompts();
+    switchAccountTab(<%- JSON.stringify(initTab) %>);
+    if (window.lucide) lucide.createIcons();
+  </script>
+<%- include('partials/ads_engine', { ads }) %>
+</body>
+</html>

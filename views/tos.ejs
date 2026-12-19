@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Syarat &amp; Ketentuan — <%= appName %></title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png" />
+  <link rel="shortcut icon" href="favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
+  <meta name="theme-color" content="#09090b" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; background-color: #09090b; color: #f4f4f5; background-image: radial-gradient(circle at 55% -12%, rgba(139, 92, 246, 0.13), transparent 48%), radial-gradient(circle at 15% 110%, rgba(217, 70, 239, 0.06), transparent 40%); }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #18181b; }
+    ::-webkit-scrollbar-thumb { background: #3f3f46; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #52525b; }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    .ui-fade { animation: fadeUp 200ms ease-out both; }
+    .studio-card { transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease; }
+    .studio-card:hover { border-color: rgba(139, 92, 246, 0.38); box-shadow: 0 8px 28px -12px rgba(139, 92, 246, 0.18); }
+    button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px solid rgba(139, 92, 246, 0.55); outline-offset: 1px; }
+      html { scroll-behavior: smooth; }
+    * { -webkit-tap-highlight-color: transparent; }
+    button:active:not(:disabled) { transform: scale(0.985); }
+    @keyframes modalPop { from { opacity: 0; transform: scale(0.97) translateY(6px); } to { opacity: 1; transform: scale(1) translateY(0); } }
+    .modal-pop { animation: modalPop 180ms ease-out both; }
+  
+    /* Desktop & Mobile Responsive Polish */
+    html, body { min-height: 100dvh; -webkit-text-size-adjust: 100%; }
+    .safe-pb { padding-bottom: max(1rem, env(safe-area-inset-bottom)); }
+    @media (max-width: 767px) {
+      input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]),
+      select, textarea { font-size: 16px !important; }
+      button, a.pm-btn, .sb-nav-item { min-height: 40px; }
+      .overflow-x-auto, .overflow-y-auto { -webkit-overflow-scrolling: touch; }
+    }
+  </style>
+</head>
+<body class="min-h-[100dvh] flex flex-col bg-zinc-950 text-zinc-100 antialiased selection:bg-violet-500/30 selection:text-violet-200 overflow-x-hidden">
+  <header class="sticky top-0 z-30 border-b border-zinc-800/80 bg-zinc-950/85 backdrop-blur-md">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
+      <a href="<%= backHref %>" class="flex items-center gap-2.5">
+        <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-violet-600 to-fuchsia-600 flex items-center justify-center shadow-lg shadow-violet-600/20">
+          <i data-lucide="sparkles" class="w-4 h-4 text-white"></i>
+        </div>
+        <div>
+          <h1 class="text-sm font-bold text-white"><%= appName %></h1>
+          <p class="text-[11px] text-zinc-400" data-i18n="doc_subtitle">Syarat &amp; Ketentuan Layanan</p>
+        </div>
+      </a>
+      <div class="flex items-center gap-2">
+        <div class="inline-flex rounded-lg bg-zinc-900 border border-zinc-800 p-0.5 text-[10px] font-semibold">
+          <button type="button" data-set-lang="id" class="lang-btn px-2 py-0.5 rounded-md bg-violet-600 text-white">ID</button>
+          <button type="button" data-set-lang="en" class="lang-btn px-2 py-0.5 rounded-md text-zinc-400 hover:text-white">EN</button>
+        </div>
+        <a href="<%= backHref %>" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-zinc-900 hover:bg-zinc-800 text-zinc-200 border border-zinc-800 transition" data-i18n="back_btn">Kembali</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 py-8">
+    <article class="ui-fade rounded-2xl bg-zinc-900/75 border border-zinc-800/90 p-6 sm:p-8 shadow-2xl flex flex-col gap-6">
+      <div class="border-b border-zinc-800 pb-5">
+        <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold px-2.5 py-1 rounded-full bg-violet-500/15 text-violet-300 border border-violet-500/30 mb-3">
+          <i data-lucide="file-text" class="w-3.5 h-3.5"></i>
+          <span data-i18n="badge">Dokumen Legal</span>
+        </span>
+        <h2 class="text-2xl font-bold text-white" data-i18n="title">Syarat &amp; Ketentuan (Terms of Service)</h2>
+        <p class="text-xs text-zinc-400 mt-1.5"><span data-i18n="updated_lbl">Terakhir diperbarui:</span> <span id="updated-date"><%= updatedId %></span> &bull; <%= appName %></p>
+      </div>
+
+      <!-- Konten Bahasa Indonesia -->
+      <div id="content-id" class="flex flex-col gap-5 text-sm text-zinc-300 leading-relaxed">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div class="studio-card rounded-xl bg-zinc-950/70 border border-zinc-800/90 p-3.5">
+            <p class="text-[11px] uppercase tracking-wider text-amber-300 font-semibold">Kredit Utama</p>
+            <p class="text-xs text-zinc-400 mt-1">Dari Top-Up QRIS, bonus PRO, dan referral. Berlaku permanen tanpa masa kedaluwarsa.</p>
+          </div>
+          <div class="studio-card rounded-xl bg-zinc-950/70 border border-zinc-800/90 p-3.5">
+            <p class="text-[11px] uppercase tracking-wider text-emerald-300 font-semibold">Kredit Bonus (72 Jam)</p>
+            <p class="text-xs text-zinc-400 mt-1">Dari bonus daftar pertama &amp; Misi Gratis. Dipotong lebih dulu dan hangus otomatis setelah 72 jam.</p>
+          </div>
+          <div class="studio-card rounded-xl bg-zinc-950/70 border border-zinc-800/90 p-3.5">
+            <p class="text-[11px] uppercase tracking-wider text-violet-300 font-semibold">FREE / BASIC / PRO</p>
+            <p class="text-xs text-zinc-400 mt-1">Iklan hanya tampil untuk member FREE pada halaman tertentu; BASIC &amp; PRO bebas iklan sepenuhnya.</p>
+          </div>
+        </div>
+
+        <section>
+          <h3 class="text-base font-semibold text-white mb-1.5">1. Penerimaan Ketentuan &amp; Batas Usia</h3>
+          <p>Dengan mendaftar, masuk (termasuk menggunakan akun Google/Gmail), atau menggunakan layanan <%= appName %>, Anda menyatakan telah membaca, memahami, dan menyetujui seluruh Syarat &amp; Ketentuan ini. Layanan ini hanya diperuntukkan bagi pengguna berusia minimal <strong>18 tahun</strong> atau telah memenuhi usia dewasa sesuai hukum yang berlaku di wilayah Anda.</p>
+        </section>
+
+        <section>
+          <h3 class="text-base font-semibold text-white mb-1.5">2. Akun Pengguna &amp; Keamanan</h3>
+          <ul class="list-disc pl-5 space-y-1 text-zinc-300">
+            <li>Anda bertanggung jawab penuh menjaga kerahasiaan akun, kata sandi, serta seluruh aktivitas yang dilakukan melalui akun Anda.</li>
+            <li>Pendaftaran dapat dilakukan secara manual atau melalui autentikasi Google/Gmail (OAuth 2.0).</li>
+            <li>Pembuatan banyak akun secara tidak wajar (multi-akun) serta penggunaan proxy/VPN atau manipulasi perangkat untuk menyalahgunakan bonus daftar pertama, Misi Gratis, atau sistem referral dilarang keras dan dapat mengakibatkan pencabutan bonus maupun penangguhan akun.</li>
+          </ul>
+        </section>
+
+        <section>
+          <h3 class="text-base font-semibold text-white mb-1.5">3. Sistem Kredit Utama, Kredit Bonus (72 Jam) &amp; Top-Up</h3>
+          <ul class="list-disc pl-5 space-y-1 text-zinc-300">
+            <li><strong>Kredit Utama:</strong> Diperoleh melalui Top-Up QRIS, bonus aktivasi PRO, komisi referral, atau penyesuaian resmi administrator. Saldo Kredit Utama bersifat permanen selama akun aktif.</li>
+            <li><strong>Kredit Bonus (Berlaku 72 Jam):</strong> Diperoleh secara gratis khusus dari bonus pendaftaran pertama dan penyelesaian Misi Gratis. Kredit Bonus hanya berlaku selama <strong>72 jam</strong> sejak diberikan/diperbarui dan akan hangus secara otomatis apabila melewati masa berlaku.</li>
+            <li><strong>Urutan Pemotongan &amp; Pengembalian Otomatis:</strong> Setiap proses pembuatan video (durasi 1–30 detik sesuai resolusi dan paket) akan memotong saldo <strong>Kredit Bonus terlebih dahulu</strong>, kemudian kekurangannya dipotong dari <strong>Kredit Utama</strong>. Apabila terjadi kegagalan sistem saat pengiriman render, saldo akan dikembalikan otomatis sesuai proporsi Kredit Bonus dan Kredit Utama yang terpakai.</li>
+            <li><strong>Pembayaran &amp; Promo Diskon:</strong> Pembayaran Top-Up Credit dan Upgrade Member PRO diproses melalui metode QRIS yang tersedia. Paket promo diskon dapat memiliki batas kuota terbatas dan kembali ke harga normal secara otomatis apabila kuota habis. Seluruh Credit bersifat non-tunai, tidak dapat dipindahtangankan, dan tidak dapat diuangkan kembali.</li>
+          </ul>
+        </section>
+
+        <section>
+          <h3 class="text-base font-semibold text-white mb-1.5">4. Keanggotaan (FREE / BASIC / PRO) &amp; Penayangan Iklan</h3>
+          <ul class="list-disc pl-5 space-y-1 text-zinc-300">
+            <li><strong>Member FREE:</strong> Mendapatkan akses fitur dasar sesuai batas durasi dan resolusi FREE. Untuk mendukung operasional layanan gratis, iklan dapat ditampilkan khusus bagi pengguna tamu dan member FREE pada halaman tertentu (Studio, Setting, Halaman Bagikan Publik, Syarat &amp; Ketentuan, serta Kebijakan Privasi) dan <strong>tidak ditampilkan</strong> pada halaman Wallet/Pembayaran.</li>
+            <li><strong>Member BASIC:</strong> Aktif setelah memenuhi akumulasi minimum top-up yang ditentukan, menikmati pengalaman <strong>bebas iklan sepenuhnya</strong>, akses resolusi 720p, dan batas durasi video yang lebih panjang.</li>
+            <li><strong>Member PRO:</strong> Berlaku selama 30 hari per periode perpanjangan, <strong>bebas iklan sepenuhnya</strong>, prioritas antrean render #1, akses resolusi 1080p Full HD, durasi video hingga 30 detik, parameter lanjutan (Steps, Sampler, &amp; LoRA), serta bonus Kredit Utama permanen sesuai ketentuan yang aktif.</li>
+          </ul>
+        </section>
+
+        <section>
+          <h3 class="text-base font-semibold text-white mb-1.5">5. Misi Gratis &amp; Verifikasi Bukti</h3>
+          <p>Pengguna dapat menyelesaikan Misi Gratis yang tersedia di halaman Misi untuk memperoleh Kredit Bonus (72 jam). Untuk misi yang memerlukan bukti tautan atau tangkapan layar, pengguna wajib mengirimkan bukti yang sah dan relevan. Administrator berhak menolak klaim yang tidak valid, meminta pengiriman ulang bukti, atau membatasi akses misi jika ditemukan indikasi kecurangan.</p>
+        </section>
+
+        <section>
+          <h3 class="text-base font-semibold text-white mb-1.5">6. Konten &amp; Penggunaan yang Dilarang</h3>
+          <p>Anda bertanggung jawab penuh atas gambar referensi, teks prompt, dan hasil video yang Anda buat atau bagikan. Anda dilarang menggunakan <%= appName %> untuk:</p>
+          <ul class="list-disc pl-5 space-y-1 mt-1.5 text-zinc-300">
+            <li>Membuat, mengunggah, atau menyebarkan konten ilegal, konten yang melibatkan anak di bawah umur, kekerasan ekstrem, penipuan, pemalsuan identitas tanpa izin, atau pelanggaran hak cipta/privasi pihak lain.</li>
+            <li>Melakukan penyalahgunaan server, spam antrean render, eksploitasi celah keamanan, atau otomatisasi tanpa izin tertulis dari pengelola.</li>
+          </ul>
+        </section>
+
+        <section>
+          <h3 class="text-base font-semibold text-white mb-1.5">7. Hak Cipta &amp; Tautan Bagikan Publik</h3>
+          <p>Video yang Anda hasilkan disimpan pada galeri akun Anda dan dapat Anda unduh atau hapus kapan saja. Apabila Anda mengaktifkan fitur <em>Bagikan Link Publik</em>, siapa pun yang memiliki tautan tersebut dapat menonton video terkait hingga Anda mencabut tautan atau menghapus video tersebut.</p>
+        </section>
+
+        <section>
+          <h3 class="text-base font-semibold text-white mb-1.5">8. Ketersediaan Layanan &amp; Perubahan Ketentuan</h3>
+          <p>Layanan disediakan sebagaimana adanya (<em>as-is</em>). Kami berupaya menjaga kestabilan server dan kualitas hasil render, namun tidak menjamin layanan selalu bebas dari gangguan teknis atau pemeliharaan berkala. <%= appName %> tidak bertanggung jawab atas kerugian tidak langsung akibat penggunaan layanan. Kami dapat memperbarui Syarat &amp; Ketentuan ini sewaktu-waktu; penggunaan layanan secara berkelanjutan dianggap sebagai persetujuan Anda terhadap ketentuan terbaru.</p>
+        </section>
+      </div>
+
+      <!-- English Content -->
+      <div id="content-en" class="hidden flex flex-col gap-5 text-sm text-zinc-300 leading-relaxed">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div class="studio-card rounded-xl bg-zinc-950/70 border border-zinc-800/90 p-3.5">
+            <p class="text-[11px] uppercase tracking-wider text-amber-300 font-semibold">Main Credits</p>
+            <p class="text-xs text-zinc-400 mt-1">Earned via QRIS Top-Up, PRO bonus, and referrals. Permanent with no expiration date.</p>
+          </div>
+          <div class="studio-card rounded-xl bg-zinc-950/70 border border-zinc-800/90 p-3.5">
+            <p class="text-[11px] uppercase tracking-wider text-emerald-300 font-semibold">Bonus Credits (72h)</p>
+            <p class="text-xs text-zinc-400 mt-1">Earned free from first signup &amp; Free Missions. Consumed first and automatically expire after 72 hours.</p>
+          </div>
+          <div class="studio-card rounded-xl bg-zinc-950/70 border border-zinc-800/90 p-3.5">
+            <p class="text-[11px] uppercase tracking-wider text-violet-300 font-semibold">FREE / BASIC / PRO</p>
+            <p class="text-xs text-zinc-400 mt-1">Ads appear only for FREE users on selected pages; BASIC &amp; PRO members are 100% ad-free.</p>
+          </div>
+        </div>
+
+        <section>
+          <h3 class="text-base font-semibold text-white mb-1.5">1. Acceptance of Terms &amp; Age Requirement</h3>
+          <p>By registering, signing in (including via Google/Gmail), or using <%= appName %>, you agree to be bound by these Terms of Service. You must be at least <strong>18 years old</strong> (or the age of majority in your jurisdiction) to use this service.</p>
+        </section>
+
+        <section>
+          <h3 class="text-base font-semibold text-white mb-1.5">2. User Accounts &amp; Security</h3>
+          <ul class="list-disc pl-5 space-y-1 text-zinc-300">
+            <li>You are responsible for safeguarding your account credentials and all activities under your account.</li>
+            <li>You may sign up manually or via Google/Gmail OAuth 2.0 authentication.</li>
+            <li>Creating duplicate accounts, using proxies/VPNs, or tampering with device signals to abuse signup bonuses, Free Missions, or referral rewards is strictly prohibited and may result in bonus revocation or account suspension.</li>
+          </ul>
+        </section>
+
+        <section>
+          <h3 class="text-base font-semibold text-white mb-1.5">3. Main Credits, Bonus Credits (72 Hours) &amp; Top-Ups</h3>
+          <ul class="list-disc pl-5 space-y-1 text-zinc-300">
+            <li><strong>Main Credits:</strong> Acquired via QRIS Top-Up, PRO upgrade bonuses, referral commissions, or official admin adjustments. Main Credits do not expire while your account remains active.</li>
+            <li><strong>Bonus Credits (72-Hour Validity):</strong> Granted free exclusively from first-time registration bonuses and completing Free Missions. Bonus Credits remain valid for <strong>72 hours</strong> from issuance/renewal and automatically expire thereafter.</li>
+            <li><strong>Deduction Order &amp; Auto-Refund:</strong> Video generation (1–30s depending on tier and resolution) deducts <strong>Bonus Credits first</strong>, then any remainder from <strong>Main Credits</strong>. If job submission fails on the render server, credits are automatically refunded proportionally to Bonus and Main balances.</li>
+            <li><strong>Payments &amp; Promo Quotas:</strong> Top-ups and PRO upgrades are processed via QRIS. Discounted promotional packages may carry limited quotas and automatically revert to standard pricing once exhausted. All Credits are non-cash, non-transferable, and non-refundable for cash.</li>
+          </ul>
+        </section>
+
+        <section>
+          <h3 class="text-base font-semibold text-white mb-1.5">4. Memberships (FREE / BASIC / PRO) &amp; Advertising</h3>
+          <ul class="list-disc pl-5 space-y-1 text-zinc-300">
+            <li><strong>FREE Tier:</strong> Includes standard access within FREE duration and resolution limits. To support free access, advertisements may appear only for guests and FREE members on selected pages (Studio, Settings, Public Share, Terms, and Privacy Policy) and are <strong>never shown</strong> on the Wallet/Payment page.</li>
+            <li><strong>BASIC Tier:</strong> Unlocked upon meeting the minimum cumulative top-up threshold, offering a <strong>100% ad-free</strong> experience, 720p resolution access, and extended video duration limits.</li>
+            <li><strong>PRO Tier:</strong> Valid for 30 days per billing cycle, <strong>100% ad-free</strong>, with #1 priority render queuing, 1080p Full HD resolution, up to 30s duration, advanced controls (Steps, Sampler, &amp; LoRA), and permanent Main Credit upgrade bonuses.</li>
+          </ul>
+        </section>
+
+        <section>
+          <h3 class="text-base font-semibold text-white mb-1.5">5. Free Missions &amp; Proof Verification</h3>
+          <p>Users may complete available Free Missions to earn 72-hour Bonus Credits. Where proof links or screenshots are required, submissions must be genuine and relevant. Administrators reserve the right to reject fraudulent claims, request resubmission, or restrict mission access in cases of abuse.</p>
+        </section>
+
+        <section>
+          <h3 class="text-base font-semibold text-white mb-1.5">6. Prohibited Conduct &amp; Content</h3>
+          <p>You are solely responsible for all reference images, prompts, and generated videos. You must not use <%= appName %> to:</p>
+          <ul class="list-disc pl-5 space-y-1 mt-1.5 text-zinc-300">
+            <li>Create, upload, or distribute illegal content, content involving minors, extreme violence, non-consensual impersonation, fraud, or copyright/privacy violations.</li>
+            <li>Abuse compute resources, spam render queues, exploit security vulnerabilities, or run unauthorized automation.</li>
+          </ul>
+        </section>
+
+        <section>
+          <h3 class="text-base font-semibold text-white mb-1.5">7. Content Ownership &amp; Public Share Links</h3>
+          <p>Generated videos are stored in your private gallery and may be downloaded or deleted at any time. Enabling a public share link allows anyone with that URL to view the video until you revoke the link or delete the video.</p>
+        </section>
+
+        <section>
+          <h3 class="text-base font-semibold text-white mb-1.5">8. Service Availability &amp; Changes to Terms</h3>
+          <p>The service is provided on an <em>as-is</em> basis without warranties of uninterrupted availability. <%= appName %> is not liable for indirect or consequential damages arising from platform use. We may update these Terms of Service at any time, and continued use constitutes acceptance of the revised terms.</p>
+        </section>
+      </div>
+
+      <div class="pt-4 border-t border-zinc-800 flex flex-wrap items-center justify-between gap-3 text-xs text-zinc-500">
+        <span>&copy; <%= currentYear %> <%= appName %></span>
+        <div class="flex items-center gap-4">
+          <a href="privacy.php" class="text-violet-400 hover:text-violet-300 transition" data-i18n="link_privacy">Kebijakan Privasi</a>
+          <a href="<%= backHref %>" class="text-zinc-400 hover:text-white transition" data-i18n="back_btn">Kembali</a>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <script>
+    if (window.lucide) lucide.createIcons();
+    const I18N = {
+      id: {
+        doc_subtitle: 'Syarat & Ketentuan Layanan', back_btn: 'Kembali', badge: 'Dokumen Legal',
+        title: 'Syarat & Ketentuan (Terms of Service)', updated_lbl: 'Terakhir diperbarui:', link_privacy: 'Kebijakan Privasi',
+        updated_date: <%- JSON.stringify(updatedId) %>
+      },
+      en: {
+        doc_subtitle: 'Terms of Service', back_btn: 'Back', badge: 'Legal Document',
+        title: 'Terms of Service', updated_lbl: 'Last updated:', link_privacy: 'Privacy Policy',
+        updated_date: <%- JSON.stringify(updatedEn) %>
+      }
+    };
+    function applyLang(lang) {
+      const l = lang === 'en' ? 'en' : 'id';
+      try { localStorage.setItem('studioku_lang', l); } catch (e) {}
+      document.documentElement.lang = l;
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        if (I18N[l][el.dataset.i18n]) el.textContent = I18N[l][el.dataset.i18n];
+      });
+      const ud = document.getElementById('updated-date');
+      if (ud) ud.textContent = I18N[l].updated_date;
+      document.getElementById('content-id').classList.toggle('hidden', l !== 'id');
+      document.getElementById('content-en').classList.toggle('hidden', l !== 'en');
+      document.querySelectorAll('.lang-btn').forEach(b => {
+        b.className = b.dataset.setLang === l ? 'lang-btn px-2 py-0.5 rounded-md bg-violet-600 text-white' : 'lang-btn px-2 py-0.5 rounded-md text-zinc-400 hover:text-white';
+      });
+    }
+    document.querySelectorAll('.lang-btn').forEach(b => b.addEventListener('click', () => applyLang(b.dataset.setLang)));
+    try { applyLang(localStorage.getItem('studioku_lang') === 'en' ? 'en' : 'id'); } catch (e) { applyLang('id'); }
+  </script>
+<%- include('partials/ads_engine', { ads }) %>
+</body>
+</html>

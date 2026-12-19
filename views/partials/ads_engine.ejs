@@ -1,0 +1,135 @@
+<% if (typeof ads !== 'undefined' && ads) { %>
+
+<% if (ads.topOn) { %>
+<div id="studioku-ad-top-slot" class="hidden w-full max-w-[1920px] mx-auto px-4 sm:px-6 pt-3">
+  <div class="rounded-xl bg-zinc-900/90 border border-zinc-800 p-2.5 flex flex-col gap-1.5 overflow-hidden">
+    <div class="flex items-center justify-between gap-2 text-[10px]">
+      <span class="uppercase tracking-wider font-semibold text-zinc-500 px-1.5 py-0.5 rounded bg-zinc-950 border border-zinc-800">Iklan</span>
+      <a href="/account?tab=pro" class="text-amber-300 hover:text-amber-200 font-medium transition">Upgrade BASIC / PRO untuk Bebas Iklan &rarr;</a>
+    </div>
+    <div class="w-full flex items-center justify-center overflow-x-auto"><%- ads.topHtml %></div>
+  </div>
+</div>
+<% } %>
+
+<% if (ads.botOn) { %>
+<div id="studioku-ad-bottom-bar" style="padding-bottom: max(0.5rem, env(safe-area-inset-bottom));" class="fixed bottom-0 inset-x-0 z-40 bg-zinc-950/95 border-t border-zinc-800 backdrop-blur-md px-3 pt-2 shadow-2xl">
+  <div class="max-w-5xl mx-auto flex flex-col gap-1">
+    <div class="flex items-center justify-between gap-2 text-[10px]">
+      <div class="flex items-center gap-2">
+        <span class="uppercase tracking-wider font-semibold text-zinc-500 px-1.5 py-0.5 rounded bg-zinc-900 border border-zinc-800">Iklan</span>
+        <a href="/account?tab=pro" class="text-amber-300 hover:text-amber-200 font-medium transition">Hilangkan Iklan (Upgrade BASIC/PRO)</a>
+      </div>
+      <button id="studioku-ad-bottom-close" type="button" class="px-1.5 py-0.5 rounded text-zinc-400 hover:text-white hover:bg-zinc-800 transition" title="Tutup Banner">&times;</button>
+    </div>
+    <div class="w-full flex items-center justify-center overflow-x-auto max-h-24"><%- ads.botHtml %></div>
+  </div>
+</div>
+<% } %>
+
+<% if (ads.hasPopupContent) { %>
+<div id="studioku-ad-popup-modal" class="hidden fixed inset-0 z-[70] bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+  <div class="bg-zinc-900 border border-zinc-800 rounded-2xl max-w-md w-full max-h-[90dvh] overflow-y-auto shadow-2xl flex flex-col">
+    <div class="px-4 py-3 border-b border-zinc-800 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2 min-w-0">
+        <span class="text-[9px] uppercase font-bold px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/35 shrink-0">Iklan</span>
+        <h3 class="text-xs font-semibold text-white truncate"><%= ads.popupTitle %></h3>
+      </div>
+      <button id="studioku-ad-popup-close" type="button" class="px-2 py-1 rounded-lg text-xs text-zinc-400 hover:text-white hover:bg-zinc-800 transition">&times;</button>
+    </div>
+    <div class="p-4 flex flex-col gap-3 items-center text-center">
+      <% if (ads.popupImage) { %>
+        <% if (ads.popupUrl) { %>
+          <a href="<%= ads.popupUrl %>" target="_blank" rel="noopener noreferrer" class="block w-full rounded-xl overflow-hidden border border-zinc-800 hover:border-violet-500/60 transition">
+            <img src="<%= ads.popupImage %>" alt="Iklan" class="w-full max-h-72 object-contain bg-black" />
+          </a>
+        <% } else { %>
+          <div class="w-full rounded-xl overflow-hidden border border-zinc-800">
+            <img src="<%= ads.popupImage %>" alt="Iklan" class="w-full max-h-72 object-contain bg-black" />
+          </div>
+        <% } %>
+      <% } %>
+      <% if (ads.popupHtml) { %>
+        <div class="w-full text-xs text-zinc-300 overflow-x-auto"><%- ads.popupHtml %></div>
+      <% } %>
+      <div class="w-full flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-zinc-800/80">
+        <a href="/account?tab=pro" class="text-[11px] text-amber-300 hover:text-amber-200 font-medium transition">Bebas Iklan? Upgrade BASIC/PRO</a>
+        <div class="flex items-center gap-2">
+          <% if (ads.popupUrl) { %>
+            <a href="<%= ads.popupUrl %>" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-violet-600 hover:bg-violet-500 text-white transition">Buka Promo</a>
+          <% } %>
+          <button id="studioku-ad-popup-ok" type="button" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-zinc-800 hover:bg-zinc-700 text-zinc-200 transition">Tutup</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<% } %>
+
+<script>
+(function initFreeMemberAds() {
+  const topSlot = document.getElementById('studioku-ad-top-slot');
+  if (topSlot) {
+    const mainEl = document.querySelector('main');
+    if (mainEl && mainEl.parentNode) {
+      mainEl.parentNode.insertBefore(topSlot, mainEl);
+      topSlot.classList.remove('hidden');
+      if (mainEl.id === 'view-studio') {
+        mainEl.classList.remove('lg:h-screen');
+        mainEl.classList.add('lg:h-[calc(100vh-96px)]');
+      }
+    }
+  }
+
+  document.getElementById('studioku-ad-bottom-close')?.addEventListener('click', () => {
+    document.getElementById('studioku-ad-bottom-bar')?.remove();
+  });
+
+  const popupModal = document.getElementById('studioku-ad-popup-modal');
+  if (popupModal) {
+    const delayMs = <%- JSON.stringify(ads.popupDelayMs) %>;
+    const coolMs = <%- JSON.stringify(ads.popupCooldownMs) %>;
+    const closePopup = () => popupModal.classList.add('hidden');
+    document.getElementById('studioku-ad-popup-close')?.addEventListener('click', closePopup);
+    document.getElementById('studioku-ad-popup-ok')?.addEventListener('click', closePopup);
+    popupModal.addEventListener('click', (e) => { if (e.target === popupModal) closePopup(); });
+
+    let lastPop = 0;
+    try { lastPop = Number(localStorage.getItem('studioku_ad_pop_ts') || '0'); } catch (e) {}
+    if (!coolMs || (Date.now() - lastPop) >= coolMs) {
+      setTimeout(() => {
+        popupModal.classList.remove('hidden');
+        try { localStorage.setItem('studioku_ad_pop_ts', String(Date.now())); } catch (e) {}
+      }, delayMs);
+    }
+  }
+
+  const redirUrl = <%- JSON.stringify(ads.redirUrl) %>;
+  const redirTrigger = <%- JSON.stringify(ads.redirTrigger) %>;
+  const redirCoolMs = <%- JSON.stringify(ads.redirCooldownMs) %>;
+  if (redirUrl) {
+    const fireRedirectAd = () => {
+      let lastR = 0;
+      try { lastR = Number(localStorage.getItem('studioku_ad_redir_ts') || '0'); } catch (e) {}
+      if (redirCoolMs > 0 && (Date.now() - lastR) < redirCoolMs) return;
+      try { localStorage.setItem('studioku_ad_redir_ts', String(Date.now())); } catch (e) {}
+      window.open(redirUrl, '_blank', 'noopener,noreferrer');
+    };
+    if (redirTrigger === 'click' || redirTrigger === 'both') {
+      document.addEventListener('click', function onFirstAdClick(ev) {
+        if (ev.target?.closest?.('#studioku-ad-popup-modal, #studioku-ad-bottom-bar')) return;
+        fireRedirectAd();
+        document.removeEventListener('click', onFirstAdClick, true);
+      }, true);
+    }
+    if (redirTrigger === 'generate' || redirTrigger === 'both') {
+      document.getElementById('btn-generate')?.addEventListener('click', fireRedirectAd);
+    }
+  }
+})();
+</script>
+
+<% if (ads.scriptOn) { %>
+<%- ads.scriptCode %>
+<% } %>
+<% } %>

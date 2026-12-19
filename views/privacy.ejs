@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Kebijakan Privasi — <%= appName %></title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png" />
+  <link rel="shortcut icon" href="favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
+  <meta name="theme-color" content="#09090b" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; background-color: #09090b; color: #f4f4f5; background-image: radial-gradient(circle at 55% -12%, rgba(139, 92, 246, 0.13), transparent 48%), radial-gradient(circle at 15% 110%, rgba(217, 70, 239, 0.06), transparent 40%); }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #18181b; }
+    ::-webkit-scrollbar-thumb { background: #3f3f46; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #52525b; }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    .ui-fade { animation: fadeUp 200ms ease-out both; }
+    .studio-card { transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease; }
+    .studio-card:hover { border-color: rgba(139, 92, 246, 0.38); box-shadow: 0 8px 28px -12px rgba(139, 92, 246, 0.18); }
+    button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px solid rgba(139, 92, 246, 0.55); outline-offset: 1px; }
+      html { scroll-behavior: smooth; }
+    * { -webkit-tap-highlight-color: transparent; }
+    button:active:not(:disabled) { transform: scale(0.985); }
+    @keyframes modalPop { from { opacity: 0; transform: scale(0.97) translateY(6px); } to { opacity: 1; transform: scale(1) translateY(0); } }
+    .modal-pop { animation: modalPop 180ms ease-out both; }
+  
+    /* Desktop & Mobile Responsive Polish */
+    html, body { min-height: 100dvh; -webkit-text-size-adjust: 100%; }
+    .safe-pb { padding-bottom: max(1rem, env(safe-area-inset-bottom)); }
+    @media (max-width: 767px) {
+      input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]),
+      select, textarea { font-size: 16px !important; }
+      button, a.pm-btn, .sb-nav-item { min-height: 40px; }
+      .overflow-x-auto, .overflow-y-auto { -webkit-overflow-scrolling: touch; }
+    }
+  </style>
+</head>
+<body class="min-h-[100dvh] flex flex-col bg-zinc-950 text-zinc-100 antialiased selection:bg-violet-500/30 selection:text-violet-200 overflow-x-hidden">
+  <header class="sticky top-0 z-30 border-b border-zinc-800/80 bg-zinc-950/85 backdrop-blur-md">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
+      <a href="<%= backHref %>" class="flex items-center gap-2.5">
+        <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-violet-600 to-fuchsia-600 flex items-center justify-center shadow-lg shadow-violet-600/20">
+          <i data-lucide="sparkles" class="w-4 h-4 text-white"></i>
+        </div>
+        <div>
+          <h1 class="text-sm font-bold text-white"><%= appName %></h1>
+          <p class="text-[11px] text-zinc-400" data-i18n="doc_subtitle">Kebijakan Privasi</p>
+        </div>
+      </a>
+      <div class="flex items-center gap-2">
+        <div class="inline-flex rounded-lg bg-zinc-900 border border-zinc-800 p-0.5 text-[10px] font-semibold">
+          <button type="button" data-set-lang="id" class="lang-btn px-2 py-0.5 rounded-md bg-violet-600 text-white">ID</button>
+          <button type="button" data-set-lang="en" class="lang-btn px-2 py-0.5 rounded-md text-zinc-400 hover:text-white">EN</button>
+        </div>
+        <a href="<%= backHref %>" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-zinc-900 hover:bg-zinc-800 text-zinc-200 border border-zinc-800 transition" data-i18n="back_btn">Kembali</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 py-8">
+    <article class="ui-fade rounded-2xl bg-zinc-900/75 border border-zinc-800/90 p-6 sm:p-8 shadow-2xl flex flex-col gap-6">
+      <div class="border-b border-zinc-800 pb-5">
+        <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 mb-3">
+          <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
+          <span data-i18n="badge">Privasi &amp; Keamanan Data</span>
+        </span>
+        <h2 class="text-2xl font-bold text-white" data-i18n="title">Kebijakan Privasi (Privacy Policy)</h2>
+        <p class="text-xs text-zinc-400 mt-1.5"><span data-i18n="updated_lbl">Terakhir diperbarui:</span> <span id="updated-date"><%= updatedId %></span> &bull; <%= appName %></p>
+      </div>
+
+      <!-- Konten Bahasa Indonesia -->
+      <div id="content-id" class="flex flex-col gap-5 text-sm text-zinc-300 leading-relaxed">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div class="studio-card rounded-xl bg-zinc-950/70 border border-zinc-800/90 p-3.5">
+            <p class="text-[11px] uppercase tracking-wider text-emerald-300 font-semibold">Minimasi Data</p>
+            <p class="text-xs text-zinc-400 mt-1">Hanya data yang diperlukan untuk akun, render video, saldo kredit, dan keamanan platform.</p>
+          </div>
+          <div class="studio-card rounded-xl bg-zinc-950/70 border border-zinc-800/90 p-3.5">
+            <p class="text-[11px] uppercase tracking-wider text-violet-300 font-semibold">Google OAuth Terbatas</p>
+            <p class="text-xs text-zinc-400 mt-1">Hanya meminta profil dasar (openid, email, profile). Tidak pernah membaca Gmail atau Drive.</p>
+          </div>
+          <div class="studio-card rounded-xl bg-zinc-950/70 border border-zinc-800/90 p-3.5">
+            <p class="text-[11px] uppercase tracking-wider text-sky-300 font-semibold">Kendali Penuh</p>
+            <p class="text-xs text-zinc-400 mt-1">Anda dapat menghapus video, gambar referensi, avatar, atau tautan publik kapan saja.</p>
+          </div>
+        </div>
+
+        <section>
+          <h3 class="text-base font-semibold text-white mb-1.5">1. Informasi yang Kami Kumpulkan</h3>
+          <p>Saat Anda menggunakan <%= appName %>, kami mengumpulkan informasi berikut secara terbatas untuk menjalankan layanan:</p>
+          <ul class="list-disc pl-5 space-y-1 mt-1.5 text-zinc-300">
+            <li><strong>Data Akun:</strong> Username, alamat email, kata sandi terenkripsi (<em>hash</em>), foto profil (opsional), dan ID Google unik jika Anda masuk menggunakan Google/Gmail.</li>
+            <li><strong>Konten Pengguna:</strong> Gambar referensi yang diunggah, teks prompt, prompt tersimpan, parameter render, serta video hasil render di galeri akun Anda.</li>
+            <li><strong>Data Transaksi, Kredit &amp; Misi:</strong> Riwayat pembelian QRIS, mutasi <strong>Kredit Utama</strong> dan <strong>Kredit Bonus (72 jam)</strong> beserta masa berlakunya, tautan/bukti klaim Misi Gratis, status keanggotaan (FREE/BASIC/PRO), dan pesan pada Chat Member.</li>
+            <li><strong>Data Keamanan, Cookie &amp; Penyimpanan Lokal:</strong> Alamat IP, cookie sesi/perangkat, sinyal perangkat non-sensitif untuk mencegah penyalahgunaan multi-akun dan klaim misi ganda, serta penyimpanan lokal browser (<code>localStorage</code>) untuk preferensi bahasa (ID/EN), mode sidebar, dan jeda tampilan iklan.</li>
+          </ul>
+        </section>
+
+        <section>
+          <h3 class="text-base font-semibold text-white mb-1.5">2. Penggunaan Data Google OAuth 2.0</h3>
+          <p>Jika Anda memilih mendaftar atau masuk dengan <strong>Google / Gmail</strong>, kami hanya meminta akses profil dasar (<code class="text-violet-300">openid</code>, <code class="text-violet-300">email</code>, <code class="text-violet-300">profile</code>) semata-mata untuk mengidentifikasi akun dan membuat/menghubungkan akun <%= appName %> Anda. Kami <strong>tidak pernah</strong> membaca isi email Gmail, Google Drive, kontak, atau data pribadi Google lainnya, serta tidak menjual data pengguna Google kepada pihak ketiga.</p>
+        </section>
+
+        <section>
+          <h3 class="text-base font-semibold text-white mb-1.5">3. Iklan &amp; Preferensi Tampilan</h3>
+          <p>Iklan hanya ditampilkan kepada pengunjung tamu dan member <strong>FREE</strong> pada halaman tertentu (Studio, Setting, Halaman Bagikan Publik, Syarat &amp; Ketentuan, serta Kebijakan Privasi) dan tidak ditampilkan pada halaman Wallet/Pembayaran. Member <strong>BASIC</strong>, <strong>PRO</strong>, dan Administrator tidak melihat iklan sama sekali. Kami menggunakan penyimpanan lokal browser untuk menjaga jeda (<em>cooldown</em>) agar iklan tidak muncul berlebihan.</p>
+        </section>
+
+        <section>
+          <h3 class="text-base font-semibold text-white mb-1.5">4. Cara Kami Menggunakan Informasi</h3>
+          <ul class="list-disc pl-5 space-y-1 text-zinc-300">
+            <li>Menyediakan layanan pembuatan video AI, penyimpanan galeri pribadi, serta pengelolaan saldo Kredit Utama dan masa berlaku Kredit Bonus (72 jam).</li>
+            <li>Memverifikasi pembayaran QRIS secara otomatis, mengelola kuota promo diskon, dan mengaktifkan paket keanggotaan.</li>
+            <li>Menjaga keamanan platform, mencegah spam, memverifikasi bukti Misi Gratis, serta menjalankan program referral secara adil.</li>
+          </ul>
+        </section>
+
+        <section>
+          <h3 class="text-base font-semibold text-white mb-1.5">5. Penyimpanan &amp; Keamanan Data</h3>
+          <p>Kata sandi pengguna disimpan menggunakan enkripsi satu arah (<em>bcrypt</em>) dan tidak pernah disimpan dalam bentuk teks biasa. Koneksi data dilindungi melalui HTTPS, dan akses ke galeri video pribadi dibatasi hanya untuk pemilik akun (kecuali Anda secara sadar mengaktifkan tautan bagikan publik).</p>
+        </section>
+
+        <section>
+          <h3 class="text-base font-semibold text-white mb-1.5">6. Pembagian Data dengan Pihak Ketiga</h3>
+          <p>Kami tidak menjual atau menyewakan data pribadi Anda. Data hanya diproses melalui mitra infrastruktur tepercaya sebatas yang diperlukan untuk memproses pembayaran QRIS dan menjalankan komputasi render video.</p>
+        </section>
+
+        <section>
+          <h3 class="text-base font-semibold text-white mb-1.5">7. Hak Pengguna &amp; Penghapusan Data</h3>
+          <p>Anda dapat menghapus video hasil render, gambar referensi, foto profil, atau mencabut tautan bagikan publik kapan saja langsung dari dashboard akun Anda. Untuk permintaan penghapusan akun permanen, Anda dapat menghubungi administrator melalui fitur Chat atau kontak resmi layanan.</p>
+        </section>
+
+        <section>
+          <h3 class="text-base font-semibold text-white mb-1.5">8. Perubahan Kebijakan Privasi</h3>
+          <p>Kebijakan Privasi ini dapat diperbarui sewaktu-waktu untuk menyesuaikan peningkatan layanan atau regulasi yang berlaku. Tanggal pembaruan terbaru akan selalu ditampilkan di bagian atas halaman ini.</p>
+        </section>
+      </div>
+
+      <!-- English Content -->
+      <div id="content-en" class="hidden flex flex-col gap-5 text-sm text-zinc-300 leading-relaxed">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div class="studio-card rounded-xl bg-zinc-950/70 border border-zinc-800/90 p-3.5">
+            <p class="text-[11px] uppercase tracking-wider text-emerald-300 font-semibold">Data Minimization</p>
+            <p class="text-xs text-zinc-400 mt-1">We collect only what is needed for accounts, video rendering, credits, and platform security.</p>
+          </div>
+          <div class="studio-card rounded-xl bg-zinc-950/70 border border-zinc-800/90 p-3.5">
+            <p class="text-[11px] uppercase tracking-wider text-violet-300 font-semibold">Limited Google OAuth</p>
+            <p class="text-xs text-zinc-400 mt-1">Requests only basic identity scopes (openid, email, profile). Never accesses Gmail or Drive.</p>
+          </div>
+          <div class="studio-card rounded-xl bg-zinc-950/70 border border-zinc-800/90 p-3.5">
+            <p class="text-[11px] uppercase tracking-wider text-sky-300 font-semibold">Full User Control</p>
+            <p class="text-xs text-zinc-400 mt-1">Delete videos, reference images, avatars, or revoke public share links anytime.</p>
+          </div>
+        </div>
+
+        <section>
+          <h3 class="text-base font-semibold text-white mb-1.5">1. Information We Collect</h3>
+          <p>When you use <%= appName %>, we collect only the information needed to operate the platform:</p>
+          <ul class="list-disc pl-5 space-y-1 mt-1.5 text-zinc-300">
+            <li><strong>Account Information:</strong> Username, email address, securely hashed password, optional profile photo, and your unique Google account ID if you sign in with Google/Gmail.</li>
+            <li><strong>User Content:</strong> Uploaded reference images, prompts, saved prompts, render parameters, and generated videos stored in your account gallery.</li>
+            <li><strong>Transaction, Credit &amp; Mission Logs:</strong> QRIS purchase records, <strong>Main Credit</strong> and <strong>Bonus Credit (72h)</strong> balances/expiry logs, Free Mission proof links/uploads, membership tier (FREE/BASIC/PRO), and Member Chat messages.</li>
+            <li><strong>Security, Cookies &amp; Local Storage:</strong> IP address, session/device cookies, non-sensitive device signals to prevent duplicate accounts and mission abuse, plus browser <code>localStorage</code> for language preference (ID/EN), sidebar layout, and ad cooldown timers.</li>
+          </ul>
+        </section>
+
+        <section>
+          <h3 class="text-base font-semibold text-white mb-1.5">2. Google OAuth 2.0 Data Usage</h3>
+          <p>When you sign up or sign in using <strong>Google / Gmail</strong>, we request only basic identity scopes (<code class="text-violet-300">openid</code>, <code class="text-violet-300">email</code>, <code class="text-violet-300">profile</code>) strictly to authenticate and create or link your <%= appName %> account. We <strong>never</strong> access your Gmail messages, Google Drive, contacts, or other Google data, and we never sell Google user data to third parties.</p>
+        </section>
+
+        <section>
+          <h3 class="text-base font-semibold text-white mb-1.5">3. Advertising &amp; Display Preferences</h3>
+          <p>Advertisements are displayed solely to guests and <strong>FREE</strong> members on selected pages (Studio, Settings, Public Share, Terms of Service, and Privacy Policy) and are never displayed on the Wallet/Payment page. <strong>BASIC</strong>, <strong>PRO</strong>, and Administrator accounts are 100% ad-free. Local browser storage is used to enforce ad cooldown intervals.</p>
+        </section>
+
+        <section>
+          <h3 class="text-base font-semibold text-white mb-1.5">4. How We Use Information</h3>
+          <ul class="list-disc pl-5 space-y-1 text-zinc-300">
+            <li>Deliver AI video generation, private gallery storage, and management of Main Credits and 72-hour Bonus Credits.</li>
+            <li>Verify QRIS payments automatically, enforce promotional discount quotas, and activate membership upgrades.</li>
+            <li>Protect platform security, prevent spam, review Free Mission submissions, and administer referral rewards fairly.</li>
+          </ul>
+        </section>
+
+        <section>
+          <h3 class="text-base font-semibold text-white mb-1.5">5. Data Storage &amp; Security</h3>
+          <p>Passwords are stored using one-way hashing (<em>bcrypt</em>) and are never stored in plain text. Data in transit is protected via HTTPS, and private gallery items are accessible only to the account owner unless you explicitly enable a public share link.</p>
+        </section>
+
+        <section>
+          <h3 class="text-base font-semibold text-white mb-1.5">6. Third-Party Sharing</h3>
+          <p>We do not sell or rent your personal data. Data is processed through trusted infrastructure providers solely as required to process QRIS payments and perform video rendering.</p>
+        </section>
+
+        <section>
+          <h3 class="text-base font-semibold text-white mb-1.5">7. User Rights &amp; Data Deletion</h3>
+          <p>You may delete generated videos, reference images, profile photos, or revoke public share links at any time from your dashboard. To request permanent account deletion, please contact the site administrator.</p>
+        </section>
+
+        <section>
+          <h3 class="text-base font-semibold text-white mb-1.5">8. Policy Updates</h3>
+          <p>We may update this Privacy Policy periodically to reflect service or legal changes. The latest revision date is always displayed at the top of this page.</p>
+        </section>
+      </div>
+
+      <div class="pt-4 border-t border-zinc-800 flex flex-wrap items-center justify-between gap-3 text-xs text-zinc-500">
+        <span>&copy; <%= currentYear %> <%= appName %></span>
+        <div class="flex items-center gap-4">
+          <a href="tos.php" class="text-violet-400 hover:text-violet-300 transition" data-i18n="link_tos">Syarat &amp; Ketentuan</a>
+          <a href="<%= backHref %>" class="text-zinc-400 hover:text-white transition" data-i18n="back_btn">Kembali</a>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <script>
+    if (window.lucide) lucide.createIcons();
+    const I18N = {
+      id: {
+        doc_subtitle: 'Kebijakan Privasi', back_btn: 'Kembali', badge: 'Privasi & Keamanan Data',
+        title: 'Kebijakan Privasi (Privacy Policy)', updated_lbl: 'Terakhir diperbarui:', link_tos: 'Syarat & Ketentuan',
+        updated_date: <%- JSON.stringify(updatedId) %>
+      },
+      en: {
+        doc_subtitle: 'Privacy Policy', back_btn: 'Back', badge: 'Privacy & Data Security',
+        title: 'Privacy Policy', updated_lbl: 'Last updated:', link_tos: 'Terms of Service',
+        updated_date: <%- JSON.stringify(updatedEn) %>
+      }
+    };
+    function applyLang(lang) {
+      const l = lang === 'en' ? 'en' : 'id';
+      try { localStorage.setItem('studioku_lang', l); } catch (e) {}
+      document.documentElement.lang = l;
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        if (I18N[l][el.dataset.i18n]) el.textContent = I18N[l][el.dataset.i18n];
+      });
+      const ud = document.getElementById('updated-date');
+      if (ud) ud.textContent = I18N[l].updated_date;
+      document.getElementById('content-id').classList.toggle('hidden', l !== 'id');
+      document.getElementById('content-en').classList.toggle('hidden', l !== 'en');
+      document.querySelectorAll('.lang-btn').forEach(b => {
+        b.className = b.dataset.setLang === l ? 'lang-btn px-2 py-0.5 rounded-md bg-violet-600 text-white' : 'lang-btn px-2 py-0.5 rounded-md text-zinc-400 hover:text-white';
+      });
+    }
+    document.querySelectorAll('.lang-btn').forEach(b => b.addEventListener('click', () => applyLang(b.dataset.setLang)));
+    try { applyLang(localStorage.getItem('studioku_lang') === 'en' ? 'en' : 'id'); } catch (e) { applyLang('id'); }
+  </script>
+<%- include('partials/ads_engine', { ads }) %>
+</body>
+</html>

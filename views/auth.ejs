@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Masuk — <%= appName %></title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+  <link rel="shortcut icon" href="/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <meta name="theme-color" content="#09090b" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; background-color: #09090b; color: #f4f4f5; background-image: radial-gradient(circle at 55% -12%, rgba(139, 92, 246, 0.13), transparent 48%), radial-gradient(circle at 15% 110%, rgba(217, 70, 239, 0.06), transparent 40%); }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #18181b; }
+    ::-webkit-scrollbar-thumb { background: #3f3f46; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #52525b; }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    .ui-fade { animation: fadeUp 200ms ease-out both; }
+    button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid rgba(139, 92, 246, 0.55); outline-offset: 1px; }
+    html { scroll-behavior: smooth; }
+    * { -webkit-tap-highlight-color: transparent; }
+    button:active:not(:disabled), a:active { transform: scale(0.985); }
+    input { transition: border-color 150ms ease, box-shadow 150ms ease, background-color 150ms ease; }
+    input:focus { box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.16); }
+    html, body { min-height: 100dvh; -webkit-text-size-adjust: 100%; }
+    @media (max-width: 767px) {
+      input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]),
+      select, textarea { font-size: 16px !important; }
+      button, a.pm-btn, .sb-nav-item { min-height: 40px; }
+    }
+  </style>
+</head>
+<body class="min-h-[100dvh] flex items-center justify-center p-4 bg-zinc-950 selection:bg-violet-500/30 selection:text-violet-200 overflow-x-hidden">
+  <div class="ui-fade w-full max-w-md rounded-2xl bg-zinc-900/85 backdrop-blur-md border border-zinc-800/90 p-6 sm:p-8 shadow-2xl shadow-black/50">
+    <div class="flex items-center justify-between gap-3 mb-6">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-violet-600 to-fuchsia-600 flex items-center justify-center shadow-lg shadow-violet-600/20">
+          <i data-lucide="sparkles" class="w-5 h-5 text-white"></i>
+        </div>
+        <div>
+          <h1 class="text-lg font-bold text-white"><%= appName %></h1>
+          <p class="text-xs text-zinc-400">Uncensored Video Generate</p>
+        </div>
+      </div>
+      <div class="inline-flex rounded-lg bg-zinc-950 border border-zinc-800 p-0.5 text-[10px] font-semibold">
+        <button type="button" data-set-lang="id" class="lang-btn px-2 py-0.5 rounded-md bg-violet-600 text-white">ID</button>
+        <button type="button" data-set-lang="en" class="lang-btn px-2 py-0.5 rounded-md text-zinc-400 hover:text-white">EN</button>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-2 gap-1 p-1 rounded-xl bg-zinc-950 border border-zinc-800 mb-5">
+      <a href="/auth?tab=login" class="text-center py-2 rounded-lg text-xs font-semibold transition <%= tab === 'login' ? 'bg-violet-600 text-white' : 'text-zinc-400 hover:text-zinc-200' %>" data-i18n="login">Masuk</a>
+      <a href="/auth?tab=register<%= refCodeIn ? '&ref=' + encodeURIComponent(refCodeIn) : '' %>" class="text-center py-2 rounded-lg text-xs font-semibold transition <%= tab === 'register' ? 'bg-violet-600 text-white' : 'text-zinc-400 hover:text-zinc-200' %>" data-i18n="register">Daftar Anggota</a>
+    </div>
+
+    <% if (error) { %>
+      <div class="mb-4 rounded-xl bg-rose-950/70 border border-rose-800/70 px-3.5 py-2.5 text-xs text-rose-200"><%= error %></div>
+    <% } %>
+
+    <% if (tab === 'register') { %>
+      <% if (referrerName) { %>
+        <div class="mb-4 rounded-xl bg-emerald-950/60 border border-emerald-700/60 px-3.5 py-2.5 text-xs text-emerald-200 flex items-center gap-2">
+          <span class="inline-flex w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span>
+          <span>Diundang oleh <strong class="text-white">@<%= referrerName %></strong> &bull; Kode referral aktif</span>
+        </div>
+      <% } %>
+
+      <div class="mb-5 rounded-xl bg-zinc-950/80 border border-zinc-800/90 p-4 text-center">
+        <div class="w-11 h-11 mx-auto mb-2.5 rounded-full bg-violet-500/15 border border-violet-500/30 flex items-center justify-center text-violet-300">
+          <i data-lucide="mail-check" class="w-5 h-5"></i>
+        </div>
+        <h2 class="text-sm font-semibold text-white" data-i18n="gmail_reg_title">Daftar Instan dengan Gmail</h2>
+        <p class="text-xs text-zinc-400 mt-1 leading-relaxed" data-i18n="gmail_reg_only_desc">Pendaftaran anggota baru hanya tersedia menggunakan akun Gmail / Google yang terverifikasi.</p>
+      </div>
+
+      <div class="mb-4">
+        <label class="block text-xs text-zinc-400 mb-1.5" data-i18n="ref_code_label">Kode Referral (Opsional)</label>
+        <input id="gmail-ref-input" type="text" maxlength="32" value="<%= refCodeIn %>" data-i18n-ph="ph_ref_code" placeholder="Username / kode teman (opsional)" class="w-full rounded-xl bg-zinc-950 border border-zinc-800 px-3.5 py-2.5 text-sm text-zinc-100 placeholder-zinc-500 focus:outline-none focus:border-violet-500" />
+      </div>
+    <% } else { %>
+      <form id="auth-form" method="POST" action="/auth?tab=login" class="flex flex-col gap-4">
+        <input type="hidden" name="mode" value="login" />
+        <div>
+          <label class="block text-xs text-zinc-400 mb-1.5" data-i18n="login_identifier">Username atau Email</label>
+          <input type="text" name="identifier" required value="<%= identifierValue %>" data-i18n-ph="ph_identifier" placeholder="username atau nama@email.com" class="w-full rounded-xl bg-zinc-950 border border-zinc-800 px-3.5 py-2.5 text-sm text-zinc-100 placeholder-zinc-500 focus:outline-none focus:border-violet-500" />
+        </div>
+        <div>
+          <label class="block text-xs text-zinc-400 mb-1.5" data-i18n="password_label">Kata Sandi</label>
+          <div class="relative">
+            <input id="auth-password-input" type="password" name="password" required minlength="6" data-i18n-ph="ph_password" placeholder="Minimal 6 karakter" class="w-full rounded-xl bg-zinc-950 border border-zinc-800 pl-3.5 pr-10 py-2.5 text-sm text-zinc-100 placeholder-zinc-500 focus:outline-none focus:border-violet-500" />
+            <button type="button" id="btn-toggle-pw" aria-label="Tampilkan password" class="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 rounded-lg text-zinc-500 hover:text-zinc-200 transition">
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+        </div>
+        <button type="submit" class="mt-1 w-full py-3 rounded-xl bg-gradient-to-r from-violet-600 to-fuchsia-600 hover:from-violet-500 hover:to-fuchsia-500 text-white text-sm font-semibold shadow-lg shadow-violet-600/25 transition">
+          <span data-i18n="submit_login">Masuk ke STUDIO-KU</span>
+        </button>
+      </form>
+
+      <div class="my-5 flex items-center gap-3">
+        <div class="h-px flex-1 bg-zinc-800"></div>
+        <span class="text-[11px] text-zinc-500 uppercase tracking-wider" data-i18n="or_divider">atau</span>
+        <div class="h-px flex-1 bg-zinc-800"></div>
+      </div>
+    <% } %>
+
+    <% if (googleReady) { %>
+      <a id="btn-google-oauth" href="/auth?google_login=1<%= refCodeIn ? '&ref=' + encodeURIComponent(refCodeIn) : '' %>" class="w-full py-3 px-4 rounded-xl bg-white hover:bg-zinc-100 text-zinc-900 text-sm font-semibold shadow-md transition flex items-center justify-center gap-2.5">
+        <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+          <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.2-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/>
+          <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24z"/>
+          <path fill="#FBBC05" d="M5.27 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.98-3.09z"/>
+          <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/>
+        </svg>
+        <span data-i18n="<%= tab === 'register' ? 'google_register' : 'google_login' %>"><%= tab === 'register' ? 'Daftar dengan Google / Gmail' : 'Masuk dengan Google / Gmail' %></span>
+      </a>
+    <% } else { %>
+      <button type="button" id="btn-google-disabled" aria-disabled="true" title="<%= googleEnabled ? 'Login Gmail belum dikonfigurasi oleh admin' : 'Sedang Dinonaktifkan' %>" class="w-full py-3 px-4 rounded-xl bg-zinc-950 border border-zinc-800 text-zinc-400 opacity-60 cursor-not-allowed text-sm font-semibold flex items-center justify-center gap-2.5">
+        <svg class="w-4 h-4 shrink-0 opacity-70" viewBox="0 0 24 24" aria-hidden="true">
+          <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.2-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/>
+          <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24z"/>
+          <path fill="#FBBC05" d="M5.27 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.98-3.09z"/>
+          <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/>
+        </svg>
+        <span data-i18n="<%= tab === 'register' ? 'google_register' : 'google_login' %>"><%= tab === 'register' ? 'Daftar dengan Google / Gmail' : 'Masuk dengan Google / Gmail' %></span>
+      </button>
+      <p id="google-disabled-note" class="<%= tab === 'register' ? '' : 'hidden' %> mt-2.5 text-center text-[11px] text-amber-300"><%= googleEnabled ? 'Login Gmail belum dikonfigurasi oleh admin (Client ID / Secret kosong).' : 'Login Gmail sedang dinonaktifkan oleh admin.' %></p>
+    <% } %>
+
+    <p class="mt-5 text-center text-[11px] text-zinc-500">
+      <a href="/tos" class="text-zinc-400 hover:text-violet-300 underline underline-offset-2 transition" data-i18n="tos_link">Syarat &amp; Ketentuan</a>
+      <span class="mx-1.5">&bull;</span>
+      <a href="/privacy" class="text-zinc-400 hover:text-violet-300 underline underline-offset-2 transition" data-i18n="privacy_link">Kebijakan Privasi</a>
+    </p>
+  </div>
+
+  <script>
+    if (window.lucide) lucide.createIcons();
+    const AUTH_I18N = {
+      id: {
+        login: 'Masuk', register: 'Daftar Anggota',
+        login_identifier: 'Username atau Email', password_label: 'Kata Sandi',
+        ph_identifier: 'username atau nama@email.com', ph_password: 'Minimal 6 karakter',
+        submit_login: 'Masuk ke STUDIO-KU', or_divider: 'atau',
+        gmail_reg_title: 'Daftar Instan dengan Gmail',
+        gmail_reg_only_desc: 'Pendaftaran anggota baru hanya tersedia menggunakan akun Gmail / Google yang terverifikasi.',
+        ref_code_label: 'Kode Referral (Opsional)', ph_ref_code: 'Username / kode teman (opsional)',
+        google_register: 'Daftar dengan Google / Gmail', google_login: 'Masuk dengan Google / Gmail',
+        tos_link: 'Syarat & Ketentuan', privacy_link: 'Kebijakan Privasi'
+      },
+      en: {
+        login: 'Sign In', register: 'Sign Up',
+        login_identifier: 'Username or Email', password_label: 'Password',
+        ph_identifier: 'username or name@email.com', ph_password: 'Minimum 6 characters',
+        submit_login: 'Sign In to STUDIO-KU', or_divider: 'or',
+        gmail_reg_title: 'Instant Sign Up with Gmail',
+        gmail_reg_only_desc: 'New member registration is available exclusively via a verified Google / Gmail account.',
+        ref_code_label: 'Referral Code (Optional)', ph_ref_code: "Friend's username or code (optional)",
+        google_register: 'Sign Up with Google / Gmail', google_login: 'Sign In with Google / Gmail',
+        tos_link: 'Terms of Service', privacy_link: 'Privacy Policy'
+      }
+    };
+    function applyAuthLang(lang) {
+      const l = lang === 'en' ? 'en' : 'id';
+      try { localStorage.setItem('studioku_lang', l); } catch (e) {}
+      document.documentElement.lang = l;
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        if (AUTH_I18N[l][el.dataset.i18n]) el.textContent = AUTH_I18N[l][el.dataset.i18n];
+      });
+      document.querySelectorAll('[data-i18n-ph]').forEach(el => {
+        if (AUTH_I18N[l][el.dataset.i18nPh]) el.placeholder = AUTH_I18N[l][el.dataset.i18nPh];
+      });
+      document.querySelectorAll('.lang-btn').forEach(b => {
+        b.className = b.dataset.setLang === l ? 'lang-btn px-2 py-0.5 rounded-md bg-violet-600 text-white' : 'lang-btn px-2 py-0.5 rounded-md text-zinc-400 hover:text-white';
+      });
+    }
+    document.getElementById('btn-google-disabled')?.addEventListener('click', () => {
+      document.getElementById('google-disabled-note')?.classList.remove('hidden');
+    });
+    document.querySelectorAll('.lang-btn').forEach(b => b.addEventListener('click', () => applyAuthLang(b.dataset.setLang)));
+    try { applyAuthLang(localStorage.getItem('studioku_lang') === 'en' ? 'en' : 'id'); } catch (e) { applyAuthLang('id'); }
+
+    const refInput = document.getElementById('gmail-ref-input');
+    const oauthBtn = document.getElementById('btn-google-oauth');
+    if (refInput && oauthBtn) {
+      const syncRefHref = () => {
+        const clean = refInput.value.replace(/[^a-zA-Z0-9._-]/g, '').trim();
+        oauthBtn.href = '/auth?google_login=1' + (clean ? '&ref=' + encodeURIComponent(clean) : '');
+      };
+      refInput.addEventListener('input', syncRefHref);
+      syncRefHref();
+    }
+
+    const pwBtn = document.getElementById('btn-toggle-pw');
+    const pwInp = document.getElementById('auth-password-input');
+    if (pwBtn && pwInp) {
+      pwBtn.addEventListener('click', () => {
+        const show = pwInp.type === 'password';
+        pwInp.type = show ? 'text' : 'password';
+        pwBtn.classList.toggle('text-violet-400', show);
+      });
+    }
+  </script>
+</body>
+</html>

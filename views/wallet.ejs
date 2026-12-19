@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Wallet — <%= appName %></title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png" />
+  <link rel="shortcut icon" href="favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
+  <meta name="theme-color" content="#09090b" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; background-color: #09090b; color: #f4f4f5; background-image: radial-gradient(circle at 55% -12%, rgba(139, 92, 246, 0.13), transparent 48%), radial-gradient(circle at 15% 110%, rgba(217, 70, 239, 0.06), transparent 40%); }
+    .font-mono-code { font-family: 'JetBrains Mono', monospace; }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #18181b; }
+    ::-webkit-scrollbar-thumb { background: #3f3f46; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #52525b; }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    .ui-fade { animation: fadeUp 200ms ease-out both; }
+    .studio-card { transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease; }
+    .studio-card:hover { border-color: rgba(139, 92, 246, 0.38); box-shadow: 0 8px 28px -12px rgba(139, 92, 246, 0.18); }
+    button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px solid rgba(139, 92, 246, 0.55); outline-offset: 1px; }
+    @media (min-width: 1024px) {
+      aside.sidebar-mini { width: 72px !important; }
+      aside.sidebar-mini .sb-label { display: none !important; }
+      aside.sidebar-mini .sb-pad { padding: 0.875rem 0.5rem !important; align-items: center !important; gap: 0.75rem !important; }
+      aside.sidebar-mini .sb-brand-row { flex-direction: column !important; gap: 0.5rem !important; justify-content: center !important; align-items: center !important; }
+      aside.sidebar-mini .sb-brand-inner { gap: 0 !important; justify-content: center !important; }
+      aside.sidebar-mini nav { width: 100% !important; align-items: center !important; }
+      aside.sidebar-mini .sb-nav-item { width: 42px !important; height: 42px !important; padding: 0 !important; gap: 0 !important; justify-content: center !important; align-items: center !important; margin: 0 auto !important; }
+      aside.sidebar-mini .sb-card-flat { background: transparent !important; border-color: transparent !important; padding: 0 !important; justify-content: center !important; }
+      aside.sidebar-mini .sb-quick-btn { width: 42px !important; height: 42px !important; padding: 0 !important; display: inline-flex !important; align-items: center !important; justify-content: center !important; border-radius: 0.75rem !important; margin: 0 auto !important; }
+      aside.sidebar-mini .sb-status-pill { width: 42px !important; height: 34px !important; padding: 0 !important; justify-content: center !important; cursor: pointer !important; margin: 0 auto !important; }
+      aside.sidebar-mini .sb-lang-wrap { justify-content: center !important; padding: 0 !important; width: 100% !important; }
+      aside.sidebar-mini .sb-lang-pill { flex-direction: column !important; width: 42px !important; padding: 2px !important; gap: 2px !important; }
+      aside.sidebar-mini .sb-lang-pill button { width: 100% !important; padding: 2px 0 !important; text-align: center !important; }
+      aside.sidebar-mini .sb-user-row { justify-content: center !important; padding-top: 0 !important; }
+      aside.sidebar-mini .sb-logout-btn { width: 42px !important; height: 42px !important; padding: 0 !important; display: inline-flex !important; align-items: center !important; justify-content: center !important; border-radius: 0.75rem !important; }
+    }
+      html { scroll-behavior: smooth; }
+    * { -webkit-tap-highlight-color: transparent; }
+    button:active:not(:disabled) { transform: scale(0.985); }
+    @keyframes modalPop { from { opacity: 0; transform: scale(0.97) translateY(6px); } to { opacity: 1; transform: scale(1) translateY(0); } }
+    .modal-pop { animation: modalPop 180ms ease-out both; }
+      input, select, textarea { transition: border-color 150ms ease, box-shadow 150ms ease, background-color 150ms ease; }
+    input:focus, select:focus, textarea:focus { box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.16); }
+  
+    /* Desktop & Mobile Responsive Polish */
+    html, body { min-height: 100dvh; -webkit-text-size-adjust: 100%; }
+    .safe-pb { padding-bottom: max(1rem, env(safe-area-inset-bottom)); }
+    @media (max-width: 767px) {
+      input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]),
+      select, textarea { font-size: 16px !important; }
+      button, a.pm-btn, .sb-nav-item { min-height: 40px; }
+      .overflow-x-auto, .overflow-y-auto { -webkit-overflow-scrolling: touch; }
+    }
+  </style>
+</head>
+<body class="min-h-[100dvh] bg-zinc-950 text-zinc-100 antialiased selection:bg-violet-500/30 selection:text-violet-200">
+  <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+  <a id="floating-render-pill" href="index.php" class="hidden fixed bottom-4 left-4 lg:left-auto lg:right-4 z-40 inline-flex items-center gap-2.5 px-3.5 py-2 rounded-full bg-violet-950/95 border border-violet-500/60 text-xs text-violet-100 shadow-xl backdrop-blur-md hover:bg-violet-900/90 transition">
+    <span class="w-2 h-2 rounded-full bg-violet-400 animate-pulse"></span>
+    <span>Sedang Render...</span>
+  </a>
+
+  <div id="sidebar-backdrop" class="hidden fixed inset-0 z-40 bg-black/70 backdrop-blur-sm lg:hidden"></div>
+
+  <div class="min-h-[100dvh] flex">
+    <aside id="app-sidebar" class="fixed inset-y-0 left-0 z-50 w-60 bg-zinc-950/95 backdrop-blur-xl border-r border-zinc-800/80 flex flex-col justify-between transform -translate-x-full lg:translate-x-0 lg:sticky lg:top-0 lg:h-screen transition-all duration-200 ease-out shrink-0 overflow-x-hidden overflow-y-auto">
+      <div class="sb-pad p-4 flex flex-col gap-5">
+        <div class="sb-brand-row flex items-center justify-between gap-2 w-full">
+          <a href="index.php" class="sb-brand-inner flex items-center gap-2.5 min-w-0">
+            <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-violet-600 to-fuchsia-600 flex items-center justify-center shadow-lg shadow-violet-600/20 shrink-0">
+              <i data-lucide="sparkles" class="w-4 h-4 text-white"></i>
+            </div>
+            <div class="sb-label min-w-0">
+              <h1 class="text-sm font-bold tracking-tight text-white truncate"><%= appName %></h1>
+              <p class="text-[11px] text-zinc-500 truncate">Uncensored Video Generate</p>
+            </div>
+          </a>
+          <button id="btn-toggle-mini" type="button" class="hidden lg:inline-flex p-1.5 rounded-lg text-zinc-500 hover:text-white hover:bg-zinc-900 transition shrink-0" title="Mode Minimalis Sidebar">
+            <i data-lucide="panel-left-close" class="w-4 h-4"></i>
+          </button>
+          <button id="btn-close-sidebar" type="button" class="lg:hidden p-1.5 rounded-lg text-zinc-400 hover:text-white hover:bg-zinc-900 shrink-0">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+        <nav class="flex flex-col gap-1.5">
+          <a href="index.php" title="Studio Generate" class="sb-nav-item w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-medium text-zinc-400 hover:text-white hover:bg-zinc-900/70 transition">
+            <i data-lucide="wand-2" class="w-4 h-4 text-violet-400 shrink-0"></i>
+            <span class="sb-label flex-1 truncate" data-i18n="nav_studio">Studio Generate</span>
+          </a>
+          <a href="gallery.php" title="Galeri Saya" class="sb-nav-item w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-medium text-zinc-400 hover:text-white hover:bg-zinc-900/70 transition">
+            <i data-lucide="layout-grid" class="w-4 h-4 text-zinc-400 shrink-0"></i>
+            <span class="sb-label flex-1 truncate" data-i18n="nav_gallery">Galeri Saya</span>
+          </a>
+          <a href="index.php?view=template" title="Template" class="sb-nav-item w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-medium text-zinc-400 hover:text-fuchsia-200 hover:bg-zinc-900/70 transition">
+            <i data-lucide="sparkles" class="w-4 h-4 text-fuchsia-400 shrink-0"></i>
+            <span class="sb-label flex-1 truncate" data-i18n="nav_public_gallery">Template</span>
+          </a>
+          <a href="index.php?open=refs" title="Library Referensi" class="sb-nav-item w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-medium text-zinc-400 hover:text-white hover:bg-zinc-900/70 transition">
+            <i data-lucide="images" class="w-4 h-4 text-zinc-400 shrink-0"></i>
+            <span class="sb-label flex-1 truncate" data-i18n="nav_ref_lib">Library Referensi</span>
+          </a>
+          <a href="index.php?open=chat" title="Chat Member" class="sb-nav-item w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-medium text-zinc-400 hover:text-sky-200 hover:bg-zinc-900/70 transition">
+            <i data-lucide="messages-square" class="w-4 h-4 text-sky-400 shrink-0"></i>
+            <span class="sb-label flex-1 truncate" data-i18n="nav_member_chat">Chat Member</span>
+          </a>
+          <% if (!isAdmin) { %>
+            <a href="index.php?open=contact_admin" title="Hubungi Kami" class="sb-nav-item w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-medium text-zinc-400 hover:text-violet-200 hover:bg-zinc-900/70 transition">
+              <i data-lucide="headset" class="w-4 h-4 text-violet-400 shrink-0"></i>
+              <span class="sb-label flex-1 truncate" data-i18n="nav_contact_admin">Hubungi Kami</span>
+            </a>
+          <% } %>
+          <a href="index.php?view=missions" title="Misi Gratis" class="sb-nav-item w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-medium text-zinc-400 hover:text-emerald-200 hover:bg-zinc-900/70 transition">
+            <i data-lucide="trophy" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+            <span class="sb-label flex-1 truncate" data-i18n="nav_missions">Misi Gratis</span>
+            <span class="sb-label text-[10px] font-mono-code font-bold px-1.5 py-0.5 rounded-md bg-emerald-500/15 text-emerald-300 border border-emerald-500/35">+Cr</span>
+          </a>
+          <a href="wallet.php" title="Wallet" class="sb-nav-item w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-medium bg-zinc-900 text-white border border-zinc-800/90 transition">
+            <i data-lucide="wallet" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+            <span class="sb-label flex-1 truncate" data-i18n="nav_wallet">Wallet</span>
+          </a>
+          <a href="account.php" title="Setting" class="sb-nav-item w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-medium text-zinc-400 hover:text-white hover:bg-zinc-900/70 transition">
+            <i data-lucide="settings" class="w-4 h-4 text-violet-400 shrink-0"></i>
+            <span class="sb-label flex-1 truncate" data-i18n="account_title">Setting</span>
+            <span id="sidebar-plan-badge" class="sb-label text-[9px] font-bold uppercase px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/40"><%= String(effectiveTier).toUpperCase() %></span>
+          </a>
+          <% if (isAdmin) { %>
+            <a href="admin.php" title="Admin Panel" class="sb-nav-item flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-medium text-zinc-400 hover:text-violet-300 hover:bg-zinc-900/70 transition">
+              <i data-lucide="shield-check" class="w-4 h-4 text-violet-400 shrink-0"></i>
+              <span class="sb-label flex-1 truncate" data-i18n="nav_admin">Admin Panel</span>
+            </a>
+          <% } %>
+        </nav>
+      </div>
+
+      <div class="sb-pad sb-footer-col p-4 border-t border-zinc-800/80 flex flex-col gap-3">
+        <div class="sb-card-flat rounded-xl bg-zinc-900/80 border border-zinc-800 p-2.5 flex items-center justify-between gap-2 w-full">
+          <div class="sb-label min-w-0">
+            <p class="text-[10px] uppercase tracking-wider text-zinc-500" data-i18n="credit_balance">Kredit Utama</p>
+            <p id="user-credits-badge" class="text-sm font-mono-code font-bold text-amber-300 mt-0.5 truncate"><%= Number(user?.credits || 0) %> Cr</p>
+            <p id="user-bonus-badge" class="<%= (Number(user?.bonus_credits || 0) > 0) ? '' : 'hidden ' %>text-[10px] font-mono-code text-emerald-400 truncate mt-0.5">+<%= Number(user?.bonus_credits || 0) %> Bonus (72j)</p>
+          </div>
+          <a href="wallet.php" title="Top Up Credit" class="sb-quick-btn px-2.5 py-1.5 rounded-lg text-[11px] font-semibold bg-emerald-600 hover:bg-emerald-500 text-white transition shrink-0 inline-flex items-center">
+            <i data-lucide="plus" class="w-4 h-4"></i><span class="sb-label ml-0.5" data-i18n="topup_short">Isi</span>
+          </a>
+        </div>
+
+        <div class="sb-lang-wrap flex items-center justify-between gap-2 px-1 w-full">
+          <span class="sb-label text-[11px] text-zinc-500" data-i18n="language">Bahasa</span>
+          <div class="sb-lang-pill inline-flex rounded-lg bg-zinc-900 border border-zinc-800 p-0.5 text-[10px] font-semibold">
+            <button type="button" data-set-lang="id" class="lang-btn px-2 py-0.5 rounded-md bg-violet-600 text-white transition">ID</button>
+            <button type="button" data-set-lang="en" class="lang-btn px-2 py-0.5 rounded-md text-zinc-400 hover:text-white transition">EN</button>
+          </div>
+        </div>
+
+        <div class="sb-user-row flex items-center justify-between gap-2 pt-1 w-full">
+          <a href="account.php" title="Setting" class="sb-label flex items-center gap-2 min-w-0 flex-1 rounded-lg px-1.5 py-1 hover:bg-zinc-900 transition">
+            <div class="w-7 h-7 rounded-full bg-zinc-800 border border-zinc-700 overflow-hidden flex items-center justify-center text-[11px] font-semibold text-zinc-200 shrink-0">
+              <% if (avatarUrl !== '') { %>
+                <img src="<%= avatarUrl %>" alt="Avatar" class="w-full h-full object-cover" />
+              <% } else { %>
+                <%= avatarInitial %>
+              <% } %>
+            </div>
+            <div class="min-w-0 flex-1">
+              <p class="text-xs font-medium text-zinc-200 truncate"><%= displayHandle %></p>
+              <p class="text-[10px] text-zinc-500 truncate" data-i18n="account_title">Setting</p>
+            </div>
+          </a>
+          <a href="auth.php?logout=1" class="sb-logout-btn p-1.5 rounded-lg text-zinc-500 hover:text-rose-400 hover:bg-rose-950/40 transition shrink-0" title="Keluar">
+            <i data-lucide="log-out" class="w-4 h-4"></i>
+          </a>
+        </div>
+      </div>
+    </aside>
+
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="lg:hidden sticky top-0 z-30 border-b border-zinc-800/80 bg-zinc-950/90 backdrop-blur-md px-4 py-2.5 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5">
+          <button id="btn-open-sidebar" type="button" class="p-1.5 rounded-lg bg-zinc-900 border border-zinc-800 text-zinc-300">
+            <i data-lucide="menu" class="w-4 h-4"></i>
+          </button>
+          <span class="text-sm font-bold text-white" data-i18n="nav_wallet">Wallet</span>
+        </div>
+        <span id="mobile-credits-badge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-zinc-900 border border-zinc-800 text-xs font-mono-code font-semibold text-amber-300"><%= Number(user?.total_credits ?? user?.credits ?? 0) %> Cr</span>
+      </header>
+
+      <main class="flex-1 w-full max-w-[1920px] mx-auto px-4 sm:px-6 py-5 flex flex-col gap-5">
+        <div class="rounded-2xl bg-zinc-900/70 border border-zinc-800/90 p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div class="flex flex-wrap items-center gap-4">
+            <div class="w-11 h-11 rounded-2xl bg-emerald-500/15 border border-emerald-500/35 flex items-center justify-center shrink-0">
+              <i data-lucide="wallet" class="w-5 h-5 text-emerald-400"></i>
+            </div>
+            <div>
+              <h2 class="text-base font-bold text-white flex items-center gap-2">
+                <span data-i18n="nav_wallet">Wallet</span>
+                <span id="wallet-tier-badge" class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/40"><%= String(effectiveTier).toUpperCase() %></span>
+              </h2>
+              <p class="text-xs text-zinc-400 mt-0.5" data-i18n="wallet_sub">Kelola saldo credit, pilih paket top-up QRIS instan, dan pantau riwayat transaksi Anda.</p>
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+            <% if (missionsEnabled) { %>
+            <a href="index.php?view=missions" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/35 text-xs font-semibold text-amber-300 transition">
+              <i data-lucide="trophy" class="w-4 h-4 shrink-0"></i>
+              <span>Quest Top-Up: Bonus 10% Credit (20, 50, 100+ Cr)</span>
+            </a>
+            <% } %>
+            <div class="flex items-center gap-3 px-4 py-2.5 rounded-xl bg-zinc-950 border border-zinc-800">
+              <i data-lucide="coins" class="w-5 h-5 text-amber-400"></i>
+              <div>
+                <p class="text-[10px] text-zinc-500 uppercase tracking-wider" data-i18n="wallet_main_credit">Kredit Utama (Top-Up)</p>
+                <p id="wallet-credits-balance" class="text-base font-bold font-mono-code text-amber-300"><%= Number(user?.credits || 0) %> Credit</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-3 px-4 py-2.5 rounded-xl bg-zinc-950 border border-emerald-500/30">
+              <i data-lucide="gift" class="w-5 h-5 text-emerald-400"></i>
+              <div>
+                <p class="text-[10px] text-emerald-300/80 uppercase tracking-wider" data-i18n="wallet_bonus_credit">Kredit Bonus (72 Jam)</p>
+                <p id="wallet-bonus-balance" class="text-base font-bold font-mono-code text-emerald-400"><%= Number(user?.bonus_credits || 0) %> Credit</p>
+                <p id="wallet-bonus-expiry" class="text-[10px] font-mono-code text-zinc-500"><%= (Number(user?.bonus_credits || 0) > 0 && user?.bonus_expires_at) ? ('Berlaku s/d ' + user.bonus_expires_at) : 'Dari daftar / misi gratis' %></p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TOP UP CREDIT -->
+        <section id="wallet-panel-topup" class="wallet-panel grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <div class="studio-card ui-fade lg:col-span-7 rounded-2xl bg-zinc-900/75 border border-zinc-800/90 p-5 flex flex-col gap-4">
+            <div>
+              <h3 class="text-sm font-semibold text-white" data-i18n="topup_title">Isi Ulang Kredit</h3>
+              <p id="topup-price-subtitle" class="text-xs text-zinc-400 mt-0.5">Harga Rp 1.500 / credit &bull; Pembayaran Instan</p>
+            </div>
+
+            <div id="topup-select-view" class="flex flex-col gap-4">
+              <!-- Metode Pembayaran -->
+              <div id="wallet-pm-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                <button id="btn-pm-shopeepay" type="button" class="rounded-xl bg-orange-500/15 border border-orange-500 p-3 flex items-center justify-between gap-2 text-left transition">
+                  <div class="flex items-center gap-2 min-w-0">
+                    <i data-lucide="scan-line" class="w-4 h-4 text-orange-400 shrink-0"></i>
+                    <span class="text-xs font-semibold text-orange-200 truncate">QRIS Instan</span>
+                  </div>
+                  <span id="shopeepay-status-pill" class="hidden text-[10px] font-mono-code text-orange-300 shrink-0"></span>
+                </button>
+                <button id="btn-pm-midtrans" type="button" class="rounded-xl bg-zinc-950/90 border border-zinc-800 hover:border-indigo-500/50 p-3 flex items-center justify-between gap-2 text-left transition">
+                  <div class="flex items-center gap-2 min-w-0">
+                    <i data-lucide="wallet" class="w-4 h-4 text-indigo-400 shrink-0"></i>
+                    <span class="text-xs font-semibold text-zinc-200 truncate">GoPay &amp; OVO</span>
+                  </div>
+                  <span id="midtrans-status-pill" class="text-[10px] font-mono-code text-indigo-300 shrink-0">GoPay • OVO</span>
+                </button>
+              </div>
+
+              <div id="promo-banner" class="hidden rounded-xl bg-amber-500/15 border border-amber-500/40 px-3.5 py-2.5 text-xs text-amber-200"></div>
+
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-2.5">
+                  <p class="text-xs font-semibold text-zinc-200" data-i18n="promo_packages">Paket Top-Up Credit</p>
+                  <span id="base-rate-pill" class="text-[11px] font-mono-code px-2 py-0.5 rounded-md bg-zinc-950 border border-zinc-800 text-amber-300">Rp 1.500 / credit</span>
+                </div>
+                <div id="promo-cards-grid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3"></div>
+              </div>
+
+              <div class="rounded-xl bg-zinc-950/90 border border-zinc-800 p-4 flex flex-col gap-3">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <p class="text-xs font-semibold text-zinc-200" data-i18n="custom_credits">Atau Masukkan Jumlah Credit Custom</p>
+                  <span id="custom-rate-preview" class="text-[11px] font-mono-code text-zinc-400">Tarif: Rp 1.500 / credit</span>
+                </div>
+                <div class="flex flex-wrap gap-1.5">
+                  <button type="button" data-quick-cr="20" class="quick-cr-btn px-2.5 py-1 rounded-lg text-[11px] font-mono-code bg-zinc-900 hover:bg-zinc-800 text-zinc-300 border border-zinc-800 hover:border-violet-500/50 transition">20 Cr</button>
+                  <button type="button" data-quick-cr="50" class="quick-cr-btn px-2.5 py-1 rounded-lg text-[11px] font-mono-code bg-zinc-900 hover:bg-zinc-800 text-zinc-300 border border-zinc-800 hover:border-violet-500/50 transition">50 Cr</button>
+                  <button type="button" data-quick-cr="100" class="quick-cr-btn px-2.5 py-1 rounded-lg text-[11px] font-mono-code bg-zinc-900 hover:bg-zinc-800 text-zinc-300 border border-zinc-800 hover:border-violet-500/50 transition">100 Cr</button>
+                  <button type="button" data-quick-cr="200" class="quick-cr-btn px-2.5 py-1 rounded-lg text-[11px] font-mono-code bg-zinc-900 hover:bg-zinc-800 text-zinc-300 border border-zinc-800 hover:border-violet-500/50 transition">200 Cr</button>
+                </div>
+                <div class="flex flex-wrap gap-2.5 items-center">
+                  <input id="custom-credits-input" type="number" min="10" value="20" class="w-28 rounded-lg bg-zinc-900 border border-zinc-800 px-3 py-2 text-sm font-mono-code text-white focus:outline-none focus:border-violet-500" />
+                  <div class="flex-1 text-xs text-zinc-400">Total: <strong id="custom-price-preview" class="text-emerald-400 font-mono-code text-sm">Rp 30.000</strong></div>
+                  <button id="btn-pay-custom" type="button" class="px-4 py-2 rounded-lg text-xs font-semibold bg-indigo-600 hover:bg-indigo-500 text-white shadow-lg shadow-indigo-600/20 transition" data-i18n="pay_midtrans">Bayar Sekarang</button>
+                </div>
+              </div>
+            </div>
+
+            <div id="topup-qris-view" class="hidden flex flex-col items-center text-center gap-3 py-2">
+              <span id="qris-status-badge" class="text-xs font-semibold px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/40">Menunggu Pembayaran...</span>
+              <div id="midtrans-checkout-banner" class="w-full max-w-xs rounded-2xl bg-indigo-500/10 border border-indigo-500/35 px-4 py-4 flex flex-col items-center gap-2.5">
+                <div class="w-11 h-11 rounded-full bg-indigo-500/20 border border-indigo-400/40 flex items-center justify-center text-indigo-300">
+                  <i data-lucide="credit-card" class="w-5 h-5"></i>
+                </div>
+                <p class="text-xs font-bold text-indigo-200">Checkout Pembayaran</p>
+                <p class="text-[11px] text-zinc-400">Selesaikan pembayaran melalui GoPay atau OVO pada jendela pembayaran.</p>
+                <button id="btn-open-midtrans-snap" type="button" class="w-full py-2.5 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold shadow-lg shadow-indigo-600/25 transition">Buka Jendela Pembayaran</button>
+              </div>
+              <div id="inline-qr-wrap" class="hidden w-full max-w-xs rounded-2xl bg-orange-500/10 border border-orange-500/35 px-4 py-4 flex flex-col items-center gap-2.5">
+                <p id="inline-qr-title" class="text-xs font-bold text-orange-200">Pembayaran QRIS</p>
+                <div id="inline-qr-img-box" class="hidden bg-white p-2.5 rounded-xl shadow">
+                  <img id="inline-qr-img" src="" alt="QR Pembayaran" class="w-48 h-48 object-contain" />
+                </div>
+              </div>
+              <div>
+                <p id="qris-exact-label" class="text-xs text-zinc-400" data-i18n="qris_exact">Bayar persis sesuai nominal unik:</p>
+                <div class="inline-flex items-center gap-2 mt-0.5">
+                  <p id="qris-pay-amount" class="text-xl font-bold font-mono-code text-emerald-400">Rp 0</p>
+                  <button id="btn-copy-qris-amount" type="button" class="px-2 py-0.5 rounded-md text-[10px] font-semibold bg-zinc-800 hover:bg-zinc-700 text-zinc-300 border border-zinc-700 transition" title="Salin Nominal">Salin</button>
+                </div>
+                <p id="qris-credits-info" class="text-xs text-zinc-300 mt-0.5"></p>
+                <p id="qris-expiry" class="text-[11px] text-zinc-500 mt-1"></p>
+              </div>
+              <div class="flex flex-wrap justify-center gap-2 pt-1">
+                <a id="qris-checkout-link" href="#" target="_blank" rel="noopener" class="px-3.5 py-2 rounded-lg text-xs font-semibold bg-violet-600 hover:bg-violet-500 text-white transition" data-i18n="open_checkout">Buka Halaman Checkout</a>
+                <button id="btn-check-qris-now" type="button" class="px-3.5 py-2 rounded-lg text-xs font-semibold bg-zinc-800 hover:bg-zinc-700 text-zinc-200 border border-zinc-700 transition" data-i18n="check_status">Cek Status Sekarang</button>
+                <button id="btn-back-topup" type="button" class="px-3 py-2 rounded-lg text-xs text-zinc-400 hover:text-zinc-200" data-i18n="back">Kembali</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="studio-card ui-fade lg:col-span-5 rounded-2xl bg-zinc-900/75 border border-zinc-800/90 p-5 flex flex-col gap-3 h-fit">
+            <h3 class="text-sm font-semibold text-white" data-i18n="recent_topups">Riwayat Top-Up Terakhir</h3>
+            <div id="my-topups-list" class="flex flex-col gap-2 text-xs max-h-[540px] overflow-y-auto pr-1"></div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <script>
+    const I18N = {
+      id: {
+        language: 'Bahasa', nav_studio: 'Studio Generate', nav_gallery: 'Galeri Saya', nav_public_gallery: 'Template',
+        nav_ref_lib: 'Pustaka Referensi', nav_member_chat: 'Obrolan Member', nav_contact_admin: 'Hubungi Kami', topup_short: 'Isi',
+        nav_wallet: 'Dompet', account_title: 'Pengaturan', nav_admin: 'Panel Admin',
+        credit_balance: 'Kredit Utama',
+        wallet_sub: 'Kelola saldo kredit, pilih paket isi ulang instan, dan pantau riwayat transaksi Anda.', wallet_main_credit: 'Kredit Utama (Top-Up)', wallet_bonus_credit: 'Kredit Bonus (72 Jam)',
+        nav_missions: 'Misi Gratis',
+        topup_title: 'Isi Ulang Kredit', promo_packages: 'Paket Isi Ulang Kredit', pay_method_label: 'Pembayaran Online', pay_midtrans: 'Bayar Sekarang',
+        custom_credits: 'Atau Masukkan Jumlah Kredit Kustom', recent_topups: 'Riwayat Isi Ulang Terakhir',
+        pay_qris: 'Bayar QRIS', qris_exact: 'Bayar persis sesuai nominal unik:',
+        open_checkout: 'Buka Halaman Checkout', check_status: 'Cek Status Sekarang', back: 'Kembali'
+      },
+      en: {
+        language: 'Language', nav_studio: 'Generate Studio', nav_gallery: 'My Gallery', nav_public_gallery: 'Templates',
+        nav_ref_lib: 'Reference Library', nav_member_chat: 'Member Chat', nav_contact_admin: 'Contact Us', topup_short: 'Top Up',
+        nav_wallet: 'Wallet', account_title: 'Settings', nav_admin: 'Admin Panel',
+        credit_balance: 'Main Credits',
+        wallet_sub: 'Manage your credit balance, instant top-up packages, and transaction history.', wallet_main_credit: 'Main Credits (Top-Up)', wallet_bonus_credit: 'Bonus Credits (72 Hours)',
+        nav_missions: 'Free Missions',
+        topup_title: 'Top Up Credits', promo_packages: 'Top-Up Credit Packages', pay_method_label: 'Online Payment', pay_midtrans: 'Pay Now',
+        custom_credits: 'Or Enter Custom Credit Amount', recent_topups: 'Recent Top-Up History',
+        pay_qris: 'Pay with QRIS', qris_exact: 'Pay the exact unique amount:',
+        open_checkout: 'Open Checkout Page', check_status: 'Check Status Now', back: 'Back'
+      }
+    };
+    let currentLang = 'id';
+    try { currentLang = localStorage.getItem('studioku_lang') === 'en' ? 'en' : 'id'; } catch (e) {}
+    function t(k) { return (I18N[currentLang] && I18N[currentLang][k]) || I18N.id[k] || k; }
+    function applyLanguage(lang) {
+      currentLang = lang === 'en' ? 'en' : 'id';
+      document.documentElement.lang = currentLang;
+      try { localStorage.setItem('studioku_lang', currentLang); } catch (e) {}
+      document.querySelectorAll('[data-i18n]').forEach(n => { if (I18N[currentLang][n.dataset.i18n]) n.textContent = I18N[currentLang][n.dataset.i18n]; });
+      document.querySelectorAll('.lang-btn').forEach(b => {
+        b.className = b.dataset.setLang === currentLang ? 'lang-btn px-2 py-0.5 rounded-md bg-violet-600 text-white transition' : 'lang-btn px-2 py-0.5 rounded-md text-zinc-400 hover:text-white transition';
+      });
+      const payBtn = document.getElementById('btn-pay-custom');
+      if (payBtn) payBtn.textContent = t('pay_midtrans');
+    }
+
+    const state = {
+      credits: <%= Number(user?.credits || 0) %>,
+      bonusCredits: <%= Number(user?.bonus_credits || 0) %>,
+      bonusExpiresAt: <%- JSON.stringify(user?.bonus_expires_at ?? null) %>,
+      isPro: <%= isPro ? 'true' : 'false' %>,
+      isBasic: <%= isBasicUp ? 'true' : 'false' %>,
+      features: { missions_enabled: <%= missionsEnabled ? 'true' : 'false' %> },
+      pricing: { price_per_credit: 1500, effective_price: 1500, promo_active: false, promo_label: '', min_topup_credits: 10 },
+      promos: [],
+      paymentMethod: 'shopeepay_qris',
+      activePaymentId: null,
+      topupPollTimer: null,
+      creatingTopup: false,
+      myTopups: []
+    };
+
+    function escapeHtml(s) {
+      return String(s ?? '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+    }
+
+    function loadMidtransSnapScript(cfg) {
+      return new Promise((resolve) => {
+        if (window.snap && typeof window.snap.pay === 'function') { resolve(true); return; }
+        const url = (cfg && cfg.snap_js_url) || '';
+        const ck  = (cfg && cfg.client_key) || '';
+        if (!url || !ck) { resolve(false); return; }
+        let sc = document.getElementById('midtrans-snap-js');
+        if (sc) {
+          sc.addEventListener('load', () => resolve(Boolean(window.snap && window.snap.pay)), { once: true });
+          sc.addEventListener('error', () => resolve(false), { once: true });
+          return;
+        }
+        sc = document.createElement('script');
+        sc.id = 'midtrans-snap-js';
+        sc.src = url;
+        sc.setAttribute('data-client-key', ck);
+        sc.onload = () => resolve(Boolean(window.snap && window.snap.pay));
+        sc.onerror = () => resolve(false);
+        document.head.appendChild(sc);
+      });
+    }
+
+    async function launchMidtransSnapPopup(orderData) {
+      const mtCfg = orderData.midtrans || (state.pricing && state.pricing.midtrans_config) || {};
+      const token = (orderData.midtrans && orderData.midtrans.snap_token) || orderData.payment_id || '';
+      const redir = (orderData.midtrans && orderData.midtrans.redirect_url) || orderData.checkout_url || '';
+      if (!token) {
+        if (redir && /^https?:\/\//i.test(redir)) window.open(redir, '_blank', 'noopener');
+        return;
+      }
+      const ready = await loadMidtransSnapScript(mtCfg);
+      if (ready && window.snap && typeof window.snap.pay === 'function') {
+        window.snap.pay(token, {
+          uiMode: 'deeplink',
+          onSuccess: () => { showToast('Pembayaran diterima! Memverifikasi...', 'info'); pollTopupStatus(true); },
+          onPending: () => { showToast('Menunggu penyelesaian pembayaran...', 'info'); pollTopupStatus(true); },
+          onError: () => { showToast('Pembayaran gagal atau dibatalkan.', 'error'); },
+          onClose: () => { pollTopupStatus(false); }
+        });
+      } else if (redir && /^https?:\/\//i.test(redir)) {
+        window.open(redir, '_blank', 'noopener');
+      } else {
+        showToast('Jendela pembayaran belum siap. Gunakan tombol Buka Halaman Pembayaran.', 'warning');
+      }
+    }
+
+
+    function fmtRp(n) { return 'Rp ' + Number(n || 0).toLocaleString('id-ID'); }
+    function toFormData(obj) {
+      const fd = new FormData();
+      Object.entries(obj).forEach(([k, v]) => fd.append(k, String(v ?? '')));
+      return fd;
+    }
+    function showToast(msg, type = 'info') {
+      const colors = { info: 'bg-zinc-900 border-zinc-700 text-zinc-100', success: 'bg-emerald-950/90 border-emerald-700 text-emerald-200', warning: 'bg-amber-950/90 border-amber-700 text-amber-200', error: 'bg-rose-950/90 border-rose-700 text-rose-200' };
+      const div = document.createElement('div');
+      div.className = `pointer-events-auto rounded-xl border px-3.5 py-2.5 text-xs shadow-xl ${colors[type] || colors.info}`;
+      div.textContent = msg;
+      document.getElementById('toast-container').appendChild(div);
+      setTimeout(() => div.remove(), 4000);
+    }
+    async function safeFetchJson(url, options = {}) {
+      const res = await fetch(url, options);
+      const raw = await res.text();
+      let data = null;
+      try { data = JSON.parse(raw); } catch (e) { throw new Error(`Respons server tidak valid (HTTP ${res.status})`); }
+      if (data && data.auth_required) { window.location.href = 'auth.php'; throw new Error('Sesi habis.'); }
+      if (!res.ok || (data && data.ok === false)) throw new Error((data && data.error) || `HTTP ${res.status}`);
+      return data;
+    }
+
+    function fmtBonusRemaining(expTs) {
+      const ts = Number(expTs || 0);
+      if (!ts) return '72j';
+      const rem = Math.max(0, ts - Math.floor(Date.now() / 1000));
+      if (rem <= 0) return '0m';
+      const h = Math.floor(rem / 3600);
+      const m = Math.floor((rem % 3600) / 60);
+      return h > 0 ? `${h}j ${m}m` : `${m}m`;
+    }
+
+    function updateCreditsUI(userObj) {
+      if (userObj && typeof userObj === 'object') {
+        state.credits = Number(userObj.credits || 0);
+        state.bonusCredits = Number(userObj.bonus_credits || 0);
+        state.bonusExpiresAt = userObj.bonus_expires_at || null;
+        state.bonusExpiresTs = Number(userObj.bonus_expires_ts || 0);
+      } else {
+        state.credits = Number(userObj || 0);
+      }
+      const total = state.credits + state.bonusCredits;
+      const badge = document.getElementById('user-credits-badge');
+      if (badge) badge.textContent = `${state.credits} Credit`;
+      const bonusBadge = document.getElementById('user-bonus-badge');
+      if (bonusBadge) {
+        if (state.bonusCredits > 0) {
+          bonusBadge.textContent = `+${state.bonusCredits} Bonus (${fmtBonusRemaining(state.bonusExpiresTs)})`;
+          bonusBadge.classList.remove('hidden');
+        } else {
+          bonusBadge.classList.add('hidden');
+        }
+      }
+      const mainBal = document.getElementById('wallet-credits-balance');
+      if (mainBal) mainBal.textContent = `${state.credits} Credit`;
+      const bonusBal = document.getElementById('wallet-bonus-balance');
+      if (bonusBal) bonusBal.textContent = `${state.bonusCredits} Credit`;
+      const bonusExp = document.getElementById('wallet-bonus-expiry');
+      if (bonusExp) {
+        bonusExp.textContent = (state.bonusCredits > 0 && state.bonusExpiresAt)
+          ? `Berlaku s/d ${state.bonusExpiresAt}`
+          : 'Dari daftar / misi gratis';
+      }
+      const mob = document.getElementById('mobile-credits-badge');
+      if (mob) mob.textContent = `${total} Cr`;
+    }
+
+    function updateTierBadges() {
+      const lbl = state.isPro ? 'PRO' : (state.isBasic ? 'BASIC' : 'FREE');
+      const sb = document.getElementById('sidebar-plan-badge');
+      const wb = document.getElementById('wallet-tier-badge');
+      if (sb) {
+        sb.textContent = lbl;
+        sb.className = state.isPro ? 'sb-label text-[9px] font-bold uppercase px-1.5 py-0.5 rounded bg-amber-500/25 text-amber-300 border border-amber-500/50'
+          : (state.isBasic ? 'sb-label text-[9px] font-bold uppercase px-1.5 py-0.5 rounded bg-sky-500/25 text-sky-300 border border-sky-500/50' : 'sb-label text-[9px] font-bold uppercase px-1.5 py-0.5 rounded bg-zinc-800 text-zinc-400 border border-zinc-700');
+      }
+      if (wb) {
+        wb.textContent = lbl;
+        wb.className = state.isPro ? 'text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-amber-500/25 text-amber-300 border border-amber-500/50'
+          : (state.isBasic ? 'text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-sky-500/25 text-sky-300 border border-sky-500/50' : 'text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-zinc-800 text-zinc-400 border border-zinc-700');
+      }
+    }
+
+    async function loadMeAndPricing() {
+      try {
+        const data = await safeFetchJson('api.php?action=me');
+        if (data.user) {
+          updateCreditsUI(data.user);
+          state.isPro = !!data.user.is_pro;
+          state.isBasic = !!data.user.is_basic;
+        }
+        if (data.pricing) state.pricing = data.pricing;
+        if (data.features) state.features = data.features;
+        state.promos = data.promos || [];
+        updateTierBadges();
+        renderPromoCards();
+        updateCustomPricePreview();
+        const effRate = Number(state.pricing.effective_price || 1500);
+        const normRate = Number(state.pricing.price_per_credit || 1500);
+        const isEn = currentLang === 'en';
+        const mtOn = Boolean(state.pricing && state.pricing.midtrans_enabled);
+        const spOn = Boolean(state.pricing && state.pricing.shopeepay_enabled);
+        const mtPill = document.getElementById('midtrans-status-pill');
+        if (mtPill) {
+          mtPill.textContent = mtOn ? 'GoPay • OVO' : (isEn ? 'Disabled' : 'Nonaktif');
+        }
+        const spPill = document.getElementById('shopeepay-status-pill');
+        if (spPill) {
+          spPill.textContent = spOn ? '' : (isEn ? 'Disabled' : 'Nonaktif');
+          spPill.classList.toggle('hidden', spOn);
+        }
+        const anyOn = mtOn || spOn;
+        const bMt = document.getElementById('btn-pm-midtrans');
+        const bSp = document.getElementById('btn-pm-shopeepay');
+        if (bMt) bMt.classList.toggle('hidden', anyOn && !mtOn);
+        if (bSp) bSp.classList.toggle('hidden', anyOn && !spOn);
+        const enabledList = [];
+        if (spOn) enabledList.push('shopeepay_qris');
+        if (mtOn) enabledList.push('midtrans');
+        if (enabledList.length && !enabledList.includes(state.paymentMethod)) {
+          state.paymentMethod = enabledList[0];
+        }
+        applyWalletPayMethodUI();
+        document.getElementById('topup-price-subtitle').textContent = isEn
+          ? `Base rate ${fmtRp(effRate)} / credit • QRIS, GoPay, OVO`
+          : `Tarif dasar ${fmtRp(effRate)} / credit • QRIS, GoPay, OVO`;
+        const ratePill = document.getElementById('base-rate-pill');
+        if (ratePill) ratePill.textContent = `${fmtRp(effRate)} / credit`;
+        const custRate = document.getElementById('custom-rate-preview');
+        if (custRate) {
+          custRate.innerHTML = (state.pricing.promo_active && effRate < normRate)
+            ? `${isEn ? 'Rate' : 'Tarif'}: <span class="line-through text-zinc-500">${fmtRp(normRate)}</span> <strong class="text-amber-300">${fmtRp(effRate)} / credit</strong>`
+            : `${isEn ? 'Rate' : 'Tarif'}: <strong class="text-amber-300">${fmtRp(effRate)} / credit</strong>`;
+        }
+        const banner = document.getElementById('promo-banner');
+        if (state.pricing.promo_active) {
+          banner.classList.remove('hidden');
+          banner.textContent = `🔥 ${state.pricing.promo_label || 'Promo Aktif'}: ${isEn ? 'Special rate' : 'Harga spesial'} ${fmtRp(effRate)} / credit (${isEn ? 'normal' : 'normal'} ${fmtRp(normRate)}).`;
+        } else {
+          banner.classList.add('hidden');
+        }
+        document.getElementById('custom-credits-input').min = String(state.pricing.min_topup_credits || 10);
+      } catch (e) {}
+    }
+
+    function updateCustomPricePreview() {
+      const cr = Math.max(0, parseInt(document.getElementById('custom-credits-input').value, 10) || 0);
+      const idr = cr * Number(state.pricing.effective_price || 1500);
+      document.getElementById('custom-price-preview').textContent = fmtRp(idr);
+    }
+
+    function renderPromoCards() {
+      const grid = document.getElementById('promo-cards-grid');
+      const isEn = currentLang === 'en';
+      if (!state.promos.length) {
+        grid.innerHTML = `<p class="col-span-full text-xs text-zinc-500">${isEn ? 'No top-up packages available yet.' : 'Belum ada paket top-up tersedia.'}</p>`;
+        return;
+      }
+      grid.innerHTML = state.promos.map(p => {
+        const disc = Math.max(0, Number(p.discount_percent || 0));
+        const quota = Math.max(0, Number(p.discount_quota || 0));
+        const used = Math.max(0, Number(p.discount_used || 0));
+        const rem = quota > 0 ? Math.max(0, quota - used) : null;
+        const exhausted = Boolean(p.discount_exhausted);
+        const remPct = quota > 0 ? Math.max(0, Math.min(100, Math.round((rem / quota) * 100))) : 0;
+        const origP = Number(p.original_price_idr || p.price_idr || 0);
+        const finalP = Number(p.final_price_idr || origP);
+        const savings = Math.max(0, Number(p.savings_idr || (origP - finalP)));
+        const totalCr = Math.max(1, Number(p.total_credits || (Number(p.credits || 0) + Number(p.bonus_credits || 0))));
+        const ppc = Number(p.price_per_credit || Math.round(finalP / totalCr));
+        const ppcOrig = Number(p.original_price_per_credit || Math.round(origP / totalCr));
+        return `
+        <button type="button" data-promo-id="${p.id}" class="promo-pick-btn group relative text-left rounded-xl bg-zinc-950/90 hover:bg-zinc-900 border ${disc > 0 ? 'border-rose-500/45 hover:border-rose-400 shadow-md shadow-rose-950/20' : 'border-zinc-800 hover:border-violet-500/70'} p-3.5 transition-all duration-200 flex flex-col justify-between gap-3">
+          <div>
+            <div class="flex flex-wrap items-center gap-1.5 mb-1.5">
+              ${p.badge ? `<span class="inline-block text-[10px] font-semibold px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30">${escapeHtml(p.badge)}</span>` : ''}
+              ${disc > 0 ? `<span class="inline-block text-[10px] font-bold px-1.5 py-0.5 rounded bg-rose-500/20 text-rose-300 border border-rose-500/40">${isEn ? 'OFF' : 'DISKON'} ${disc}%</span>` : ''}
+              ${exhausted ? `<span class="inline-block text-[10px] font-semibold px-1.5 py-0.5 rounded bg-zinc-800 text-zinc-400 border border-zinc-700">${isEn ? 'Promo Sold Out' : 'Kuota Diskon Habis'}</span>` : ''}
+            </div>
+            ${disc > 0 && p.promo_label ? `<p class="text-[10px] font-medium text-rose-300/90 mb-0.5">${escapeHtml(p.promo_label)}</p>` : ''}
+            <p class="text-xs font-bold text-white group-hover:text-violet-200 transition">${escapeHtml(p.name)}</p>
+            <p class="text-[11px] text-zinc-400 mt-0.5">
+              <strong class="text-zinc-200">${p.credits}</strong> Credit ${Number(p.bonus_credits) > 0 ? `<span class="text-emerald-400 font-semibold">+${p.bonus_credits} Bonus</span>` : ''}
+            </p>
+            ${disc > 0 && quota > 0 ? `
+              <div class="mt-2">
+                <div class="flex items-center justify-between text-[10px] font-mono-code mb-1">
+                  <span class="text-rose-300 font-medium">${isEn ? 'Limited Promo' : 'Kuota Terbatas'}</span>
+                  <span class="text-amber-300 font-semibold">${isEn ? `${rem}/${quota} left` : `Sisa ${rem}/${quota}`}</span>
+                </div>
+                <div class="h-1.5 w-full rounded-full bg-zinc-900 overflow-hidden border border-zinc-800">
+                  <div class="h-full rounded-full bg-gradient-to-r from-rose-500 to-amber-400 transition-all" style="width:${remPct}%"></div>
+                </div>
+              </div>` : ''}
+          </div>
+          <div class="pt-2 border-t border-zinc-800/80 flex flex-col gap-1">
+            <div class="flex items-baseline gap-1.5 flex-wrap">
+              <span class="text-base font-bold font-mono-code text-emerald-400">${fmtRp(finalP)}</span>
+              ${disc > 0 ? `<span class="text-[11px] font-mono-code line-through text-zinc-500">${fmtRp(origP)}</span>` : ''}
+            </div>
+            ${disc > 0 && savings > 0 ? `<p class="text-[10px] font-medium text-rose-300">${isEn ? 'Save' : 'Hemat'} ${fmtRp(savings)}</p>` : ''}
+            <div class="mt-0.5 inline-flex items-center justify-between gap-1 rounded-lg bg-zinc-900/90 border border-zinc-800/90 px-2 py-1 text-[10px] font-mono-code">
+              <span class="text-zinc-400">${isEn ? 'Rate' : 'Tarif'}:</span>
+              <span class="text-amber-300 font-semibold">${fmtRp(ppc)}/cr${disc > 0 && ppc < ppcOrig ? ` <span class="line-through text-zinc-500 font-normal">${fmtRp(ppcOrig)}</span>` : ''}</span>
+            </div>
+          </div>
+        </button>`;
+      }).join('');
+      grid.querySelectorAll('.promo-pick-btn').forEach(btn => {
+        btn.addEventListener('click', () => startTopup({ promo_id: btn.dataset.promoId }));
+      });
+    }
+
+    function applyWalletPayMethodUI() {
+      const pm = state.paymentMethod || 'shopeepay_qris';
+      const bMt = document.getElementById('btn-pm-midtrans');
+      const bSp = document.getElementById('btn-pm-shopeepay');
+      if (bMt) bMt.className = (pm === 'midtrans'
+        ? 'rounded-xl bg-indigo-500/15 border border-indigo-500 p-3 flex items-center justify-between gap-2 text-left transition'
+        : 'rounded-xl bg-zinc-950/90 border border-zinc-800 hover:border-indigo-500/50 p-3 flex items-center justify-between gap-2 text-left transition')
+        + (bMt.classList.contains('hidden') ? ' hidden' : '');
+      if (bSp) bSp.className = (pm === 'shopeepay_qris'
+        ? 'rounded-xl bg-orange-500/15 border border-orange-500 p-3 flex items-center justify-between gap-2 text-left transition'
+        : 'rounded-xl bg-zinc-950/90 border border-zinc-800 hover:border-orange-500/50 p-3 flex items-center justify-between gap-2 text-left transition')
+        + (bSp.classList.contains('hidden') ? ' hidden' : '');
+    }
+
+    function setWalletPayMethod(m) {
+      if (m === 'shopeepay_qris' && state.pricing && !state.pricing.shopeepay_enabled) {
+        showToast('Metode pembayaran QRIS belum diaktifkan oleh admin.', 'warning');
+        return;
+      }
+      if (m === 'midtrans' && state.pricing && !state.pricing.midtrans_enabled) {
+        showToast('Pembayaran GoPay & OVO belum diaktifkan oleh admin.', 'warning');
+        return;
+      }
+      state.paymentMethod = (m === 'shopeepay_qris') ? 'shopeepay_qris' : 'midtrans';
+      applyWalletPayMethodUI();
+    }
+
+    function openQrisView(data) {
+      state.activePaymentId = data.payment_id;
+      state.activePayAmount = Number(data.pay_amount || 0);
+      state.activeOrderData = data;
+      const pmLower = String(data.payment_method || state.paymentMethod || '').toLowerCase();
+      const isSP = pmLower === 'shopeepay_qris' || pmLower === 'shopeepay';
+      const isInlineQr = isSP;
+      const mtBanner = document.getElementById('midtrans-checkout-banner');
+      const qrWrap   = document.getElementById('inline-qr-wrap');
+      const qrBox    = document.getElementById('inline-qr-img-box');
+      const qrImg    = document.getElementById('inline-qr-img');
+      const qrTitle  = document.getElementById('inline-qr-title');
+      const copyBtn  = document.getElementById('btn-copy-qris-amount');
+      const exactLbl = document.getElementById('qris-exact-label');
+
+      if (mtBanner) mtBanner.classList.toggle('hidden', isInlineQr);
+      if (qrWrap) qrWrap.classList.toggle('hidden', !isInlineQr);
+      if (copyBtn) copyBtn.classList.toggle('hidden', !isInlineQr);
+
+      if (isInlineQr) {
+        const qrMeta = data.shopeepay || {};
+        if (qrTitle) qrTitle.textContent = 'Pembayaran QRIS';
+        const qUrl = data.qr_url || qrMeta.qris_url || '';
+        if (qrImg && qrBox) {
+          if (qUrl && /^(https?:\/\/|data:image\/(png|jpeg|jpg|webp|svg\+xml);base64,)/i.test(qUrl)) {
+            qrImg.src = qUrl;
+            qrBox.classList.remove('hidden');
+          } else {
+            qrImg.removeAttribute('src');
+            qrBox.classList.add('hidden');
+          }
+        }
+        if (exactLbl) exactLbl.textContent = currentLang === 'en'
+          ? 'Pay the exact unique amount (auto-verified):'
+          : 'Bayar persis hingga 2 digit terakhir (verifikasi otomatis):';
+        const expText = data.expiry_time || qrMeta.expires_at || '';
+        document.getElementById('qris-expiry').textContent = expText
+          ? `Berlaku hingga: ${expText} • Dicek otomatis tiap 10 detik`
+          : 'Scan QRIS via aplikasi e-wallet / m-banking mana saja • Berlaku 15 menit';
+      } else {
+        if (exactLbl) exactLbl.textContent = currentLang === 'en' ? 'Total Payment:' : 'Total Pembayaran:';
+        document.getElementById('qris-expiry').textContent = currentLang === 'en'
+          ? 'Complete payment with GoPay or OVO via the payment popup.'
+          : 'Selesaikan pembayaran melalui GoPay atau OVO pada jendela pembayaran.';
+      }
+
+      document.getElementById('qris-pay-amount').textContent = fmtRp(data.pay_amount);
+      const crAmt = Number(data.credits_total ?? data.credits ?? 0);
+      const ppcInfo = data.price_per_credit ? ` • ${fmtRp(data.price_per_credit)}/credit` : '';
+      document.getElementById('qris-credits-info').textContent = `Anda akan menerima ${crAmt} Credit${ppcInfo}`;
+      const link = document.getElementById('qris-checkout-link');
+      if (data.checkout_url && /^https?:\/\//i.test(data.checkout_url)) {
+        link.href = data.checkout_url;
+        link.textContent = currentLang === 'en' ? 'Open Payment Page' : 'Buka Halaman Pembayaran';
+        link.className = 'px-3.5 py-2 rounded-lg text-xs font-semibold bg-violet-600 hover:bg-violet-500 text-white transition';
+        link.classList.remove('hidden');
+      } else { link.classList.add('hidden'); }
+      document.getElementById('qris-status-badge').textContent = currentLang === 'en' ? 'Awaiting Payment...' : 'Menunggu Pembayaran...';
+      document.getElementById('qris-status-badge').className = 'text-xs font-semibold px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/40';
+      document.getElementById('topup-select-view').classList.add('hidden');
+      document.getElementById('topup-qris-view').classList.remove('hidden');
+      if (window.lucide) lucide.createIcons();
+      if (!isInlineQr) launchMidtransSnapPopup(data);
+      if (isInlineQr) {
+        if (state.topupPollTimer) clearTimeout(state.topupPollTimer);
+        state.topupPollTimer = setTimeout(() => pollTopupStatus(false), 6000);
+      } else {
+        pollTopupStatus();
+      }
+    }
+
+    async function loadMyTopups() {
+      try {
+        const data = await safeFetchJson('api.php?action=my_topups');
+        state.myTopups = data.items || [];
+        const box = document.getElementById('my-topups-list');
+        if (!state.myTopups.length) {
+          box.innerHTML = `<p class="text-zinc-500">${currentLang === 'en' ? 'No top-up transactions yet.' : 'Belum ada transaksi top-up.'}</p>`;
+          return;
+        }
+        box.innerHTML = state.myTopups.map((it, idx) => {
+          const stColor = it.status === 'paid'
+            ? 'text-emerald-300 bg-emerald-500/15 border-emerald-500/30'
+            : (it.status === 'pending' ? 'text-amber-300 bg-amber-500/15 border-amber-500/30' : 'text-zinc-400 bg-zinc-800 border-zinc-700');
+          const pkgName = it.package_name || (it.order_type === 'pro_upgrade' ? 'Upgrade Member PRO' : `Top-Up ${it.credits || 0} Credit`);
+          const crTot = Number(it.credits_total ?? it.credits ?? 0);
+          const resumeBtn = (it.status === 'pending' && it.payment_id)
+            ? (it.order_type === 'pro_upgrade'
+                ? `<a href="account.php?tab=pro${it.ref_code ? '&topup_ref=' + encodeURIComponent(it.ref_code) : ''}" class="mt-1 inline-block px-2 py-0.5 rounded text-[10px] font-semibold bg-amber-500/20 hover:bg-amber-500/35 text-amber-300 border border-amber-500/35 transition">${currentLang === 'en' ? 'Check PRO' : 'Cek Status PRO'}</a>`
+                : `<button type="button" data-resume-idx="${idx}" class="resume-topup-btn mt-1 px-2 py-0.5 rounded text-[10px] font-semibold bg-emerald-600/25 hover:bg-emerald-600/40 text-emerald-300 border border-emerald-500/35 transition">${currentLang === 'en' ? 'Pay / Check' : 'Lanjutkan Bayar'}</button>`)
+            : '';
+          return `<div class="flex items-center justify-between gap-2 rounded-xl bg-zinc-950/90 border border-zinc-800 px-3 py-2.5">
+            <div class="min-w-0">
+              <p class="text-zinc-200 font-medium truncate">${escapeHtml(pkgName)} <span class="text-zinc-500 font-mono-code">(${crTot} Cr)</span></p>
+              <p class="text-[10px] font-mono-code text-zinc-500 mt-0.5 flex items-center gap-1.5"><span>${escapeHtml(it.created_at || '')}</span></p>
+            </div>
+            <div class="text-right shrink-0 flex flex-col items-end">
+              <p class="font-mono-code text-zinc-100 font-semibold">${fmtRp(it.pay_amount)}</p>
+              <span class="inline-block mt-0.5 text-[9px] uppercase font-bold px-1.5 py-0.5 rounded border ${stColor}">${escapeHtml(it.status)}</span>
+              ${resumeBtn}
+            </div>
+          </div>`;
+        }).join('');
+        box.querySelectorAll('.resume-topup-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const it = state.myTopups[Number(btn.dataset.resumeIdx)];
+            if (it && it.payment_id) openQrisView(it);
+          });
+        });
+      } catch (e) {}
+    }
+
+    async function startTopup(payload) {
+      if (state.creatingTopup) return;
+      state.creatingTopup = true;
+      const customBtn = document.getElementById('btn-pay-custom');
+      if (customBtn) customBtn.disabled = true;
+      try {
+        showToast('Menyiapkan pembayaran...', 'info');
+        const data = await safeFetchJson('api.php?action=create_topup', { method: 'POST', body: toFormData(Object.assign({}, payload, { payment_method: state.paymentMethod || 'shopeepay_qris' })) });
+        openQrisView(data);
+        loadMyTopups();
+      } catch (e) {
+        showToast(e.message, 'error');
+        loadMeAndPricing();
+      } finally {
+        state.creatingTopup = false;
+        if (customBtn) customBtn.disabled = false;
+      }
+    }
+
+    async function pollTopupStatus(manual = false) {
+      if (!state.activePaymentId) return;
+      if (state.topupPollTimer) clearTimeout(state.topupPollTimer);
+      try {
+        const res = await safeFetchJson(`api.php?action=check_topup&payment_id=${encodeURIComponent(state.activePaymentId)}`);
+        const badge = document.getElementById('qris-status-badge');
+        if (res.status === 'paid') {
+          badge.textContent = 'Pembayaran Berhasil!';
+          badge.className = 'text-xs font-semibold px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40';
+          showToast(`Top-up berhasil! +${res.credits_added || res.credits || 0} Credit ditambahkan.`, 'success');
+          state.activePaymentId = null;
+          await loadMeAndPricing();
+          loadMyTopups();
+          return;
+        }
+        if (res.status === 'expired' || res.status === 'cancelled' || res.status === 'failed') {
+          badge.textContent = res.status === 'cancelled' ? 'Pembayaran Dibatalkan' : 'Pembayaran Kedaluwarsa / Gagal';
+          badge.className = 'text-xs font-semibold px-3 py-1 rounded-full bg-rose-500/20 text-rose-300 border border-rose-500/40';
+          state.activePaymentId = null;
+          loadMyTopups();
+          return;
+        }
+        if (manual) showToast(res.gateway_error ? ('Cek gateway: ' + res.gateway_error) : 'Pembayaran masih menunggu konfirmasi...', res.gateway_error ? 'warning' : 'info');
+        const pollMs = (state.activeOrderData && state.activeOrderData.payment_method === 'shopeepay_qris') ? 10000 : 4500;
+        state.topupPollTimer = setTimeout(() => pollTopupStatus(false), pollMs);
+      } catch (e) {
+        state.topupPollTimer = setTimeout(() => pollTopupStatus(false), 6000);
+      }
+    }
+
+    // Sidebar controls
+    const sidebar = document.getElementById('app-sidebar');
+    const backdrop = document.getElementById('sidebar-backdrop');
+    document.getElementById('btn-open-sidebar')?.addEventListener('click', () => { sidebar.classList.remove('-translate-x-full'); backdrop.classList.remove('hidden'); });
+    document.getElementById('btn-close-sidebar')?.addEventListener('click', () => { sidebar.classList.add('-translate-x-full'); backdrop.classList.add('hidden'); });
+    backdrop?.addEventListener('click', () => { sidebar.classList.add('-translate-x-full'); backdrop.classList.add('hidden'); });
+    function applyMini(isMini) {
+      sidebar.classList.toggle('sidebar-mini', isMini);
+      const btn = document.getElementById('btn-toggle-mini');
+      if (btn) {
+        btn.title = isMini ? 'Perluas Sidebar' : 'Mode Minimalis Sidebar';
+        btn.innerHTML = `<i data-lucide="${isMini ? 'panel-left-open' : 'panel-left-close'}" class="w-4 h-4"></i>`;
+        if (window.lucide) lucide.createIcons();
+      }
+      try { localStorage.setItem('studioku_sidebar_mini', isMini ? '1' : '0'); } catch (e) {}
+    }
+
+    document.getElementById('btn-toggle-mini')?.addEventListener('click', () => applyMini(!sidebar.classList.contains('sidebar-mini')));
+    try { if (localStorage.getItem('studioku_sidebar_mini') === '1') applyMini(true); } catch (e) {}
+
+    // Events
+    document.querySelectorAll('.quick-cr-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const inp = document.getElementById('custom-credits-input');
+        inp.value = btn.dataset.quickCr || '20';
+        updateCustomPricePreview();
+      });
+    });
+    document.querySelectorAll('.lang-btn').forEach(b => b.addEventListener('click', () => {
+      applyLanguage(b.dataset.setLang);
+      renderPromoCards();
+      loadMeAndPricing();
+      loadMyTopups();
+    }));
+
+    document.getElementById('btn-pm-midtrans')?.addEventListener('click', () => setWalletPayMethod('midtrans'));
+    document.getElementById('btn-pm-shopeepay')?.addEventListener('click', () => setWalletPayMethod('shopeepay_qris'));
+    document.getElementById('btn-open-midtrans-snap')?.addEventListener('click', () => { if (state.activeOrderData) launchMidtransSnapPopup(state.activeOrderData); });
+    const urlTopupRef = new URLSearchParams(window.location.search).get('topup_ref');
+    if (urlTopupRef) {
+      (async () => {
+        try {
+          const chk = await safeFetchJson(`api.php?action=check_topup&ref_code=${encodeURIComponent(urlTopupRef)}`);
+          if (chk.status === 'paid') {
+            showToast(`Pembayaran terkonfirmasi! +${chk.credits_added || chk.credits || 0} Credit ditambahkan.`, 'success');
+            await loadMeAndPricing();
+          } else if (chk.status === 'cancelled') {
+            showToast('Pembayaran dibatalkan.', 'info');
+          } else if (chk.status === 'pending') {
+            showToast('Pembayaran sedang diverifikasi. Klik Lanjutkan Bayar pada riwayat jika belum selesai.', 'info');
+          }
+          loadMyTopups();
+        } catch (e) {}
+      })();
+    }
+    document.getElementById('custom-credits-input')?.addEventListener('input', updateCustomPricePreview);
+    document.getElementById('btn-pay-custom')?.addEventListener('click', () => startTopup({ credits: parseInt(document.getElementById('custom-credits-input').value, 10) || 0 }));
+    document.getElementById('btn-copy-qris-amount')?.addEventListener('click', async () => {
+      if (!state.activePayAmount) return;
+      try { await navigator.clipboard.writeText(String(state.activePayAmount)); } catch (e) {}
+      showToast(`Nominal ${state.activePayAmount} disalin!`, 'success');
+    });
+    document.getElementById('btn-check-qris-now')?.addEventListener('click', () => pollTopupStatus(true));
+    document.getElementById('btn-back-topup')?.addEventListener('click', () => {
+      state.activePaymentId = null;
+      if (state.topupPollTimer) clearTimeout(state.topupPollTimer);
+      document.getElementById('topup-qris-view').classList.add('hidden');
+      document.getElementById('topup-select-view').classList.remove('hidden');
+    });
+
+    // Background active render monitor (auto-stop & notify on completion)
+    (async function monitorActiveJob() {
+      try {
+        const res = await safeFetchJson('api.php?action=active_job');
+        if (!res.job || !res.job.prompt_id) return;
+        const pid = res.job.prompt_id;
+        const pill = document.getElementById('floating-render-pill');
+        pill.classList.remove('hidden');
+        const pollBg = async () => {
+          try {
+            const h = await safeFetchJson(`api.php?action=history&prompt_id=${encodeURIComponent(pid)}`);
+            if (h.status === 'completed' || h.status === 'failed' || h.status === 'cancelled') {
+              pill.classList.add('hidden');
+              if (h.status === 'completed') showToast('Render video Anda selesai & tersimpan di Galeri!', 'success');
+              return;
+            }
+          } catch (e) {}
+          setTimeout(pollBg, 4000);
+        };
+        setTimeout(pollBg, 3000);
+      } catch (e) {}
+    })();
+
+    // Init
+    applyLanguage(currentLang);
+    loadMeAndPricing();
+    loadMyTopups();
+    if (window.lucide) lucide.createIcons();
+  </script>
+</body>
+</html>

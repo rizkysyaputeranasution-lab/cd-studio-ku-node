@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Galeri Saya — <%= appName %></title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png" />
+  <link rel="shortcut icon" href="favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
+  <meta name="theme-color" content="#09090b" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    html { scroll-behavior: smooth; }
+    * { -webkit-tap-highlight-color: transparent; }
+    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; background-color: #09090b; color: #f4f4f5; background-image: radial-gradient(circle at 55% -12%, rgba(139, 92, 246, 0.13), transparent 48%), radial-gradient(circle at 15% 110%, rgba(217, 70, 239, 0.06), transparent 40%); }
+    .font-mono-code { font-family: 'JetBrains Mono', monospace; }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #18181b; }
+    ::-webkit-scrollbar-thumb { background: #3f3f46; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #52525b; }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    .ui-fade { animation: fadeUp 200ms ease-out both; }
+    @keyframes modalPop { from { opacity: 0; transform: scale(0.97) translateY(6px); } to { opacity: 1; transform: scale(1) translateY(0); } }
+    .modal-pop { animation: modalPop 180ms ease-out both; }
+    .studio-card { transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease; }
+    .studio-card:hover { border-color: rgba(139, 92, 246, 0.38); box-shadow: 0 8px 28px -12px rgba(139, 92, 246, 0.18); }
+    button:active:not(:disabled) { transform: scale(0.985); }
+    button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px solid rgba(139, 92, 246, 0.55); outline-offset: 1px; }
+    .full-gal-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 1rem; align-content: start; }
+    @media (max-width: 639px) { .full-gal-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; } }
+    @media (min-width: 1024px) {
+      #app-sidebar { transition: width 0.2s cubic-bezier(0.4, 0, 0.2, 1); }
+      #app-sidebar.sidebar-mini { width: 72px !important; }
+      #app-sidebar.sidebar-mini .sb-label { display: none !important; }
+      #app-sidebar.sidebar-mini .sb-pad { padding-left: 0.5rem !important; padding-right: 0.5rem !important; }
+      #app-sidebar.sidebar-mini .sb-brand-row { flex-direction: column; gap: 0.5rem; justify-content: center; }
+      #app-sidebar.sidebar-mini .sb-nav-item { justify-content: center; padding-left: 0 !important; padding-right: 0 !important; }
+      #app-sidebar.sidebar-mini .sb-footer-col { align-items: center; }
+      #app-sidebar.sidebar-mini .sb-card-flat { padding: 0.25rem !important; background: transparent !important; border-color: transparent !important; justify-content: center; }
+      #app-sidebar.sidebar-mini .sb-quick-btn { width: 40px; height: 34px; padding: 0 !important; display: inline-flex; align-items: center; justify-content: center; }
+      #app-sidebar.sidebar-mini .sb-status-pill { justify-content: center; padding: 0.5rem 0 !important; }
+      #app-sidebar.sidebar-mini .sb-lang-wrap { justify-content: center; padding: 0 !important; }
+      #app-sidebar.sidebar-mini .sb-lang-pill { flex-direction: column; width: 40px; }
+      #app-sidebar.sidebar-mini .sb-user-row { justify-content: center; }
+      #app-sidebar.sidebar-mini .sb-logout-btn { width: 40px; height: 36px; display: inline-flex; align-items: center; justify-content: center; }
+    }
+      input, select, textarea { transition: border-color 150ms ease, box-shadow 150ms ease, background-color 150ms ease; }
+    input:focus, select:focus, textarea:focus { box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.16); }
+  
+    /* Desktop & Mobile Responsive Polish */
+    html, body { min-height: 100dvh; -webkit-text-size-adjust: 100%; }
+    .safe-pb { padding-bottom: max(1rem, env(safe-area-inset-bottom)); }
+    @media (max-width: 767px) {
+      input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]),
+      select, textarea { font-size: 16px !important; }
+      button, a.pm-btn, .sb-nav-item { min-height: 40px; }
+      .overflow-x-auto, .overflow-y-auto { -webkit-overflow-scrolling: touch; }
+    }
+  </style>
+</head>
+<body class="min-h-[100dvh] bg-zinc-950 text-zinc-100 antialiased selection:bg-violet-500/30 selection:text-violet-200 overflow-x-hidden">
+  <div id="toast-container" class="fixed bottom-4 right-4 z-[70] flex flex-col gap-2 max-w-sm w-full pointer-events-none"></div>
+  <div id="sidebar-backdrop" class="hidden fixed inset-0 z-40 bg-black/70 backdrop-blur-sm lg:hidden"></div>
+
+  <div class="flex min-h-[100dvh]">
+    <!-- Left Sidebar -->
+    <aside id="app-sidebar" class="fixed inset-y-0 left-0 z-50 w-60 bg-zinc-950/95 border-r border-zinc-800/80 backdrop-blur-xl flex flex-col justify-between transform -translate-x-full lg:translate-x-0 lg:sticky lg:top-0 lg:h-screen transition-transform duration-200 shrink-0">
+      <div class="sb-pad p-4 flex flex-col gap-5 overflow-y-auto overscroll-contain">
+        <div class="sb-brand-row flex items-center justify-between gap-2">
+          <a href="index.php" class="flex items-center gap-2.5 min-w-0">
+            <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-violet-600 to-fuchsia-600 flex items-center justify-center shadow-lg shadow-violet-600/20 shrink-0">
+              <i data-lucide="sparkles" class="w-4 h-4 text-white"></i>
+            </div>
+            <div class="sb-label min-w-0">
+              <h1 class="text-sm font-bold tracking-tight text-white truncate"><%= appName %></h1>
+              <p class="text-[10px] text-zinc-400 truncate">Uncensored Video Generate</p>
+            </div>
+          </a>
+          <button id="btn-toggle-mini" type="button" title="Perkecil / Perlebar Sidebar" class="hidden lg:inline-flex p-1.5 rounded-lg text-zinc-400 hover:text-white hover:bg-zinc-900 border border-transparent hover:border-zinc-800 transition shrink-0">
+            <i id="sidebar-mini-icon" data-lucide="panel-left-close" class="w-4 h-4"></i>
+          </button>
+          <button id="btn-close-sidebar" type="button" class="lg:hidden p-1.5 rounded-lg text-zinc-400 hover:text-white hover:bg-zinc-900">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+        <nav class="flex flex-col gap-1.5">
+          <a href="index.php" title="Studio Generate" class="sb-nav-item w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-medium text-zinc-400 hover:text-white hover:bg-zinc-900/70 transition">
+            <i data-lucide="wand-2" class="w-4 h-4 text-violet-400 shrink-0"></i>
+            <span class="sb-label flex-1 truncate" data-i18n="nav_studio">Studio Generate</span>
+          </a>
+          <a href="gallery.php" title="Galeri Saya" class="sb-nav-item w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-medium bg-zinc-900 text-white border border-zinc-800/90 transition">
+            <i data-lucide="layout-grid" class="w-4 h-4 text-violet-400 shrink-0"></i>
+            <span class="sb-label flex-1 truncate" data-i18n="nav_gallery">Galeri Saya</span>
+            <span id="sidebar-gallery-count" class="sb-label text-[10px] font-mono-code px-1.5 py-0.5 rounded-md bg-violet-500/15 text-violet-300 border border-violet-500/35">0</span>
+          </a>
+          <a href="index.php?view=template" title="Template" class="sb-nav-item w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-medium text-zinc-400 hover:text-fuchsia-200 hover:bg-zinc-900/70 transition">
+            <i data-lucide="sparkles" class="w-4 h-4 text-fuchsia-400 shrink-0"></i>
+            <span class="sb-label flex-1 truncate" data-i18n="nav_public_gallery">Template</span>
+          </a>
+          <a href="index.php?open=refs" title="Library Referensi" class="sb-nav-item w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-medium text-zinc-400 hover:text-white hover:bg-zinc-900/70 transition">
+            <i data-lucide="images" class="w-4 h-4 text-zinc-400 shrink-0"></i>
+            <span class="sb-label flex-1 truncate" data-i18n="nav_ref_lib">Library Referensi</span>
+          </a>
+          <a href="index.php?open=chat" title="Chat Member" class="sb-nav-item w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-medium text-zinc-400 hover:text-sky-200 hover:bg-zinc-900/70 transition">
+            <i data-lucide="messages-square" class="w-4 h-4 text-sky-400 shrink-0"></i>
+            <span class="sb-label flex-1 truncate" data-i18n="nav_member_chat">Chat Member</span>
+          </a>
+          <% if (!isAdmin) { %>
+            <a href="index.php?open=contact_admin" title="Hubungi Kami" class="sb-nav-item w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-medium text-zinc-400 hover:text-violet-200 hover:bg-zinc-900/70 transition">
+              <i data-lucide="headset" class="w-4 h-4 text-violet-400 shrink-0"></i>
+              <span class="sb-label flex-1 truncate" data-i18n="nav_contact_admin">Hubungi Kami</span>
+            </a>
+          <% } %>
+          <% if (missionsEnabled) { %>
+          <a href="index.php?view=missions" title="Misi Gratis" class="sb-nav-item w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-medium text-zinc-400 hover:text-emerald-200 hover:bg-zinc-900/70 transition">
+            <i data-lucide="trophy" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+            <span class="sb-label flex-1 truncate" data-i18n="nav_missions">Misi Gratis</span>
+          </a>
+          <% } %>
+          <a href="wallet.php" title="Wallet (Top Up Credit)" class="sb-nav-item w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-medium text-zinc-400 hover:text-emerald-200 hover:bg-zinc-900/70 transition">
+            <i data-lucide="wallet" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+            <span class="sb-label flex-1 truncate" data-i18n="nav_wallet">Wallet</span>
+          </a>
+          <a href="account.php" title="Setting (Profil, PRO, Referral, Prompt)" class="sb-nav-item w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-medium text-zinc-400 hover:text-white hover:bg-zinc-900/70 transition">
+            <i data-lucide="settings" class="w-4 h-4 text-zinc-400 shrink-0"></i>
+            <span class="sb-label flex-1 truncate" data-i18n="account_title">Setting</span>
+          </a>
+          <% if (isAdmin) { %>
+          <a href="admin.php" title="Admin Panel" class="sb-nav-item w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-medium text-violet-300 hover:text-violet-200 hover:bg-violet-950/40 transition">
+            <i data-lucide="shield-check" class="w-4 h-4 text-violet-400 shrink-0"></i>
+            <span class="sb-label flex-1 truncate" data-i18n="nav_admin">Admin Panel</span>
+          </a>
+          <% } %>
+        </nav>
+      </div>
+
+      <div class="sb-pad sb-footer-col p-4 border-t border-zinc-800/80 flex flex-col gap-3">
+        <div class="sb-card-flat rounded-xl bg-zinc-900/80 border border-zinc-800 p-2.5 flex items-center justify-between gap-2 w-full">
+          <div class="sb-label min-w-0">
+            <p class="text-[10px] uppercase tracking-wider text-zinc-500" data-i18n="credit_balance">Kredit Utama</p>
+            <p id="user-credits-badge" class="text-sm font-mono-code font-bold text-amber-300 mt-0.5 truncate"><%= Number(user?.credits || 0) %> Credit</p>
+            <p id="user-bonus-badge" class="<%= (Number(user?.bonus_credits || 0) > 0) ? '' : 'hidden ' %>text-[10px] font-mono-code text-emerald-400 truncate mt-0.5">+<%= Number(user?.bonus_credits || 0) %> Bonus (72j)</p>
+          </div>
+          <a href="wallet.php?tab=topup" title="Top Up Credit" class="sb-quick-btn px-2.5 py-1.5 rounded-lg text-[11px] font-semibold bg-emerald-600 hover:bg-emerald-500 text-white transition shrink-0 inline-flex items-center">
+            <i data-lucide="plus" class="w-4 h-4"></i><span class="sb-label ml-0.5" data-i18n="topup_short">Isi</span>
+          </a>
+        </div>
+
+        <div class="sb-lang-wrap flex items-center justify-between gap-2 px-1 w-full">
+          <span class="sb-label text-[11px] text-zinc-500" data-i18n="language">Bahasa</span>
+          <div class="sb-lang-pill inline-flex rounded-lg bg-zinc-900 border border-zinc-800 p-0.5 text-[10px] font-semibold">
+            <button type="button" data-set-lang="id" class="lang-btn px-2 py-0.5 rounded-md bg-violet-600 text-white transition">ID</button>
+            <button type="button" data-set-lang="en" class="lang-btn px-2 py-0.5 rounded-md text-zinc-400 hover:text-white transition">EN</button>
+          </div>
+        </div>
+
+        <div class="sb-user-row flex items-center justify-between gap-2 pt-1 w-full">
+          <a href="account.php" title="Setting" class="sb-label flex items-center gap-2 min-w-0 flex-1 rounded-lg px-1.5 py-1 hover:bg-zinc-900 transition text-left">
+            <div class="w-7 h-7 rounded-full bg-zinc-800 border border-zinc-700 overflow-hidden flex items-center justify-center text-[11px] font-semibold text-zinc-200 shrink-0">
+              <% if (avatarUrl !== '') { %>
+                <img src="<%= avatarUrl %>" alt="Avatar" class="w-full h-full object-cover" />
+              <% } else { %>
+                <%= avatarInitial %>
+              <% } %>
+            </div>
+            <div class="min-w-0 flex-1">
+              <p class="text-xs font-medium text-zinc-200 truncate"><%= displayHandle %></p>
+              <p class="text-[10px] text-zinc-500 truncate" data-i18n="account_title">Setting</p>
+            </div>
+          </a>
+          <a href="auth.php?logout=1" class="sb-logout-btn p-1.5 rounded-lg text-zinc-500 hover:text-rose-400 hover:bg-rose-950/40 transition shrink-0" title="Keluar">
+            <i data-lucide="log-out" class="w-4 h-4"></i>
+          </a>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="lg:hidden sticky top-0 z-30 border-b border-zinc-800/80 bg-zinc-950/90 backdrop-blur-md px-4 py-2.5 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5">
+          <button id="btn-open-sidebar" type="button" class="p-1.5 rounded-lg bg-zinc-900 border border-zinc-800 text-zinc-300">
+            <i data-lucide="menu" class="w-4 h-4"></i>
+          </button>
+          <span class="text-sm font-bold text-white" data-i18n="nav_gallery">Galeri Saya</span>
+        </div>
+        <a href="wallet.php" id="mobile-credits-badge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-zinc-900 border border-zinc-800 text-xs font-mono-code font-semibold text-amber-300"><%= Number(user?.total_credits ?? user?.credits ?? 0) %> Cr</a>
+      </header>
+
+      <main class="ui-fade flex-1 w-full max-w-[1920px] mx-auto px-4 sm:px-6 py-5 flex flex-col gap-5">
+        <div class="rounded-2xl bg-zinc-900/70 border border-zinc-800/90 p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div class="flex items-start sm:items-center gap-3.5">
+            <div class="w-11 h-11 rounded-2xl bg-violet-500/15 border border-violet-500/35 flex items-center justify-center shrink-0">
+              <i data-lucide="layout-grid" class="w-5 h-5 text-violet-400"></i>
+            </div>
+            <div>
+              <h2 class="text-base font-bold text-white flex items-center gap-2">
+                <span data-i18n="my_video_gallery">Galeri Video Saya</span>
+                <span id="full-gallery-count" class="text-xs font-mono-code font-normal text-zinc-400">(0)</span>
+              </h2>
+              <p class="text-xs text-zinc-400 mt-0.5" data-i18n="gallery_sub">Kelola, putar, unduh, bagikan, atau remix seluruh hasil video Anda.</p>
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <input id="gallery-search" type="search" data-i18n-ph="search_prompt_ph" placeholder="Cari prompt..." class="w-full sm:w-52 rounded-lg bg-zinc-950 border border-zinc-800 px-3 py-1.5 text-xs text-zinc-100 focus:outline-none focus:border-violet-500" />
+            <div class="inline-flex rounded-lg bg-zinc-950 border border-zinc-800 p-0.5 text-[11px]">
+              <button type="button" data-res-filter="all" class="gal-filter-btn active px-2.5 py-1 rounded-md bg-violet-600 text-white font-medium" data-i18n="filter_all">Semua</button>
+              <button type="button" data-res-filter="480" class="gal-filter-btn px-2.5 py-1 rounded-md text-zinc-400 hover:text-white">480p</button>
+              <button type="button" data-res-filter="720" class="gal-filter-btn px-2.5 py-1 rounded-md text-zinc-400 hover:text-white">720p</button>
+              <button type="button" data-res-filter="1080" class="gal-filter-btn px-2.5 py-1 rounded-md text-zinc-400 hover:text-white">1080p</button>
+            </div>
+            <select id="gallery-sort-select" class="text-[11px] rounded-lg bg-zinc-950 border border-zinc-800 px-2.5 py-1.5 text-zinc-300 focus:outline-none focus:border-violet-500">
+              <option value="newest" selected data-i18n="sort_newest">Terbaru &rarr; Lama</option>
+              <option value="oldest" data-i18n="sort_oldest">Lama &rarr; Terbaru</option>
+            </select>
+            <button id="btn-clear-gallery" type="button" class="px-2.5 py-1.5 rounded-lg text-[11px] font-medium text-zinc-400 hover:text-rose-300 hover:bg-rose-950/40 border border-zinc-800 transition" data-i18n="clear">Bersihkan</button>
+            <a href="index.php" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-gradient-to-r from-violet-600 to-fuchsia-600 hover:from-violet-500 hover:to-fuchsia-500 text-white shadow-md shadow-violet-600/20 transition">
+              <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+              <span data-i18n="new_video">Buat Video</span>
+            </a>
+          </div>
+        </div>
+
+        <div id="full-gallery-grid" class="full-gal-grid w-full min-w-0"></div>
+        <div id="gallery-load-more-wrap" class="hidden flex justify-center pt-2">
+          <button id="btn-gallery-load-more" type="button" class="px-5 py-2.5 rounded-xl text-xs font-semibold bg-zinc-900 hover:bg-zinc-800 text-violet-300 border border-violet-500/35 transition">Muat Lebih Banyak</button>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Video Lightbox Modal -->
+  <div id="video-modal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="modal-pop bg-zinc-900 border border-zinc-800 rounded-2xl max-w-3xl w-full max-h-[92vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="px-4 py-3 border-b border-zinc-800 flex items-center justify-between gap-3">
+        <div class="min-w-0">
+          <h3 class="text-sm font-semibold text-white truncate" data-i18n="video_preview">Preview Video</h3>
+          <p id="vmodal-meta" class="text-[11px] font-mono-code text-zinc-400 truncate"></p>
+        </div>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button id="vmodal-prev-btn" type="button" title="Video Sebelumnya (←)" class="p-1.5 rounded-lg text-zinc-400 hover:text-white hover:bg-zinc-800 border border-zinc-800 disabled:opacity-30 disabled:cursor-not-allowed transition">
+            <i data-lucide="chevron-left" class="w-4 h-4"></i>
+          </button>
+          <button id="vmodal-next-btn" type="button" title="Video Berikutnya (→)" class="p-1.5 rounded-lg text-zinc-400 hover:text-white hover:bg-zinc-800 border border-zinc-800 disabled:opacity-30 disabled:cursor-not-allowed transition">
+            <i data-lucide="chevron-right" class="w-4 h-4"></i>
+          </button>
+          <button id="btn-close-vmodal" type="button" class="p-1.5 rounded-lg text-zinc-400 hover:text-white hover:bg-zinc-800 transition">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+      <div class="bg-black flex items-center justify-center overflow-hidden max-h-[60vh]">
+        <video id="vmodal-player" src="" controls playsinline loop class="max-h-[60vh] w-full object-contain"></video>
+        <img id="vmodal-image" src="" alt="Preview Gambar" class="hidden max-h-[60vh] w-full object-contain" />
+      </div>
+      <div class="p-4 border-t border-zinc-800 flex flex-col gap-3">
+        <div class="rounded-xl bg-zinc-950/80 border border-zinc-800/80 p-3 flex items-start justify-between gap-2">
+          <p id="vmodal-prompt" class="text-xs text-zinc-300 whitespace-pre-wrap max-h-24 overflow-y-auto flex-1 leading-relaxed"></p>
+          <button id="vmodal-copy-prompt-btn" type="button" class="shrink-0 inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-medium bg-zinc-800 hover:bg-zinc-700 text-zinc-200 border border-zinc-700 transition">
+            <i data-lucide="copy" class="w-3 h-3"></i>
+            <span data-i18n="copy_prompt">Salin</span>
+          </button>
+        </div>
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <button id="vmodal-del-btn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-rose-950/50 hover:bg-rose-900/60 text-rose-300 border border-rose-800/50 transition">
+            <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+            <span data-i18n="delete_btn">Hapus</span>
+          </button>
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="vmodal-share-btn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-emerald-600/20 hover:bg-emerald-600/35 text-emerald-300 border border-emerald-500/35 transition">
+              <i data-lucide="share-2" class="w-3.5 h-3.5"></i>
+              <span data-i18n="share_btn">Bagikan</span>
+            </button>
+            <a id="vmodal-reuse-btn" href="index.php" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-indigo-600/20 hover:bg-indigo-600/35 text-indigo-200 border border-indigo-500/35 transition">
+              <i data-lucide="wand-2" class="w-3.5 h-3.5"></i>
+              <span data-i18n="reuse_btn">Remix</span>
+            </a>
+            <a id="vmodal-download-btn" href="#" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-violet-600 hover:bg-violet-500 text-white transition">
+              <i data-lucide="download" class="w-3.5 h-3.5"></i>
+              <span data-i18n="download_btn">Unduh Video</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const I18N = {
+      id: {
+        nav_studio: 'Studio Generate', nav_gallery: 'Galeri Saya', nav_public_gallery: 'Template',
+        nav_ref_lib: 'Pustaka Referensi', nav_member_chat: 'Obrolan Member', nav_contact_admin: 'Hubungi Kami', nav_missions: 'Misi Gratis',
+        nav_wallet: 'Dompet', account_title: 'Pengaturan', nav_admin: 'Panel Admin',
+        credit_balance: 'Kredit Utama', topup_short: 'Isi', language: 'Bahasa',
+        my_video_gallery: 'Galeri Video Saya', gallery_sub: 'Kelola, putar, unduh, bagikan, atau remix seluruh hasil video Anda.',
+        search_prompt_ph: 'Cari prompt...', filter_all: 'Semua', clear: 'Bersihkan', new_video: 'Buat Video',
+        video_preview: 'Pratinjau Video', share_btn: 'Bagikan', reuse_btn: 'Remix', download_btn: 'Unduh Video',
+        online: 'Server Online', offline: 'Server Offline', play_btn: 'Putar', load_more: 'Muat Lebih Banyak', remaining_videos: 'video tersisa', sort_newest: 'Terbaru → Lama', sort_oldest: 'Lama → Terbaru', copy_prompt: 'Salin', delete_btn: 'Hapus', empty_title: 'Belum ada hasil video', empty_desc: 'Buat video baru di Studio Generate untuk melihatnya di sini.', open_studio: 'Buka Studio Generate', no_match_title: 'Tidak ada video yang cocok', no_match_desc: 'Coba ubah kata kunci pencarian atau filter resolusi.', reset_filter: 'Reset Filter', no_prompt: '(Tanpa prompt)', prompt_copied: 'Prompt disalin ke clipboard!'
+      },
+      en: {
+        nav_studio: 'Generate Studio', nav_gallery: 'My Gallery', nav_public_gallery: 'Templates',
+        nav_ref_lib: 'Reference Library', nav_member_chat: 'Member Chat', nav_contact_admin: 'Contact Us', nav_missions: 'Free Missions',
+        nav_wallet: 'Wallet', account_title: 'Settings', nav_admin: 'Admin Panel',
+        credit_balance: 'Main Credits', topup_short: 'Add', language: 'Language',
+        my_video_gallery: 'My Video Gallery', gallery_sub: 'Manage, play, download, share, or remix all your generated videos.',
+        search_prompt_ph: 'Search prompts...', filter_all: 'All', clear: 'Clear All', new_video: 'New Video',
+        video_preview: 'Video Preview', share_btn: 'Share', reuse_btn: 'Remix', download_btn: 'Download Video',
+        online: 'Server Online', offline: 'Server Offline', play_btn: 'Play', load_more: 'Load More', remaining_videos: 'videos left', sort_newest: 'Newest → Oldest', sort_oldest: 'Oldest → Newest', copy_prompt: 'Copy', delete_btn: 'Delete', empty_title: 'No videos yet', empty_desc: 'Create a new video in Generate Studio to see it here.', open_studio: 'Open Generate Studio', no_match_title: 'No matching videos', no_match_desc: 'Try adjusting your search query or resolution filter.', reset_filter: 'Reset Filter', no_prompt: '(No prompt)', prompt_copied: 'Prompt copied to clipboard!'
+      }
+    };
+
+    let currentLang = 'id';
+    try { currentLang = localStorage.getItem('studioku_lang') === 'en' ? 'en' : 'id'; } catch (e) {}
+    function t(k) { return (I18N[currentLang] && I18N[currentLang][k]) || (I18N.id && I18N.id[k]) || k; }
+
+    function applyLanguage(lang) {
+      currentLang = lang === 'en' ? 'en' : 'id';
+      try { localStorage.setItem('studioku_lang', currentLang); } catch (e) {}
+      document.documentElement.lang = currentLang;
+      document.querySelectorAll('[data-i18n]').forEach(node => {
+        const val = I18N[currentLang][node.dataset.i18n];
+        if (val) node.textContent = val;
+      });
+      document.querySelectorAll('[data-i18n-ph]').forEach(node => {
+        const val = I18N[currentLang][node.dataset.i18nPh];
+        if (val) node.setAttribute('placeholder', val);
+      });
+      document.querySelectorAll('.lang-btn').forEach(b => {
+        b.className = b.dataset.setLang === currentLang
+          ? 'lang-btn px-2 py-0.5 rounded-md bg-violet-600 text-white transition'
+          : 'lang-btn px-2 py-0.5 rounded-md text-zinc-400 hover:text-white transition';
+      });
+      if (typeof state !== 'undefined' && Array.isArray(state.gallery) && state.gallery.length) renderGallery();
+    }
+
+    const state = {
+      gallery: [],
+      resFilter: 'all',
+      sort: 'newest',
+      visibleCount: 24,
+      loading: true,
+      filteredItems: [],
+      features: { enable_public_share: true },
+      currentModalItem: null
+    };
+
+    function escapeHtml(s) {
+      return String(s ?? '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+    }
+    function toFormData(obj) {
+      const fd = new FormData();
+      Object.entries(obj).forEach(([k, v]) => fd.append(k, String(v ?? '')));
+      return fd;
+    }
+    function showToast(msg, type = 'info') {
+      const box = document.getElementById('toast-container');
+      const div = document.createElement('div');
+      const cls = type === 'error'
+        ? 'bg-rose-950/90 border-rose-700/70 text-rose-100'
+        : (type === 'success' ? 'bg-emerald-950/90 border-emerald-700/70 text-emerald-100' : 'bg-zinc-900/95 border-zinc-700 text-zinc-100');
+      div.className = `pointer-events-auto rounded-xl border px-3.5 py-2.5 text-xs shadow-xl backdrop-blur-md transition ${cls}`;
+      div.textContent = msg;
+      box.appendChild(div);
+      setTimeout(() => { div.style.opacity = '0'; setTimeout(() => div.remove(), 250); }, 3600);
+    }
+    async function safeFetchJson(url, options = {}) {
+      const res = await fetch(url, options);
+      const raw = await res.text();
+      let data = null;
+      try { data = JSON.parse(raw); } catch (e) { throw new Error(`Respons server tidak valid (HTTP ${res.status})`); }
+      if (data && data.auth_required) { window.location.href = 'auth.php'; throw new Error('Sesi habis.'); }
+      if (!res.ok || (data && data.ok === false)) throw new Error((data && data.error) || `HTTP ${res.status}`);
+      return data;
+    }
+
+    async function loadMe() {
+      try {
+        const data = await safeFetchJson('api.php?action=me');
+        if (data.user) {
+          const mainCr = Number(data.user.credits || 0);
+          const bonusCr = Number(data.user.bonus_credits || 0);
+          const expTs = Number(data.user.bonus_expires_ts || 0);
+          const remLabel = (() => {
+            if (!expTs) return '72j';
+            const rem = Math.max(0, expTs - Math.floor(Date.now() / 1000));
+            const h = Math.floor(rem / 3600), m = Math.floor((rem % 3600) / 60);
+            return h > 0 ? `${h}j ${m}m` : `${m}m`;
+          })();
+          document.getElementById('user-credits-badge').textContent = `${mainCr} Credit`;
+          const bEl = document.getElementById('user-bonus-badge');
+          if (bEl) {
+            if (bonusCr > 0) { bEl.textContent = `+${bonusCr} Bonus (${remLabel})`; bEl.classList.remove('hidden'); }
+            else { bEl.classList.add('hidden'); }
+          }
+          document.getElementById('mobile-credits-badge').textContent = `${mainCr + bonusCr} Cr`;
+        }
+        if (data.features) state.features = Object.assign({}, state.features, data.features);
+      } catch (e) {}
+    }
+
+    function renderLoadingSkeleton() {
+      const grid = document.getElementById('full-gallery-grid');
+      if (!grid) return;
+      grid.innerHTML = Array.from({ length: 8 }).map(() => `
+        <div class="rounded-xl bg-zinc-900/60 border border-zinc-800/80 overflow-hidden animate-pulse">
+          <div class="aspect-[4/3] bg-zinc-900"></div>
+          <div class="p-3 flex flex-col gap-2">
+            <div class="h-3 bg-zinc-800 rounded w-4/5"></div>
+            <div class="h-3 bg-zinc-800/70 rounded w-1/2"></div>
+            <div class="h-7 bg-zinc-800/60 rounded-lg mt-1"></div>
+          </div>
+        </div>`).join('');
+    }
+
+    async function loadGallery() {
+      state.loading = true;
+      renderLoadingSkeleton();
+      try {
+        const data = await safeFetchJson('api.php?action=list_gallery');
+        state.gallery = (data.items || []).map(it => ({
+          id: it.id, src: it.src, thumbUrl: it.thumbUrl || '', prompt: it.prompt || '',
+          resolution: String(it.resolution || '480'), width: Number(it.width || 480), height: Number(it.height || 864),
+          duration: Number(it.duration || 5), steps: Number(it.steps || 8), seed: Number(it.seed || 0),
+          credits_used: Number(it.credits_used || 0), createdAt: it.createdAt || '', ts: Number(it.ts || 0)
+        }));
+        state.loading = false;
+        renderGallery();
+      } catch (e) {
+        state.loading = false;
+        renderGallery();
+        showToast(e.message || (currentLang === 'en' ? 'Failed to load gallery.' : 'Gagal memuat galeri.'), 'error');
+      }
+    }
+
+    async function shareVideoItem(pid) {
+      if (state.features && state.features.enable_public_share === false) {
+        showToast('Fitur bagikan link publik sedang dinonaktifkan admin.', 'warning');
+        return;
+      }
+      try {
+        const res = await safeFetchJson('api.php?action=toggle_share', { method: 'POST', body: toFormData({ id: pid }) });
+        if (res.share_url) {
+          try { await navigator.clipboard.writeText(res.share_url); } catch (e) { const ta = document.createElement('textarea'); ta.value = res.share_url; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); }
+          showToast('Tautan publik disalin ke clipboard!', 'success');
+        }
+      } catch (e) { showToast(e.message, 'error'); }
+    }
+
+    async function deleteVideoItem(pid) {
+      if (!confirm('Hapus video ini secara permanen dari galeri Anda?')) return;
+      try {
+        await safeFetchJson('api.php?action=delete_gallery', { method: 'POST', body: toFormData({ id: pid }) });
+        state.gallery = state.gallery.filter(g => String(g.id) !== String(pid));
+        renderGallery();
+        showToast('Video dihapus dari galeri.', 'info');
+      } catch (e) { showToast(e.message, 'error'); }
+    }
+
+    function openVideoModal(itemId) {
+      const allList = state.filteredItems.length ? state.filteredItems : state.gallery;
+      const item = allList.find(g => String(g.id) === String(itemId)) || state.gallery.find(g => String(g.id) === String(itemId));
+      if (!item) return;
+      if (item.drive_pending || !item.src) {
+        showToast(currentLang === 'en' ? 'Video is still uploading to Google Drive and cannot be played yet.' : 'Video sedang diunggah ke Google Drive dan belum dapat diputar.', 'info');
+        return;
+      }
+      const playableList = allList.filter(g => !g.drive_pending && g.src);
+      const idx = playableList.findIndex(g => String(g.id) === String(item.id));
+      state.currentModalItem = item;
+      const isImg = Number(item.duration ?? 5) <= 0.01;
+      const player = document.getElementById('vmodal-player');
+      const imgEl  = document.getElementById('vmodal-image');
+      if (isImg) {
+        player.pause(); player.removeAttribute('src'); player.classList.add('hidden');
+        if (imgEl) { imgEl.src = item.src; imgEl.classList.remove('hidden'); }
+      } else {
+        if (imgEl) { imgEl.removeAttribute('src'); imgEl.classList.add('hidden'); }
+        player.classList.remove('hidden');
+        player.src = item.src;
+      }
+      document.getElementById('vmodal-meta').textContent = `${String(item.resolution || '480').toUpperCase() === '4K' ? '4K' : item.resolution + 'p'} • ${isImg ? 'IMG' : item.duration + 's'} • ${item.credits_used} Cr • ${item.createdAt}`;
+      document.getElementById('vmodal-prompt').textContent = item.prompt || t('no_prompt');
+      const dlBtn = document.getElementById('vmodal-download-btn');
+      dlBtn.href = `${item.src}${String(item.src || '').includes('?') ? '&' : '?'}download=1`;
+      const dlSpan = dlBtn.querySelector('span');
+      if (dlSpan) dlSpan.textContent = isImg ? (currentLang === 'en' ? 'Download Image' : 'Unduh Gambar') : t('download_btn');
+      document.getElementById('vmodal-reuse-btn').href = `index.php?use_template=${encodeURIComponent(item.id)}`;
+      const shareBtn = document.getElementById('vmodal-share-btn');
+      if (shareBtn) shareBtn.classList.toggle('hidden', state.features && state.features.enable_public_share === false);
+      const prevBtn = document.getElementById('vmodal-prev-btn');
+      const nextBtn = document.getElementById('vmodal-next-btn');
+      if (prevBtn) prevBtn.disabled = idx <= 0;
+      if (nextBtn) nextBtn.disabled = idx < 0 || idx >= playableList.length - 1;
+      document.getElementById('video-modal').classList.remove('hidden');
+      if (!isImg) player.play().catch(() => {});
+    }
+
+    function navigateModal(delta) {
+      if (!state.currentModalItem) return;
+      const list = (state.filteredItems.length ? state.filteredItems : state.gallery).filter(g => !g.drive_pending && g.src);
+      const idx = list.findIndex(g => String(g.id) === String(state.currentModalItem.id));
+      const nextIdx = idx + delta;
+      if (nextIdx >= 0 && nextIdx < list.length) {
+        openVideoModal(list[nextIdx].id);
+      }
+    }
+
+    function closeVideoModal() {
+      const player = document.getElementById('vmodal-player');
+      player.pause();
+      player.removeAttribute('src');
+      player.load();
+      const imgEl = document.getElementById('vmodal-image');
+      if (imgEl) { imgEl.removeAttribute('src'); imgEl.classList.add('hidden'); }
+      player.classList.remove('hidden');
+      state.currentModalItem = null;
+      document.getElementById('video-modal').classList.add('hidden');
+    }
+
+    function renderGallery() {
+      document.getElementById('sidebar-gallery-count').textContent = String(state.gallery.length);
+      const grid = document.getElementById('full-gallery-grid');
+      const q = (document.getElementById('gallery-search')?.value || '').trim().toLowerCase();
+      const sorted = [...state.gallery].sort((a, b) => state.sort === 'oldest' ? (a.ts - b.ts) : (b.ts - a.ts));
+      const filtered = sorted.filter(it => {
+        const okRes = state.resFilter === 'all' || String(it.resolution) === state.resFilter;
+        const okQ = !q || String(it.prompt || '').toLowerCase().includes(q);
+        return okRes && okQ;
+      });
+      state.filteredItems = filtered;
+      document.getElementById('full-gallery-count').textContent = `(${filtered.length})`;
+      const loadMoreWrap = document.getElementById('gallery-load-more-wrap');
+      const loadMoreBtn = document.getElementById('btn-gallery-load-more');
+      if (!filtered.length) {
+        if (state.gallery.length > 0) {
+          grid.innerHTML = `<div class="col-span-full rounded-2xl border border-dashed border-zinc-800 bg-zinc-950/50 p-10 text-center flex flex-col items-center gap-2.5"><i data-lucide="search-x" class="w-9 h-9 text-zinc-600"></i><p class="text-sm font-semibold text-zinc-300">${escapeHtml(t('no_match_title'))}</p><p class="text-xs text-zinc-500">${escapeHtml(t('no_match_desc'))}</p><button id="btn-reset-gal-filter" type="button" class="mt-1 px-4 py-2 rounded-xl text-xs font-semibold bg-zinc-800 hover:bg-zinc-700 text-zinc-100 border border-zinc-700 transition">${escapeHtml(t('reset_filter'))}</button></div>`;
+          document.getElementById('btn-reset-gal-filter')?.addEventListener('click', () => {
+            const si = document.getElementById('gallery-search'); if (si) si.value = '';
+            state.resFilter = 'all'; state.visibleCount = 24;
+            document.querySelectorAll('.gal-filter-btn').forEach(b => {
+              const isAll = b.dataset.resFilter === 'all';
+              b.className = isAll ? 'gal-filter-btn active px-2.5 py-1 rounded-md bg-violet-600 text-white font-medium' : 'gal-filter-btn px-2.5 py-1 rounded-md text-zinc-400 hover:text-white';
+            });
+            renderGallery();
+          });
+        } else {
+          grid.innerHTML = `<div class="col-span-full rounded-2xl border border-dashed border-zinc-800 bg-zinc-950/50 p-10 text-center flex flex-col items-center gap-2.5"><i data-lucide="clapperboard" class="w-9 h-9 text-zinc-600"></i><p class="text-sm font-semibold text-zinc-300">${escapeHtml(t('empty_title'))}</p><p class="text-xs text-zinc-500">${escapeHtml(t('empty_desc'))}</p><a href="index.php" class="mt-1 px-4 py-2 rounded-xl text-xs font-semibold bg-violet-600 hover:bg-violet-500 text-white transition">${escapeHtml(t('open_studio'))}</a></div>`;
+        }
+        if (loadMoreWrap) loadMoreWrap.classList.add('hidden');
+        if (window.lucide) lucide.createIcons();
+        return;
+      }
+      const shareDisabled = state.features && state.features.enable_public_share === false;
+      const visibleItems = filtered.slice(0, state.visibleCount);
+      if (loadMoreWrap && loadMoreBtn) {
+        if (filtered.length > visibleItems.length) {
+          const rem = filtered.length - visibleItems.length;
+          loadMoreBtn.textContent = `${t('load_more')} (${rem} ${t('remaining_videos')})`;
+          loadMoreWrap.classList.remove('hidden');
+        } else {
+          loadMoreWrap.classList.add('hidden');
+        }
+      }
+      grid.innerHTML = visibleItems.map(item => {
+        const isPending = Boolean(item.drive_pending || !item.src);
+        const isImg = Number(item.duration ?? 5) <= 0.01;
+        const safeSrc = escapeHtml(item.src || '');
+        const safeThumb = escapeHtml(item.thumbUrl || '');
+        const dlHref = escapeHtml((item.src || '') + (String(item.src || '').includes('?') ? '&' : '?') + 'download=1');
+        const isDriveVid = String(item.src || '').includes('action=gdrive_view');
+        const itemShareDis = isPending || shareDisabled;
+        const thumbInner = isPending
+          ? `<div class="w-full h-full bg-zinc-950 flex flex-col items-center justify-center gap-2 px-3 text-center">
+               <div class="w-9 h-9 rounded-full bg-sky-500/15 border border-sky-500/35 text-sky-300 flex items-center justify-center">
+                 <i data-lucide="cloud-upload" class="w-4 h-4 animate-pulse"></i>
+               </div>
+               <span class="text-[11px] font-semibold text-sky-300">${currentLang === 'en' ? 'Uploading to Google Drive...' : 'Mengunggah ke Google Drive...'}</span>
+               <span class="text-[10px] text-zinc-400">${currentLang === 'en' ? 'Not available until upload completes' : 'Belum tersedia hingga unggah selesai'}</span>
+             </div>`
+          : (isImg
+            ? `<img src="${safeThumb || safeSrc}" alt="Gambar Hasil Generate" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />`
+            : (item.thumbUrl
+              ? `<img src="${safeThumb}" alt="Thumbnail Video" loading="lazy" onerror="this.style.display='none'" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />`
+              : `<video src="${safeSrc}${isDriveVid ? '' : '#t=0.5'}" preload="${isDriveVid ? 'none' : 'metadata'}" muted playsinline class="w-full h-full object-cover group-hover:scale-105 transition duration-300 pointer-events-none"></video>`));
+        return `
+          <article class="studio-card group min-w-0 rounded-xl bg-zinc-950 border ${isPending ? 'border-sky-500/40' : 'border-zinc-800/90'} overflow-hidden flex flex-col">
+            <button type="button" data-play-id="${escapeHtml(item.id)}" ${isPending ? 'aria-disabled="true"' : ''} class="play-preview-btn relative bg-black w-full aspect-[4/3] flex items-center justify-center overflow-hidden text-left ${isPending ? 'cursor-wait' : ''}">
+              <div data-thumb-slot="${escapeHtml(String(item.id))}" class="w-full h-full bg-zinc-950">${thumbInner}</div>
+              ${isPending ? '' : `<div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/15 to-transparent group-hover:via-black/5 transition flex items-center justify-center">
+                <div class="w-10 h-10 rounded-full bg-violet-600/90 group-hover:scale-110 text-white flex items-center justify-center shadow-lg transition"><i data-lucide="${isImg ? 'maximize-2' : 'play'}" class="w-4 h-4 ${isImg ? '' : 'fill-current ml-0.5'}"></i></div>
+              </div>`}
+              <span class="absolute top-2 left-2 text-[10px] font-mono-code px-1.5 py-0.5 rounded-md bg-black/75 backdrop-blur-sm text-zinc-100 border border-white/10">${escapeHtml(String(item.resolution || '480').toUpperCase() === '4K' ? '4K' : item.resolution + 'p')} &bull; ${isImg ? 'IMG' : item.duration + 's'}</span>
+              <span class="absolute top-2 right-2 text-[10px] font-mono-code px-1.5 py-0.5 rounded-md bg-black/75 backdrop-blur-sm text-amber-300 border border-amber-500/20">${item.credits_used} Cr</span>
+            </button>
+            <div class="p-3 flex flex-col gap-2.5 flex-1 justify-between">
+              <div>
+                <p class="text-xs text-zinc-200 line-clamp-2 leading-snug min-h-[2rem]" title="${escapeHtml(item.prompt)}">${escapeHtml(item.prompt || t('no_prompt'))}</p>
+                <p class="mt-1 text-[10px] font-mono-code text-zinc-500">${escapeHtml(item.createdAt)}</p>
+              </div>
+              <div class="flex items-center justify-between gap-1 pt-2 border-t border-zinc-800/80">
+                <button type="button" data-play-id="${escapeHtml(item.id)}" ${isPending ? 'disabled' : ''} class="play-preview-btn flex-1 min-w-0 py-1.5 px-2 rounded-lg text-[11px] font-semibold ${isPending ? 'bg-sky-600/15 text-sky-300 border-sky-500/30 opacity-70 cursor-not-allowed' : 'bg-violet-600/20 hover:bg-violet-600/35 text-violet-200 border-violet-500/30'} border transition truncate">${isPending ? (currentLang === 'en' ? 'Uploading...' : 'Mengunggah...') : (isImg ? (currentLang === 'en' ? 'View' : 'Lihat') : escapeHtml(t('play_btn')))}</button>
+                <a href="index.php?use_template=${encodeURIComponent(item.id)}" class="p-1.5 rounded-lg bg-indigo-600/20 hover:bg-indigo-600/35 text-indigo-300 border border-indigo-500/30 transition shrink-0" title="${escapeHtml(t('reuse_btn'))}"><i data-lucide="wand-2" class="w-3.5 h-3.5"></i></a>
+                <button type="button" data-share-id="${escapeHtml(item.id)}" ${itemShareDis ? 'disabled' : ''} class="share-item-btn ${itemShareDis ? 'opacity-40 cursor-not-allowed ' : ''}p-1.5 rounded-lg bg-emerald-950/50 hover:bg-emerald-900/60 text-emerald-300 border border-emerald-800/50 transition shrink-0" title="${escapeHtml(t('share_btn'))}"><i data-lucide="share-2" class="w-3.5 h-3.5"></i></button>
+                ${isPending
+                  ? `<span class="p-1.5 rounded-lg bg-zinc-900 text-zinc-500 border border-zinc-800 opacity-40 cursor-not-allowed shrink-0" title="${escapeHtml(t('download_btn'))}"><i data-lucide="download" class="w-3.5 h-3.5"></i></span>`
+                  : `<a href="${dlHref}" class="p-1.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 text-zinc-300 border border-zinc-800 transition shrink-0" title="${escapeHtml(t('download_btn'))}"><i data-lucide="download" class="w-3.5 h-3.5"></i></a>`}
+                <button type="button" data-del-id="${escapeHtml(item.id)}" class="del-item-btn p-1.5 rounded-lg bg-rose-950/50 hover:bg-rose-900/60 text-rose-300 border border-rose-900/50 transition shrink-0" title="${escapeHtml(t('delete_btn'))}"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+              </div>
+            </div>
+          </article>`;
+      }).join('');
+
+      grid.querySelectorAll('.play-preview-btn').forEach(b => b.addEventListener('click', () => openVideoModal(b.dataset.playId)));
+      grid.querySelectorAll('.share-item-btn').forEach(b => b.addEventListener('click', () => shareVideoItem(b.dataset.shareId)));
+      grid.querySelectorAll('.del-item-btn').forEach(b => b.addEventListener('click', () => deleteVideoItem(b.dataset.delId)));
+      if (window.lucide) lucide.createIcons();
+      scheduleDrivePendingPoll();
+      processGalleryThumbQueue();
+    }
+
+    const galThumbAttemptedIds = new Set();
+    let galThumbQueueRunning = false;
+
+    function captureGalleryVideoFrame(videoSrc) {
+      return new Promise((resolve) => {
+        const v = document.createElement('video');
+        v.muted = true;
+        v.playsInline = true;
+        v.preload = 'auto';
+        let settled = false;
+        const finish = (val) => {
+          if (settled) return;
+          settled = true;
+          try { v.pause(); v.removeAttribute('src'); v.load(); } catch (e) {}
+          resolve(val);
+        };
+        const timer = setTimeout(() => finish(null), 18000);
+        const draw = () => {
+          clearTimeout(timer);
+          try {
+            const vw = v.videoWidth || 0;
+            const vh = v.videoHeight || 0;
+            if (!vw || !vh) return finish(null);
+            const maxDim = 480;
+            const scale = Math.min(1, maxDim / Math.max(vw, vh));
+            const canvas = document.createElement('canvas');
+            canvas.width = Math.max(2, Math.round(vw * scale));
+            canvas.height = Math.max(2, Math.round(vh * scale));
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(v, 0, 0, canvas.width, canvas.height);
+            const dataUrl = canvas.toDataURL('image/jpeg', 0.82);
+            finish(dataUrl && dataUrl.startsWith('data:image/jpeg') ? dataUrl : null);
+          } catch (e) { finish(null); }
+        };
+        const drawAfterFrame = () => {
+          if (v.readyState >= 2) requestAnimationFrame(() => draw());
+          else v.addEventListener('canplay', () => requestAnimationFrame(() => draw()), { once: true });
+        };
+        v.addEventListener('loadeddata', () => {
+          const target = Math.min(0.8, Math.max(0.15, (isFinite(v.duration) && v.duration > 0 ? v.duration * 0.15 : 0.3)));
+          if (Math.abs((v.currentTime || 0) - target) < 0.05) drawAfterFrame();
+          else { try { v.currentTime = target; } catch (e) { drawAfterFrame(); } }
+        }, { once: true });
+        v.addEventListener('seeked', drawAfterFrame, { once: true });
+        v.addEventListener('error', () => { clearTimeout(timer); finish(null); }, { once: true });
+        v.src = videoSrc;
+      });
+    }
+
+    async function processGalleryThumbQueue() {
+      if (galThumbQueueRunning) return;
+      galThumbQueueRunning = true;
+      try {
+        while (true) {
+          if (state.currentModalItem) break;
+          const visible = (state.filteredItems || []).slice(0, state.visibleCount);
+          const next = visible.find(it => !it.drive_pending && Number(it.duration ?? 5) > 0.01 && !it.thumbUrl && it.src && !galThumbAttemptedIds.has(String(it.id)));
+          if (!next) break;
+          galThumbAttemptedIds.add(String(next.id));
+          const dataUrl = await captureGalleryVideoFrame(next.src);
+          if (!dataUrl) continue;
+          document.querySelectorAll(`[data-thumb-slot="${CSS.escape(String(next.id))}"]`).forEach(slot => {
+            slot.innerHTML = `<img src="${dataUrl}" alt="Thumbnail Video" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />`;
+          });
+          try {
+            const res = await safeFetchJson('api.php?action=save_thumb', {
+              method: 'POST',
+              body: toFormData({ id: next.id, thumb: dataUrl })
+            });
+            if (res && res.thumbUrl) {
+              next.thumbUrl = res.thumbUrl;
+            }
+          } catch (e) {}
+        }
+      } finally {
+        galThumbQueueRunning = false;
+      }
+    }
+
+    let drivePendingPollTimer = null;
+    let prevDrivePendingIds = new Set();
+    function scheduleDrivePendingPoll() {
+      const pendingNow = new Set(state.gallery.filter(g => g.drive_pending).map(g => String(g.id)));
+      for (const oldId of prevDrivePendingIds) {
+        if (!pendingNow.has(oldId) && state.gallery.some(g => String(g.id) === oldId && g.src)) {
+          showToast(currentLang === 'en' ? 'Video uploaded to Google Drive and ready to play!' : 'Video selesai diunggah ke Google Drive & siap diputar!', 'success');
+          break;
+        }
+      }
+      prevDrivePendingIds = pendingNow;
+      if (drivePendingPollTimer) { clearTimeout(drivePendingPollTimer); drivePendingPollTimer = null; }
+      if (pendingNow.size > 0) {
+        drivePendingPollTimer = setTimeout(() => { loadGallery().catch(() => {}); }, 4000);
+      }
+    }
+
+    // Sidebar controls
+    const sidebar = document.getElementById('app-sidebar');
+    const backdrop = document.getElementById('sidebar-backdrop');
+    document.getElementById('btn-open-sidebar')?.addEventListener('click', () => { sidebar.classList.remove('-translate-x-full'); backdrop.classList.remove('hidden'); });
+    document.getElementById('btn-close-sidebar')?.addEventListener('click', () => { sidebar.classList.add('-translate-x-full'); backdrop.classList.add('hidden'); });
+    backdrop?.addEventListener('click', () => { sidebar.classList.add('-translate-x-full'); backdrop.classList.add('hidden'); });
+    function applyMini(isMini) {
+      sidebar.classList.toggle('sidebar-mini', isMini);
+      const ic = document.getElementById('sidebar-mini-icon');
+      if (ic) ic.setAttribute('data-lucide', isMini ? 'panel-left-open' : 'panel-left-close');
+      if (window.lucide) lucide.createIcons();
+    }
+    document.getElementById('btn-toggle-mini')?.addEventListener('click', () => {
+      const next = !sidebar.classList.contains('sidebar-mini');
+      try { localStorage.setItem('studioku_sidebar_mini', next ? '1' : '0'); } catch (e) {}
+      applyMini(next);
+    });
+    try { if (localStorage.getItem('studioku_sidebar_mini') === '1') applyMini(true); } catch (e) {}
+
+    // Filters, modal, language
+    document.getElementById('gallery-search')?.addEventListener('input', () => { state.visibleCount = 24; renderGallery(); });
+    document.getElementById('btn-gallery-load-more')?.addEventListener('click', () => { state.visibleCount += 24; renderGallery(); });
+    document.getElementById('gallery-sort-select')?.addEventListener('change', (e) => { state.sort = e.target.value; state.visibleCount = 24; renderGallery(); });
+    document.querySelectorAll('.gal-filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.resFilter = btn.dataset.resFilter || 'all';
+        state.visibleCount = 24;
+        document.querySelectorAll('.gal-filter-btn').forEach(b => {
+          b.className = b === btn ? 'gal-filter-btn active px-2.5 py-1 rounded-md bg-violet-600 text-white font-medium' : 'gal-filter-btn px-2.5 py-1 rounded-md text-zinc-400 hover:text-white';
+        });
+        renderGallery();
+      });
+    });
+    document.getElementById('btn-clear-gallery')?.addEventListener('click', async () => {
+      if (!state.gallery.length) return;
+      if (!confirm('Hapus semua video di galeri Anda?')) return;
+      try {
+        await safeFetchJson('api.php?action=clear_gallery', { method: 'POST' });
+        state.gallery = [];
+        renderGallery();
+        showToast('Semua hasil generasi dibersihkan.', 'info');
+      } catch (e) { showToast(e.message, 'error'); }
+    });
+    document.getElementById('btn-close-vmodal')?.addEventListener('click', closeVideoModal);
+    document.getElementById('video-modal')?.addEventListener('click', (e) => { if (e.target.id === 'video-modal') closeVideoModal(); });
+    document.getElementById('vmodal-prev-btn')?.addEventListener('click', () => navigateModal(-1));
+    document.getElementById('vmodal-next-btn')?.addEventListener('click', () => navigateModal(1));
+    document.getElementById('vmodal-share-btn')?.addEventListener('click', () => { if (state.currentModalItem) shareVideoItem(state.currentModalItem.id); });
+    document.getElementById('vmodal-copy-prompt-btn')?.addEventListener('click', async () => {
+      const txt = state.currentModalItem ? (state.currentModalItem.prompt || '') : '';
+      if (!txt) return;
+      try { await navigator.clipboard.writeText(txt); } catch (e) { const ta = document.createElement('textarea'); ta.value = txt; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); }
+      showToast(t('prompt_copied'), 'success');
+    });
+    document.getElementById('vmodal-del-btn')?.addEventListener('click', async () => {
+      if (!state.currentModalItem) return;
+      const pid = state.currentModalItem.id;
+      await deleteVideoItem(pid);
+      if (!state.gallery.some(g => String(g.id) === String(pid))) closeVideoModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      const modal = document.getElementById('video-modal');
+      if (!modal || modal.classList.contains('hidden')) return;
+      if (e.key === 'Escape') { closeVideoModal(); return; }
+      const tag = (e.target && e.target.tagName) ? e.target.tagName.toUpperCase() : '';
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+      if (e.key === 'ArrowLeft') { e.preventDefault(); navigateModal(-1); }
+      else if (e.key === 'ArrowRight') { e.preventDefault(); navigateModal(1); }
+    });
+    document.querySelectorAll('.lang-btn').forEach(btn => btn.addEventListener('click', () => applyLanguage(btn.dataset.setLang)));
+
+    applyLanguage(currentLang);
+    loadMe();
+    loadGallery();
+    if (window.lucide) lucide.createIcons();
+  </script>
+<%- include('partials/ads_engine', { ads }) %>
+</body>
+</html>

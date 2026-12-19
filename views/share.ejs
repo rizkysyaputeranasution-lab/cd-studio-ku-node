@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title><%= item ? ("Video — " + appName) : ("Tidak Ditemukan — " + appName) %></title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png" />
+  <link rel="shortcut icon" href="favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
+  <meta name="theme-color" content="#09090b" />
+  <meta property="og:title" content="<%= appName %> — Shared Video" />
+  <meta property="og:description" content="<%= ogDesc %>" />
+  <% if (hasThumb) { %>
+  <meta property="og:image" content="<%= thumbAbs %>" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <% } %>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    html { scroll-behavior: smooth; }
+    * { -webkit-tap-highlight-color: transparent; }
+    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; background-color: #09090b; color: #f4f4f5; background-image: radial-gradient(circle at 55% -12%, rgba(139, 92, 246, 0.13), transparent 48%), radial-gradient(circle at 15% 110%, rgba(217, 70, 239, 0.06), transparent 40%); }
+    .font-mono-code { font-family: 'JetBrains Mono', monospace; }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #18181b; }
+    ::-webkit-scrollbar-thumb { background: #3f3f46; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #52525b; }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    .ui-fade { animation: fadeUp 200ms ease-out both; }
+    button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid rgba(139, 92, 246, 0.55); outline-offset: 2px; }
+
+    /* Netflix-Style Cinema Player */
+    .nf-player { position: relative; background: #000; user-select: none; overflow: hidden; }
+    .nf-player:fullscreen, .nf-player:-webkit-full-screen { border-radius: 0 !important; border: none !important; width: 100vw !important; height: 100vh !important; }
+    .nf-player:fullscreen video, .nf-player:-webkit-full-screen video { max-height: 100vh !important; height: 100vh !important; }
+    .nf-overlay-top { background: linear-gradient(180deg, rgba(0,0,0,0.82) 0%, rgba(0,0,0,0.35) 55%, transparent 100%); transition: opacity 260ms ease; }
+    .nf-overlay-bottom { background: linear-gradient(0deg, rgba(0,0,0,0.92) 0%, rgba(0,0,0,0.58) 58%, transparent 100%); transition: opacity 260ms ease; }
+    .nf-player.nf-idle .nf-overlay-top,
+    .nf-player.nf-idle .nf-overlay-bottom { opacity: 0; pointer-events: none; }
+    .nf-player.nf-idle { cursor: none; }
+
+    .nf-progress-wrap { position: relative; height: 18px; display: flex; align-items: center; cursor: pointer; touch-action: none; }
+    .nf-progress-track { position: relative; width: 100%; height: 4px; background: rgba(255,255,255,0.24); border-radius: 9999px; transition: height 140ms ease; }
+    .nf-progress-wrap:hover .nf-progress-track,
+    .nf-progress-wrap.dragging .nf-progress-track { height: 6px; }
+    .nf-progress-buf { position: absolute; left: 0; top: 0; bottom: 0; background: rgba(255,255,255,0.42); border-radius: 9999px; width: 0%; pointer-events: none; }
+    .nf-progress-fill { position: absolute; left: 0; top: 0; bottom: 0; background: linear-gradient(90deg, #8b5cf6 0%, #d946ef 100%); border-radius: 9999px; width: 0%; pointer-events: none; }
+    .nf-progress-thumb { position: absolute; top: 50%; left: 0%; width: 14px; height: 14px; border-radius: 9999px; background: #c084fc; border: 2px solid #ffffff; box-shadow: 0 0 12px rgba(139,92,246,0.85); transform: translate(-50%, -50%) scale(0); transition: transform 140ms ease; pointer-events: none; }
+    .nf-progress-wrap:hover .nf-progress-thumb,
+    .nf-progress-wrap.dragging .nf-progress-thumb { transform: translate(-50%, -50%) scale(1); }
+    .nf-hover-time { position: absolute; bottom: 22px; transform: translateX(-50%); background: rgba(15,15,18,0.92); color: #fff; border: 1px solid rgba(255,255,255,0.14); padding: 2px 7px; border-radius: 6px; font-size: 11px; font-family: 'JetBrains Mono', monospace; pointer-events: none; opacity: 0; transition: opacity 120ms ease; white-space: nowrap; }
+    .nf-progress-wrap:hover .nf-hover-time,
+    .nf-progress-wrap.dragging .nf-hover-time { opacity: 1; }
+
+    .nf-vol-range { -webkit-appearance: none; appearance: none; width: 72px; height: 4px; border-radius: 9999px; background: rgba(255,255,255,0.28); outline: none; cursor: pointer; }
+    .nf-vol-range::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 12px; height: 12px; border-radius: 9999px; background: #8b5cf6; cursor: pointer; }
+    .nf-vol-range::-moz-range-thumb { width: 12px; height: 12px; border-radius: 9999px; border: none; background: #8b5cf6; cursor: pointer; }
+
+    .nf-btn { color: #f4f4f5; padding: 7px; border-radius: 8px; transition: transform 140ms ease, color 140ms ease, background-color 140ms ease; display: inline-flex; align-items: center; justify-content: center; }
+    .nf-btn:hover { color: #fff; background: rgba(255,255,255,0.12); transform: scale(1.08); }
+    .nf-btn:active { transform: scale(0.95); }
+    .nf-btn-active { color: #a78bfa !important; }
+
+    @keyframes nfFlash { 0% { opacity: 0.95; transform: translate(-50%, -50%) scale(0.85); } 100% { opacity: 0; transform: translate(-50%, -50%) scale(1.3); } }
+    .nf-flash { animation: nfFlash 520ms ease-out forwards; }
+  
+    /* Desktop & Mobile Responsive Polish */
+    html, body { min-height: 100dvh; -webkit-text-size-adjust: 100%; }
+    .safe-pb { padding-bottom: max(1rem, env(safe-area-inset-bottom)); }
+    @media (max-width: 767px) {
+      input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]),
+      select, textarea { font-size: 16px !important; }
+      button, a.pm-btn, .sb-nav-item { min-height: 40px; }
+      .overflow-x-auto, .overflow-y-auto { -webkit-overflow-scrolling: touch; }
+    }
+  </style>
+</head>
+<body class="min-h-[100dvh] flex flex-col bg-zinc-950 text-zinc-100 antialiased selection:bg-violet-500/30 selection:text-violet-200 overflow-x-hidden">
+  <header class="sticky top-0 z-30 border-b border-zinc-800/80 bg-zinc-950/90 backdrop-blur-md">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
+      <a href="index.php" class="flex items-center gap-2.5">
+        <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-violet-600 to-fuchsia-600 flex items-center justify-center shadow-lg shadow-violet-600/20">
+          <i data-lucide="sparkles" class="w-4 h-4 text-white"></i>
+        </div>
+        <div>
+          <h1 class="text-sm font-bold text-white"><%= appName %></h1>
+          <p class="text-[11px] text-zinc-400">Uncensored Video Generate</p>
+        </div>
+      </a>
+      <div class="flex items-center gap-2">
+        <div class="inline-flex rounded-lg bg-zinc-900 border border-zinc-800 p-0.5 text-[10px] font-semibold">
+          <button type="button" data-set-lang="id" class="lang-btn px-2 py-0.5 rounded-md bg-violet-600 text-white">ID</button>
+          <button type="button" data-set-lang="en" class="lang-btn px-2 py-0.5 rounded-md text-zinc-400 hover:text-white">EN</button>
+        </div>
+        <a href="<%= ctaHref %>" class="px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-gradient-to-r from-violet-600 to-fuchsia-600 hover:from-violet-500 hover:to-fuchsia-500 text-white shadow-md shadow-violet-600/25 transition" data-i18n="cta_create">Buat Video Sendiri</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 flex flex-col items-center justify-center gap-5">
+    <% if (drivePendingShare) { %>
+      <div class="ui-fade w-full max-w-md rounded-2xl bg-zinc-900/70 border border-sky-500/35 p-8 text-center flex flex-col items-center gap-3">
+        <div class="w-12 h-12 rounded-full bg-sky-500/15 border border-sky-500/35 flex items-center justify-center">
+          <i data-lucide="cloud-upload" class="w-6 h-6 text-sky-300 animate-pulse"></i>
+        </div>
+        <h2 class="text-base font-bold text-white" data-i18n="drive_uploading">Video Sedang Diunggah ke Google Drive</h2>
+        <p class="text-xs text-zinc-400" data-i18n="drive_uploading_desc">Video ini belum selesai diunggah ke Google Drive dan belum dapat diputar. Silakan muat ulang dalam beberapa detik.</p>
+        <button type="button" onclick="window.location.reload()" class="mt-2 px-4 py-2 rounded-xl text-xs font-semibold bg-sky-600 hover:bg-sky-500 text-white transition" data-i18n="reload_btn">Muat Ulang</button>
+      </div>
+    <% } else if (!item) { %>
+      <div class="ui-fade w-full max-w-md rounded-2xl bg-zinc-900/70 border border-zinc-800 p-8 text-center flex flex-col items-center gap-3">
+        <div class="w-12 h-12 rounded-full bg-zinc-800 flex items-center justify-center">
+          <i data-lucide="film" class="w-6 h-6 text-zinc-500"></i>
+        </div>
+        <h2 class="text-base font-bold text-white" data-i18n="not_found">Video Tidak Ditemukan</h2>
+        <p class="text-xs text-zinc-400" data-i18n="not_found_desc">Tautan publik ini mungkin sudah dicabut atau video telah dihapus oleh pemiliknya.</p>
+        <a href="index.php" class="mt-2 px-4 py-2 rounded-xl text-xs font-semibold bg-zinc-800 hover:bg-zinc-700 text-zinc-100 transition">Buka <%= appName %></a>
+      </div>
+    <% } else { %>
+      <div class="ui-fade w-full flex flex-col gap-4">
+        <% if (isImage) { %>
+        <div class="relative w-full rounded-2xl overflow-hidden bg-black border border-zinc-800/90 shadow-2xl shadow-black/80 flex items-center justify-center min-h-[280px] sm:min-h-[420px]">
+          <img src="<%= videoSrc %>" alt="<%= appName %>" class="w-full max-h-[78vh] h-auto object-contain" />
+          <div class="absolute top-0 inset-x-0 px-4 sm:px-5 pt-3.5 pb-8 bg-gradient-to-b from-black/70 to-transparent flex items-start justify-between gap-3 pointer-events-none">
+            <div class="flex flex-wrap items-center gap-2 min-w-0">
+              <span class="px-2 py-0.5 rounded bg-gradient-to-r from-violet-600 to-fuchsia-600 text-white text-[10px] font-bold tracking-wider uppercase shadow">IMAGE</span>
+              <span class="text-[10px] font-mono-code font-semibold px-1.5 py-0.5 rounded bg-black/60 text-zinc-100 border border-white/20"><%= resDisplay %></span>
+            </div>
+            <span class="hidden sm:inline-flex items-center gap-1 text-[10px] font-bold tracking-widest uppercase text-white/75 bg-black/50 px-2.5 py-1 rounded-full border border-white/10"><%= appName %></span>
+          </div>
+        </div>
+        <% } else { %>
+        <!-- NETFLIX-STYLE CINEMA PLAYER -->
+        <div id="nf-player-wrap" class="nf-player w-full rounded-2xl border border-zinc-800/90 shadow-2xl shadow-black/80">
+          <div class="relative w-full min-h-[280px] sm:min-h-[420px] max-h-[76vh] bg-black flex items-center justify-center">
+            <video id="public-video-player" src="<%= videoSrc %>"<%- hasThumb ? (' poster="' + thumbRel + '"') : '' %> playsinline loop preload="metadata" class="w-full max-h-[76vh] h-auto object-contain cursor-pointer"></video>
+
+            <!-- Buffering Spinner -->
+            <div id="nf-spinner" class="hidden pointer-events-none absolute inset-0 flex items-center justify-center bg-black/30">
+              <div class="w-12 h-12 rounded-full border-4 border-white/20 border-t-violet-500 animate-spin"></div>
+            </div>
+
+            <!-- Action Flash Indicator -->
+            <div id="nf-flash-badge" class="hidden pointer-events-none absolute left-1/2 top-1/2 z-20 px-4 py-2.5 rounded-full bg-black/75 border border-white/15 text-white text-xs font-semibold flex items-center gap-1.5 shadow-xl"></div>
+
+            <!-- Big Center Play Button (Visible when paused) -->
+            <button id="nf-center-play" type="button" aria-label="Play Video" class="absolute inset-0 m-auto w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-gradient-to-br from-violet-600/95 to-fuchsia-600/95 hover:from-violet-500 hover:to-fuchsia-500 hover:scale-110 text-white flex items-center justify-center shadow-[0_0_40px_rgba(139,92,246,0.55)] transition duration-200 z-10">
+              <i data-lucide="play" class="w-7 h-7 sm:w-8 sm:h-8 fill-current ml-1"></i>
+            </button>
+
+            <!-- Top Cinema Gradient Overlay -->
+            <div class="nf-overlay-top absolute top-0 inset-x-0 px-4 sm:px-5 pt-3.5 pb-10 flex items-start justify-between gap-3 z-20 pointer-events-none">
+              <div class="flex flex-wrap items-center gap-2 min-w-0">
+                <span class="px-2 py-0.5 rounded bg-gradient-to-r from-violet-600 to-fuchsia-600 text-white text-[10px] font-bold tracking-wider uppercase shadow">PLAY</span>
+                <span class="text-[10px] font-mono-code font-semibold px-1.5 py-0.5 rounded bg-black/60 text-zinc-100 border border-white/20"><%= resDisplay %></span>
+                <span class="text-[10px] font-mono-code px-1.5 py-0.5 rounded bg-black/60 text-zinc-300 border border-white/15"><%= item?.duration ?? '' %>s</span>
+              </div>
+              <span class="hidden sm:inline-flex items-center gap-1 text-[10px] font-bold tracking-widest uppercase text-white/75 bg-black/50 px-2.5 py-1 rounded-full border border-white/10"><%= appName %></span>
+            </div>
+
+            <!-- Bottom Netflix Control Bar -->
+            <div class="nf-overlay-bottom absolute bottom-0 inset-x-0 px-3 sm:px-5 pt-10 pb-3 flex flex-col gap-1.5 z-20">
+              <!-- Timeline Scrubber -->
+              <div id="nf-progress-wrap" class="nf-progress-wrap w-full">
+                <div id="nf-hover-time" class="nf-hover-time">0:00</div>
+                <div class="nf-progress-track">
+                  <div id="nf-progress-buf" class="nf-progress-buf"></div>
+                  <div id="nf-progress-fill" class="nf-progress-fill"></div>
+                  <div id="nf-progress-thumb" class="nf-progress-thumb"></div>
+                </div>
+              </div>
+
+              <!-- Controls Row -->
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-1 sm:gap-1.5">
+                  <button id="nf-btn-play" type="button" class="nf-btn" title="Putar / Jeda (Space)">
+                    <i id="nf-play-icon" data-lucide="play" class="w-5 h-5 fill-current"></i>
+                  </button>
+                  <button id="nf-btn-rew" type="button" class="nf-btn relative" title="Mundur 5 detik (←)">
+                    <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+                    <span class="text-[9px] font-mono-code font-bold ml-0.5">5</span>
+                  </button>
+                  <button id="nf-btn-fwd" type="button" class="nf-btn relative" title="Maju 5 detik (→)">
+                    <i data-lucide="rotate-cw" class="w-4 h-4"></i>
+                    <span class="text-[9px] font-mono-code font-bold ml-0.5">5</span>
+                  </button>
+                  <div class="flex items-center gap-1.5 ml-0.5">
+                    <button id="nf-btn-mute" type="button" class="nf-btn" title="Bisu / Suara (M)">
+                      <i id="nf-vol-icon" data-lucide="volume-2" class="w-4 h-4"></i>
+                    </button>
+                    <input id="nf-vol-slider" type="range" min="0" max="1" step="0.05" value="1" class="nf-vol-range hidden sm:block" aria-label="Volume" />
+                  </div>
+                  <span id="nf-time-display" class="text-[11px] font-mono-code text-zinc-200 ml-1.5 whitespace-nowrap">0:00 / 0:00</span>
+                </div>
+
+                <div class="flex items-center gap-1 sm:gap-1.5 relative">
+                  <!-- Speed Menu -->
+                  <div class="relative">
+                    <button id="nf-btn-speed" type="button" class="nf-btn text-[11px] font-mono-code font-semibold px-2" title="Kecepatan Putar">1x</button>
+                    <div id="nf-speed-menu" class="hidden absolute bottom-10 right-0 bg-zinc-950/95 border border-zinc-700/80 rounded-xl p-1.5 shadow-2xl flex flex-col gap-0.5 min-w-[78px] backdrop-blur-md">
+                      <button type="button" data-speed="0.5" class="nf-speed-opt text-left px-2.5 py-1 rounded-lg text-xs font-mono-code text-zinc-300 hover:bg-zinc-800">0.5x</button>
+                      <button type="button" data-speed="0.75" class="nf-speed-opt text-left px-2.5 py-1 rounded-lg text-xs font-mono-code text-zinc-300 hover:bg-zinc-800">0.75x</button>
+                      <button type="button" data-speed="1" class="nf-speed-opt text-left px-2.5 py-1 rounded-lg text-xs font-mono-code bg-violet-500/20 text-violet-300 font-semibold">1x</button>
+                      <button type="button" data-speed="1.25" class="nf-speed-opt text-left px-2.5 py-1 rounded-lg text-xs font-mono-code text-zinc-300 hover:bg-zinc-800">1.25x</button>
+                      <button type="button" data-speed="1.5" class="nf-speed-opt text-left px-2.5 py-1 rounded-lg text-xs font-mono-code text-zinc-300 hover:bg-zinc-800">1.5x</button>
+                      <button type="button" data-speed="2" class="nf-speed-opt text-left px-2.5 py-1 rounded-lg text-xs font-mono-code text-zinc-300 hover:bg-zinc-800">2x</button>
+                    </div>
+                  </div>
+                  <button id="nf-btn-loop" type="button" class="nf-btn nf-btn-active" title="Ulangi Otomatis (Loop)">
+                    <i data-lucide="repeat" class="w-4 h-4"></i>
+                  </button>
+                  <button id="nf-btn-pip" type="button" class="nf-btn hidden sm:inline-flex" title="Picture-in-Picture">
+                    <i data-lucide="picture-in-picture-2" class="w-4 h-4"></i>
+                  </button>
+                  <button id="nf-btn-fs" type="button" class="nf-btn" title="Layar Penuh (F)">
+                    <i id="nf-fs-icon" data-lucide="maximize" class="w-4 h-4"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <% } %>
+
+        <!-- Video Info & Actions Card -->
+        <div class="rounded-2xl bg-zinc-900/75 border border-zinc-800/90 p-4 sm:p-5 flex flex-col gap-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap items-center gap-2 text-xs">
+              <span class="font-mono-code text-violet-300 px-2 py-0.5 rounded bg-violet-500/15 border border-violet-500/30"><%= resDisplay %></span>
+              <span class="font-mono-code text-zinc-300 px-2 py-0.5 rounded bg-zinc-800"><%= isImage ? 'IMG' : ((item?.duration ?? '') + 's') %></span>
+              <span class="text-zinc-500 font-mono-code"><%= item?.created_at || '' %></span>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <a href="<%= remixHref %>" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-gradient-to-r from-violet-600 to-fuchsia-600 hover:from-violet-500 hover:to-fuchsia-500 text-white shadow-md shadow-violet-600/20 transition">
+                <i data-lucide="wand-2" class="w-3.5 h-3.5"></i>
+                <span>Remix</span>
+              </a>
+              <button id="btn-copy-share" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-zinc-800 hover:bg-zinc-700 text-zinc-100 border border-zinc-700 transition">
+                <i data-lucide="link" class="w-3.5 h-3.5 text-violet-400"></i>
+                <span id="copy-share-label" data-i18n="copy_link">Salin Link</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    <% } %>
+  </main>
+
+  <script>
+    if (window.lucide) lucide.createIcons();
+    const SHARE_I18N = {
+      id: { cta_create: 'Buat Video Sendiri', not_found: 'Video Tidak Ditemukan', not_found_desc: 'Tautan publik ini mungkin sudah dicabut atau video telah dihapus oleh pemiliknya.', copy_link: 'Salin Tautan', copied: 'Tersalin!', drive_uploading: 'Video Sedang Diunggah ke Google Drive', drive_uploading_desc: 'Video ini belum selesai diunggah ke Google Drive dan belum dapat diputar. Silakan muat ulang dalam beberapa detik.', reload_btn: 'Muat Ulang' },
+      en: { cta_create: 'Create Your Own', not_found: 'Video Not Found', not_found_desc: 'This public link may have been revoked or the video was deleted by its owner.', copy_link: 'Copy Link', copied: 'Copied!', drive_uploading: 'Uploading Video to Google Drive', drive_uploading_desc: 'This video is still being uploaded to Google Drive and cannot be played yet. Please reload in a few seconds.', reload_btn: 'Reload' }
+    };
+    let shareLang = 'id';
+    function applyShareLang(lang) {
+      shareLang = lang === 'en' ? 'en' : 'id';
+      try { localStorage.setItem('studioku_lang', shareLang); } catch (e) {}
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        if (SHARE_I18N[shareLang][el.dataset.i18n]) el.textContent = SHARE_I18N[shareLang][el.dataset.i18n];
+      });
+      document.querySelectorAll('.lang-btn').forEach(b => {
+        b.className = b.dataset.setLang === shareLang ? 'lang-btn px-2 py-0.5 rounded-md bg-violet-600 text-white' : 'lang-btn px-2 py-0.5 rounded-md text-zinc-400 hover:text-white';
+      });
+    }
+    document.querySelectorAll('.lang-btn').forEach(b => b.addEventListener('click', () => applyShareLang(b.dataset.setLang)));
+    try { applyShareLang(localStorage.getItem('studioku_lang') === 'en' ? 'en' : 'id'); } catch (e) { applyShareLang('id'); }
+
+    function copyTextSafe(txt) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        return navigator.clipboard.writeText(txt).catch(() => {
+          const ta = document.createElement('textarea'); ta.value = txt; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove();
+        });
+      }
+      const ta = document.createElement('textarea'); ta.value = txt; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove();
+      return Promise.resolve();
+    }
+
+    const copyBtn = document.getElementById('btn-copy-share');
+    if (copyBtn) {
+      copyBtn.addEventListener('click', async () => {
+        await copyTextSafe(<%- JSON.stringify(shareUrl) %>);
+        const lbl = document.getElementById('copy-share-label');
+        if (lbl) { lbl.textContent = SHARE_I18N[shareLang].copied; setTimeout(() => lbl.textContent = SHARE_I18N[shareLang].copy_link, 2000); }
+      });
+    }
+
+
+    // === NETFLIX-STYLE PLAYER CONTROLLER ===
+    (function initNetflixPlayer() {
+      const wrap = document.getElementById('nf-player-wrap');
+      const video = document.getElementById('public-video-player');
+      if (!wrap || !video) return;
+
+      const centerPlay = document.getElementById('nf-center-play');
+      const spinner    = document.getElementById('nf-spinner');
+      const flashBadge = document.getElementById('nf-flash-badge');
+      const btnPlay    = document.getElementById('nf-btn-play');
+      const btnRew     = document.getElementById('nf-btn-rew');
+      const btnFwd     = document.getElementById('nf-btn-fwd');
+      const btnMute    = document.getElementById('nf-btn-mute');
+      const volSlider  = document.getElementById('nf-vol-slider');
+      const timeDisp   = document.getElementById('nf-time-display');
+      const progWrap   = document.getElementById('nf-progress-wrap');
+      const progFill   = document.getElementById('nf-progress-fill');
+      const progBuf    = document.getElementById('nf-progress-buf');
+      const progThumb  = document.getElementById('nf-progress-thumb');
+      const hoverTime  = document.getElementById('nf-hover-time');
+      const btnSpeed   = document.getElementById('nf-btn-speed');
+      const speedMenu  = document.getElementById('nf-speed-menu');
+      const btnLoop    = document.getElementById('nf-btn-loop');
+      const btnPip     = document.getElementById('nf-btn-pip');
+      const btnFs      = document.getElementById('nf-btn-fs');
+
+      let idleTimer = null;
+      let dragging = false;
+
+      function fmtTime(sec) {
+        if (!Number.isFinite(sec) || sec < 0) return '0:00';
+        const m = Math.floor(sec / 60);
+        const s = Math.floor(sec % 60);
+        return `${m}:${s < 10 ? '0' : ''}${s}`;
+      }
+
+      function showFlash(label) {
+        if (!flashBadge) return;
+        flashBadge.textContent = label;
+        flashBadge.classList.remove('hidden', 'nf-flash');
+        void flashBadge.offsetWidth;
+        flashBadge.classList.add('nf-flash');
+        setTimeout(() => flashBadge.classList.add('hidden'), 520);
+      }
+
+      function setIcon(containerBtn, iconName, extraClass = 'w-5 h-5') {
+        if (!containerBtn) return;
+        containerBtn.innerHTML = `<i data-lucide="${iconName}" class="${extraClass}"></i>`;
+        if (window.lucide) lucide.createIcons();
+      }
+
+      function resetIdle() {
+        wrap.classList.remove('nf-idle');
+        if (idleTimer) clearTimeout(idleTimer);
+        if (!video.paused) {
+          idleTimer = setTimeout(() => {
+            if (!video.paused && !dragging && speedMenu.classList.contains('hidden')) {
+              wrap.classList.add('nf-idle');
+            }
+          }, 2600);
+        }
+      }
+
+      function syncPlayUI() {
+        const paused = video.paused;
+        if (centerPlay) centerPlay.classList.toggle('hidden', !paused);
+        setIcon(btnPlay, paused ? 'play' : 'pause', 'w-5 h-5 fill-current');
+        if (paused) {
+          wrap.classList.remove('nf-idle');
+          if (idleTimer) clearTimeout(idleTimer);
+        } else {
+          resetIdle();
+        }
+      }
+
+      function syncVolumeUI() {
+        const muted = video.muted || video.volume === 0;
+        if (volSlider) volSlider.value = muted ? '0' : String(video.volume);
+        const ic = muted ? 'volume-x' : (video.volume < 0.5 ? 'volume-1' : 'volume-2');
+        setIcon(btnMute, ic, 'w-4 h-4');
+      }
+
+      function syncProgressUI() {
+        const dur = video.duration || 0;
+        const cur = video.currentTime || 0;
+        const pct = dur > 0 ? Math.min(100, Math.max(0, (cur / dur) * 100)) : 0;
+        if (progFill) progFill.style.width = `${pct}%`;
+        if (progThumb) progThumb.style.left = `${pct}%`;
+        if (timeDisp) timeDisp.textContent = `${fmtTime(cur)} / ${fmtTime(dur)}`;
+      }
+
+      function syncBufferedUI() {
+        const dur = video.duration || 0;
+        if (dur > 0 && video.buffered && video.buffered.length > 0 && progBuf) {
+          const end = video.buffered.end(video.buffered.length - 1);
+          progBuf.style.width = `${Math.min(100, (end / dur) * 100)}%`;
+        }
+      }
+
+      function togglePlay() {
+        if (video.paused) {
+          video.play().catch(() => {});
+        } else {
+          video.pause();
+        }
+      }
+
+      function seekBy(delta) {
+        if (!Number.isFinite(video.duration)) return;
+        video.currentTime = Math.max(0, Math.min(video.duration, video.currentTime + delta));
+        showFlash(delta > 0 ? `+${delta}s` : `${delta}s`);
+        resetIdle();
+      }
+
+      function seekFromClientX(clientX) {
+        const rect = progWrap.getBoundingClientRect();
+        if (!rect.width) return 0;
+        const ratio = Math.min(1, Math.max(0, (clientX - rect.left) / rect.width));
+        if (Number.isFinite(video.duration) && video.duration > 0) {
+          video.currentTime = ratio * video.duration;
+        }
+        return ratio;
+      }
+
+      // Click / Play events
+      centerPlay?.addEventListener('click', togglePlay);
+      btnPlay?.addEventListener('click', togglePlay);
+      video.addEventListener('click', togglePlay);
+      video.addEventListener('dblclick', () => btnFs?.click());
+      btnRew?.addEventListener('click', () => seekBy(-5));
+      btnFwd?.addEventListener('click', () => seekBy(5));
+
+      // Volume
+      btnMute?.addEventListener('click', () => {
+        video.muted = !video.muted;
+        if (!video.muted && video.volume === 0) video.volume = 0.8;
+        syncVolumeUI();
+      });
+      volSlider?.addEventListener('input', () => {
+        const v = parseFloat(volSlider.value);
+        video.volume = v;
+        video.muted = v === 0;
+        syncVolumeUI();
+      });
+
+      // Timeline Scrubbing & Hover Preview
+      progWrap?.addEventListener('pointerdown', (e) => {
+        dragging = true;
+        progWrap.classList.add('dragging');
+        if (progWrap.setPointerCapture) progWrap.setPointerCapture(e.pointerId);
+        seekFromClientX(e.clientX);
+        syncProgressUI();
+      });
+      progWrap?.addEventListener('pointermove', (e) => {
+        const rect = progWrap.getBoundingClientRect();
+        if (!rect.width) return;
+        const ratio = Math.min(1, Math.max(0, (e.clientX - rect.left) / rect.width));
+        if (hoverTime) {
+          hoverTime.style.left = `${ratio * 100}%`;
+          hoverTime.textContent = fmtTime(ratio * (video.duration || 0));
+        }
+        if (dragging) {
+          seekFromClientX(e.clientX);
+          syncProgressUI();
+        }
+      });
+      const endDrag = () => {
+        if (!dragging) return;
+        dragging = false;
+        progWrap.classList.remove('dragging');
+        resetIdle();
+      };
+      progWrap?.addEventListener('pointerup', endDrag);
+      progWrap?.addEventListener('pointercancel', endDrag);
+
+      // Playback Speed
+      btnSpeed?.addEventListener('click', (e) => {
+        e.stopPropagation();
+        speedMenu?.classList.toggle('hidden');
+      });
+      document.querySelectorAll('.nf-speed-opt').forEach(opt => {
+        opt.addEventListener('click', () => {
+          const sp = parseFloat(opt.dataset.speed || '1') || 1;
+          video.playbackRate = sp;
+          if (btnSpeed) btnSpeed.textContent = `${sp}x`;
+          document.querySelectorAll('.nf-speed-opt').forEach(o => {
+            const act = o === opt;
+            o.className = act
+              ? 'nf-speed-opt text-left px-2.5 py-1 rounded-lg text-xs font-mono-code bg-violet-500/20 text-violet-300 font-semibold'
+              : 'nf-speed-opt text-left px-2.5 py-1 rounded-lg text-xs font-mono-code text-zinc-300 hover:bg-zinc-800';
+          });
+          speedMenu?.classList.add('hidden');
+          showFlash(`${sp}x`);
+        });
+      });
+      document.addEventListener('click', () => speedMenu?.classList.add('hidden'));
+
+      // Loop toggle
+      btnLoop?.addEventListener('click', () => {
+        video.loop = !video.loop;
+        btnLoop.classList.toggle('nf-btn-active', video.loop);
+        showFlash(video.loop ? 'Loop ON' : 'Loop OFF');
+      });
+
+      // Picture-in-Picture
+      if (!document.pictureInPictureEnabled && btnPip) btnPip.classList.add('hidden');
+      btnPip?.addEventListener('click', async () => {
+        try {
+          if (document.pictureInPictureElement) await document.exitPictureInPicture();
+          else if (video.requestPictureInPicture) await video.requestPictureInPicture();
+        } catch (e) {}
+      });
+
+      // Fullscreen
+      btnFs?.addEventListener('click', async () => {
+        try {
+          if (document.fullscreenElement) {
+            await document.exitFullscreen();
+          } else if (wrap.requestFullscreen) {
+            await wrap.requestFullscreen();
+          } else if (video.webkitEnterFullscreen) {
+            video.webkitEnterFullscreen();
+          }
+        } catch (e) {}
+      });
+      document.addEventListener('fullscreenchange', () => {
+        setIcon(btnFs, document.fullscreenElement ? 'minimize' : 'maximize', 'w-4 h-4');
+      });
+
+      // Video lifecycle events
+      video.addEventListener('play', syncPlayUI);
+      video.addEventListener('pause', syncPlayUI);
+      video.addEventListener('timeupdate', syncProgressUI);
+      video.addEventListener('loadedmetadata', () => { syncProgressUI(); syncBufferedUI(); });
+      video.addEventListener('progress', syncBufferedUI);
+      video.addEventListener('waiting', () => spinner?.classList.remove('hidden'));
+      video.addEventListener('canplay', () => spinner?.classList.add('hidden'));
+      video.addEventListener('playing', () => spinner?.classList.add('hidden'));
+      video.addEventListener('error', () => {
+        spinner?.classList.add('hidden');
+        showFlash('Gagal memuat video — coba muat ulang');
+      });
+
+      // Auto-hide controls on idle
+      wrap.addEventListener('mousemove', resetIdle);
+      wrap.addEventListener('touchstart', resetIdle, { passive: true });
+      wrap.addEventListener('mouseleave', () => {
+        if (!video.paused && (!speedMenu || speedMenu.classList.contains('hidden'))) wrap.classList.add('nf-idle');
+      });
+
+      // Keyboard shortcuts
+      document.addEventListener('keydown', (e) => {
+        if (['INPUT', 'TEXTAREA', 'SELECT'].includes((e.target && e.target.tagName) || '')) return;
+        if (e.code === 'Space' || e.key === 'k' || e.key === 'K') { e.preventDefault(); togglePlay(); }
+        else if (e.key === 'ArrowLeft' || e.key === 'j' || e.key === 'J') { e.preventDefault(); seekBy(-5); }
+        else if (e.key === 'ArrowRight' || e.key === 'l' || e.key === 'L') { e.preventDefault(); seekBy(5); }
+        else if (e.key === 'm' || e.key === 'M') { e.preventDefault(); btnMute?.click(); }
+        else if (e.key === 'f' || e.key === 'F') { e.preventDefault(); btnFs?.click(); }
+        else if (e.key === 'ArrowUp') { e.preventDefault(); video.muted = false; video.volume = Math.min(1, video.volume + 0.1); syncVolumeUI(); showFlash(`${Math.round(video.volume * 100)}%`); }
+        else if (e.key === 'ArrowDown') { e.preventDefault(); video.volume = Math.max(0, video.volume - 0.1); if (video.volume === 0) video.muted = true; syncVolumeUI(); showFlash(`${Math.round(video.volume * 100)}%`); }
+      });
+
+      syncPlayUI();
+      syncVolumeUI();
+    })();
+  </script>
+<%- include('partials/ads_engine', { ads }) %>
+</body>
+</html>
